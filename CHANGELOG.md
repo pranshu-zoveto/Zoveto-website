@@ -60,6 +60,7 @@ This format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 - `sentry.server.config.ts`: leaner dev tracing and no Prisma integration on the marketing site.
 
 ### Fixed
+- tracking: first-load GA4 events queue on `dataLayer` so `page_view` is not dropped before `gtag` mounts.
 - Sales phone `tel:` href includes the `tel:` prefix so the number actually dials.
 - Homepage load stability: removed invalid Server Component dynamic setting that caused runtime 500 during dev.
 - Problem section SVG animation initializes `strokeDashoffset` safely to avoid browser animation errors.

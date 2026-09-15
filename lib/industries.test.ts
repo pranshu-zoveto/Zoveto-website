@@ -15,15 +15,16 @@ function wordCount(text: string): number {
 }
 
 describe("lib/industries", () => {
-  it("exports exactly four public slugs in stable order", () => {
+  it("exports exactly five public slugs in stable order", () => {
     assert.deepEqual([...PUBLIC_INDUSTRY_SLUGS], [
       "manufacturing",
       "distribution",
       "spare-parts-trading",
       "warehousing",
+      "stone-marble-tiles",
     ]);
-    assert.equal(industries.length, 4);
-    assert.equal(getPublicIndustries().length, 4);
+    assert.equal(industries.length, 5);
+    assert.equal(getPublicIndustries().length, 5);
   });
 
   it("getIndustryBySlug resolves each public slug", () => {

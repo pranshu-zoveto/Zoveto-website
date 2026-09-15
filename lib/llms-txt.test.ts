@@ -12,6 +12,7 @@ describe("llms.txt", () => {
     assert.match(txt, /info@zoveto\.com/);
     assert.match(txt, /security@zoveto\.com/);
     assert.match(txt, /warehouse-management-system-india/);
+    assert.match(txt, /command-center/);
     assert.doesNotMatch(txt, /SOC 2 certified/i);
   });
 

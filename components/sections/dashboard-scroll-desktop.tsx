@@ -1,12 +1,11 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type CSSProperties, type Ref } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DashboardLight } from "@/components/sections/dashboard/DashboardLight";
 import { ContentPanel } from "@/components/sections/dashboard/ContentPanel";
 import { MODULES } from "@/components/sections/dashboard/moduleData";
-import { BrandHeroWordmark } from "@/components/brand/BrandHeroWordmark";
 import {
   dashboardScrollDistancePx,
   getTileZoomParams,
@@ -46,34 +45,8 @@ function ProgressDots({ activeIdx }: { activeIdx: number }) {
   );
 }
 
-function SectionIntro({ introRef }: { introRef: Ref<HTMLDivElement> }) {
-  return (
-    <div
-      ref={introRef}
-      style={{
-        position: "absolute",
-        inset: 0,
-        zIndex: 30,
-        pointerEvents: "none",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          height: "100%",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          textAlign: "center",
-          padding: "0 20px",
-        }}
-      >
-        <div style={{ maxWidth: "min(92vw, 720px)", marginLeft: "auto", marginRight: "auto" }}>
-          <BrandHeroWordmark as="h2" compact />
-        </div>
-      </div>
-    </div>
-  );
+function getPageSystemIntro(root: HTMLElement) {
+  return root.closest("#the-system")?.querySelector<HTMLElement>("[data-system-intro]") ?? null;
 }
 
 /** Desktop pinned scroll-zoom system animation - GSAP + ScrollTrigger in a standalone chunk. */
@@ -82,7 +55,6 @@ export function DashboardScrollDesktop() {
   const stickyRef = useRef<HTMLDivElement | null>(null);
   const dashClipRef = useRef<HTMLDivElement | null>(null);
   const dashRef = useRef<HTMLDivElement | null>(null);
-  const introRef = useRef<HTMLDivElement | null>(null);
   const readabilityRef = useRef<HTMLDivElement | null>(null);
   const panelRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const [activeIdx, setActiveIdx] = useState(-1);
@@ -92,7 +64,7 @@ export function DashboardScrollDesktop() {
   useLayoutEffect(() => {
     mountedRef.current = true;
     if (initRef.current) return;
-    if (!sectionRef.current || !stickyRef.current || !dashClipRef.current || !dashRef.current || !introRef.current || !readabilityRef.current) return;
+    if (!sectionRef.current || !stickyRef.current || !dashClipRef.current || !dashRef.current || !readabilityRef.current) return;
 
     let cancelled = false;
     let ctx: gsap.Context | null = null;
@@ -118,7 +90,6 @@ export function DashboardScrollDesktop() {
           x: 0,
           y: 0,
         });
-        gsap.set(introRef.current, { opacity: 0 });
         gsap.set(readabilityRef.current, { opacity: 0 });
         MODULES.forEach((mod) => {
           const panel = panelRefs.current[mod.id];
@@ -152,7 +123,8 @@ export function DashboardScrollDesktop() {
             x: 0,
             y: 0,
           });
-          if (introRef.current) gsap.set(introRef.current, { opacity: 0 });
+          const pageIntro = getPageSystemIntro(root);
+          if (pageIntro) gsap.set(pageIntro, { clearProps: "opacity,transform" });
           gsap.set(readabilityRef.current, { opacity: 0 });
         };
 
@@ -214,9 +186,13 @@ export function DashboardScrollDesktop() {
           },
         });
 
+        const pageIntro = getPageSystemIntro(root);
+
         tl.to(dashRef.current, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0.08);
         tl.to(readabilityRef.current, { opacity: 0, duration: 0.45, ease: "power2.out" }, 0.12);
-        tl.to(introRef.current, { opacity: 0, y: -20, duration: 0.35 }, 0.2);
+        if (pageIntro) {
+          tl.to(pageIntro, { opacity: 0, y: -16, duration: 0.35, ease: "power2.out" }, 0.18);
+        }
         tl.to(stickyRef.current, { "--hero-clip-right": `${railPx}px`, duration: 0.45, ease: "power2.out" } as gsap.TweenVars, 0.2);
 
         MODULES.forEach((mod, i) => {
@@ -267,9 +243,11 @@ export function DashboardScrollDesktop() {
         });
 
           initRef.current = true;
-        }, root);
+        }, root.closest("#the-system") ?? root);
 
         return () => {
+          const pageIntro = getPageSystemIntro(root);
+          if (pageIntro) gsap.set(pageIntro, { clearProps: "opacity,transform" });
           ctx?.revert();
           ctx = null;
         };
@@ -298,6 +276,8 @@ export function DashboardScrollDesktop() {
       window.clearTimeout(bootTimer);
       cancelAnimationFrame(rafOuter);
       cancelAnimationFrame(rafInner);
+      const pageIntro = sectionRef.current ? getPageSystemIntro(sectionRef.current) : null;
+      if (pageIntro) gsap.set(pageIntro, { clearProps: "opacity,transform" });
       mm?.revert();
       mm = null;
       ctx?.revert();
@@ -314,7 +294,7 @@ export function DashboardScrollDesktop() {
         className="sticky top-0 h-[100dvh] min-h-screen w-full overflow-hidden"
         style={
           {
-            background: "#f5f5f7",
+            background: "var(--background)",
             "--hero-panel-width": "clamp(280px, 32vw, 400px)",
             "--hero-panel-gap": "20px",
             "--hero-panel-inset": "16px",
@@ -349,15 +329,13 @@ export function DashboardScrollDesktop() {
           style={{
             position: "absolute",
             inset: 0,
-            background: "rgba(245, 245, 247, 0.62)",
+            background: "color-mix(in srgb, var(--background) 72%, transparent)",
             backdropFilter: "blur(10px)",
             WebkitBackdropFilter: "blur(10px)",
             pointerEvents: "none",
             zIndex: 12,
           }}
         />
-
-        <SectionIntro introRef={introRef} />
 
         {MODULES.map((mod) => (
           <ContentPanel

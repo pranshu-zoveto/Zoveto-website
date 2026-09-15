@@ -12,7 +12,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
 import { trackMarketingEvent } from "@/lib/tracking";
 import { LEAD_STAFF_INBOX } from "@/lib/lead-intake-mail";
-import { CONTACT_PHONE_TEL, getContactPhoneDisplay } from "@/lib/whatsapp-float";
+import { CONTACT_PHONE_TEL, getContactPhoneDisplay, getWhatsAppFloatHref } from "@/lib/whatsapp-float";
 
 const TRUST_BULLETS = [
   { icon: CheckCircle2, label: "GST-native invoicing, built in" },
@@ -22,6 +22,7 @@ const TRUST_BULLETS = [
 
 export function GetADemoClient() {
   const phoneDisplay = getContactPhoneDisplay();
+  const whatsappHref = getWhatsAppFloatHref();
 
   return (
     <div className="bg-background pt-8 pb-16 md:pb-24 relative overflow-hidden">
@@ -59,6 +60,15 @@ export function GetADemoClient() {
               onClick={() => trackMarketingEvent("phone_click", { source: "get_a_demo_header" })}
             >
               {phoneDisplay}
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-foreground transition-colors"
+              onClick={() => trackMarketingEvent("whatsapp_click", { source: "get_a_demo_header" })}
+            >
+              WhatsApp
             </a>
           </div>
         </div>

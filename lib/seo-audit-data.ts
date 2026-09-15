@@ -522,6 +522,7 @@ function staticTitleFor(path: string): string {
   const map: Record<string, string> = {
     "/": "Zoveto | Company Operating System for SMBs",
     "/product": "Product | Zoveto",
+    "/command-center": "Command Center | Zoveto",
     "/pricing": "Pricing | Zoveto",
     "/about": "About | Zoveto",
     "/team": "Team | Zoveto",

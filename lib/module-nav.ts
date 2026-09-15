@@ -1,16 +1,19 @@
 import type { LucideIcon } from "lucide-react";
 import { modules, type ModuleWithIcon } from "@/lib/modules";
 
-/** Canonical desktop + mobile Modules menu: all 9 public modules. */
+/** Canonical desktop + mobile Modules menu: all public module pages. */
 export const MODULE_NAV_SLUGS = [
   "inventory",
   "wms",
+  "pos",
   "crm",
   "finance",
   "analytics",
   "hrms",
+  "helpdesk",
   "procurement",
   "export",
+  "import",
   "mro",
 ] as const;
 

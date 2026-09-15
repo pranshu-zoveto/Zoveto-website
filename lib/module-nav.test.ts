@@ -7,19 +7,22 @@ describe("module nav", () => {
     assert.deepEqual(MODULE_NAV_SLUGS, [
       "inventory",
       "wms",
+      "pos",
       "crm",
       "finance",
       "analytics",
       "hrms",
+      "helpdesk",
       "procurement",
       "export",
+      "import",
       "mro",
     ]);
   });
 
   it("maps slugs to hrefs and HRMS label", () => {
     const links = getModuleNavLinks();
-    assert.equal(links.length, 9);
+    assert.equal(links.length, 12);
     assert.deepEqual(
       links.map((l) => l.slug),
       [...MODULE_NAV_SLUGS]
@@ -29,12 +32,15 @@ describe("module nav", () => {
       [
         "/modules/inventory",
         "/modules/wms",
+        "/modules/pos",
         "/modules/crm",
         "/modules/finance",
         "/modules/analytics",
         "/modules/hrms",
+        "/modules/helpdesk",
         "/modules/procurement",
         "/modules/export",
+        "/modules/import",
         "/modules/mro",
       ]
     );

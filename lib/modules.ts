@@ -1,6 +1,6 @@
 // lib/modules.ts
 import { Module } from "@/types";
-import { Package, Users, Warehouse, Calculator, Fingerprint, PieChart, ShoppingCart, Globe, Wrench, LucideIcon } from "lucide-react";
+import { Package, Users, Warehouse, Calculator, Fingerprint, PieChart, ShoppingCart, Globe, Wrench, Ship, Store, LifeBuoy, LucideIcon } from "lucide-react";
 
 export interface ModuleWithIcon extends Module {
   icon: LucideIcon;
@@ -163,6 +163,53 @@ export const modules: ModuleWithIcon[] = [
     targetRoles: ["HR Head", "Admin Manager", "Business Owner"],
   },
   {
+    slug: "helpdesk",
+    name: "Helpdesk",
+    icon: LifeBuoy,
+    tagline: "Raise, assign, and close tickets with a visible owner.",
+    metaTitle: "Helpdesk Software | Tickets, Assignment, Support Threads | Zoveto",
+    metaDescription:
+      "Zoveto Helpdesk lets teams raise internal tickets, assign an owner, track status and first-response due times, and send platform tickets to Zoveto from the same operating record.",
+    problem:
+      "Issues sit in chats and inboxes. Nobody owns them. The same failure repeats because there is no ticket trail.",
+    howItWorks: [
+      { step: "Raise", description: "Staff log a ticket with category, priority, and context from People or in-app help." },
+      { step: "Assign", description: "Ops pick an owner. Unassigned work stays in a dedicated queue." },
+      { step: "Track", description: "Status, thread, and first-response due times stay on the ticket." },
+      { step: "Close", description: "Resolve or close on the record. Reopen if the issue returns." },
+    ],
+    keyFeatures: [
+      {
+        title: "Ticket intake",
+        description: "Raise from People or in-app help with subject, category, and priority.",
+      },
+      {
+        title: "Assignment queues",
+        description: "Filter open, unassigned, and in-progress work. Assign a named owner.",
+      },
+      {
+        title: "Due clocks",
+        description: "Each ticket stores a first-response due time from its priority. Breached and due-soon queues surface overdue work.",
+      },
+      {
+        title: "Thread and timeline",
+        description: "Messages, internal notes, status changes, and assignment history stay on the ticket.",
+      },
+      {
+        title: "Internal and platform queues",
+        description: "Company IT, HR, facility, and admin tickets sit beside tickets tagged to a module and sent to the Zoveto team.",
+      },
+    ],
+    integrations: ["hrms"],
+    // TODO: replace capability labels with measured results when available
+    metrics: [
+      { label: "Ticket ownership", value: "Assigned" },
+      { label: "Queue visibility", value: "Central" },
+      { label: "Due clocks", value: "Tracked" },
+    ],
+    targetRoles: ["IT Admin", "HR Head", "Operations Manager"],
+  },
+  {
     slug: "analytics",
     name: "Business Intelligence Layer",
     icon: PieChart,
@@ -202,19 +249,19 @@ export const modules: ModuleWithIcon[] = [
     metaDescription:
       "Zoveto Procurement connects purchase requests, vendor follow-ups, approvals, GRN, bills, and inventory so buying decisions stay tied to live business needs.",
     problem:
-      "Purchase requests move through chats, vendor quotes get lost, and incoming material reaches stores before finance and inventory have the same truth.",
+      "Purchase indents live in WhatsApp. Vendor quotes sit in email. Material hits the dock before a PO exists, so GRN, stock, and the purchase bill never match.",
     howItWorks: [
-      { step: "Request", description: "Teams raise purchase requests from reorder points or operating need." },
-      { step: "Approve", description: "Owners approve vendors, prices, and quantities with role-based controls." },
-      { step: "Order", description: "Purchase orders carry terms, expected dates, and linked items." },
-      { step: "Receive", description: "GRN, bills, and stock updates stay connected." },
+      { step: "Request", description: "Low-stock rules raise a PR from the same reorder point inventory already uses." },
+      { step: "Approve", description: "Spend over a set amount routes to the owner before a vendor PO can go out." },
+      { step: "Order", description: "Released POs carry item, rate, tax, and promised date against the vendor." },
+      { step: "Receive", description: "GRN posts only against the PO line, then the bill waits on that receipt." },
     ],
     keyFeatures: [
-      { title: "Purchase requests", description: "Raise needs from stock signals or manual requests." },
-      { title: "Vendor comparison", description: "Compare quotes and terms before approval." },
-      { title: "Approval workflows", description: "Route spend by amount, category, or role." },
-      { title: "PO to GRN tracking", description: "Follow incoming material against the PO line." },
-      { title: "Purchase bill handoff", description: "Finance receives bills tied to received stock." },
+      { title: "Purchase requests", description: "Raise a PR from a reorder alert or a shop-floor indent, not a chat screenshot." },
+      { title: "Vendor comparison", description: "Line up quote rate, lead time, and payment terms on the same SKU before you pick." },
+      { title: "Approval workflows", description: "Route by amount or category so a stores refill does not wait on the same desk as plant capex." },
+      { title: "PO to GRN tracking", description: "See short receipts and overdue lines against the PO before stores issue stock." },
+      { title: "Purchase bill handoff", description: "3-way match PO, GRN, and bill so finance does not pay on a vendor PDF alone." },
     ],
     integrations: ["inventory", "finance", "wms"],
     metrics: [
@@ -233,19 +280,19 @@ export const modules: ModuleWithIcon[] = [
     metaDescription:
       "Zoveto Export Operations helps Indian exporters track export orders, documentation, dispatch stages, customer updates, and finance handoffs from one operating record.",
     problem:
-      "Export orders need documents, status updates, dispatch coordination, and finance follow-up, but teams often track them across email, Excel, and chats.",
+      "Commercial invoice, packing list, and shipping bill live in email. Packing happens from a spreadsheet. The buyer asks for status and nobody can say if the container left.",
     howItWorks: [
-      { step: "Capture", description: "Export orders are logged with customer, item, destination, and promise dates." },
-      { step: "Prepare", description: "Documentation tasks are assigned and tracked." },
-      { step: "Dispatch", description: "Packing, dispatch, and shipment stages stay visible." },
-      { step: "Close", description: "Finance, receivables, and customer updates stay tied to the order." },
+      { step: "Capture", description: "Log the export order with buyer, SKU, destination, and promised date in one row." },
+      { step: "Prepare", description: "Assign packing list, invoice, and certificate tasks so a missing COO blocks dispatch on purpose." },
+      { step: "Dispatch", description: "Packing, gate out, and carrier handover stay visible on that same order." },
+      { step: "Close", description: "Receivables open from posted dispatch evidence, not a forwarded email." },
     ],
     keyFeatures: [
-      { title: "Export order tracker", description: "One row per export order with live status." },
-      { title: "Documentation checklist", description: "Assign and close document tasks per shipment." },
-      { title: "Dispatch milestone tracking", description: "Packing and dispatch stages stay visible." },
-      { title: "Customer communication", description: "Log updates without losing order context." },
-      { title: "Finance handoff", description: "Receivables follow posted dispatch evidence." },
+      { title: "Export order tracker", description: "One row per consignment with live stage, not a color-coded Excel tab." },
+      { title: "Documentation checklist", description: "Close invoice, packing list, and certificate tasks per shipment before the truck is called." },
+      { title: "Dispatch milestone tracking", description: "See packed, gated, and handed to carrier without asking the yard." },
+      { title: "Customer communication", description: "Log the buyer update against the order so the next shift does not repeat the call." },
+      { title: "Finance handoff", description: "AR follows posted dispatch, so collections are not waiting on a packing photo." },
     ],
     integrations: ["crm", "inventory", "finance"],
     metrics: [
@@ -256,6 +303,38 @@ export const modules: ModuleWithIcon[] = [
     targetRoles: ["Export Manager", "Operations Head", "Finance Controller"],
   },
   {
+    slug: "import",
+    name: "Import Operations",
+    icon: Ship,
+    tagline: "Import shipments, customs gates, duty posting, and supplier communication tracked together.",
+    metaTitle: "Import Management Software | Import Shipments, Customs, Duty Tracking | Zoveto",
+    metaDescription:
+      "Zoveto Import Operations helps Indian importers track inbound shipments, customs and BOE, duty posting, CHA updates, and finance handoffs from one operating record.",
+    problem:
+      "Bill of entry, duty challan, and CHA updates live in email. The container is at the port and finance still does not have a landed cost.",
+    howItWorks: [
+      { step: "Capture", description: "An approved import-lane PO opens a shipment with supplier, HS, and corridor so buying does not retype the inbound job." },
+      { step: "Prepare", description: "Assign document, license, and screening tasks so a missing permit blocks stage advance on purpose." },
+      { step: "Clear", description: "CHA, bill of entry, freight, and duty confirmation stay on the same workspace tabs." },
+      { step: "Close", description: "Duty confirm posts to the ledger. Landed cost and open exceptions stay on that shipment." },
+    ],
+    keyFeatures: [
+      { title: "Import shipment tracker", description: "One row per inbound shipment on the control tower, not a color-coded Excel tab." },
+      { title: "Customs and BOE workspace", description: "Record bill of entry and duty breakdown, then confirm payment on the shipment." },
+      { title: "CHA and supplier portal", description: "Keep the CHA registry and a token portal next to the shipment, not a WhatsApp group." },
+      { title: "License tracker", description: "Attach advance licenses and related permits before clearance, not after the hold." },
+      { title: "Finance handoff", description: "Duty confirmation and landed cost stay on the record finance posts from." },
+    ],
+    integrations: ["procurement", "inventory", "finance"],
+    // TODO: replace capability labels with measured results when available
+    metrics: [
+      { label: "Customs visibility", value: "Live" },
+      { label: "Duty confirmation", value: "Tracked" },
+      { label: "Exception coverage", value: "On record" },
+    ],
+    targetRoles: ["Import Manager", "Operations Head", "Finance Controller"],
+  },
+  {
     slug: "mro",
     name: "MRO",
     icon: Wrench,
@@ -264,19 +343,19 @@ export const modules: ModuleWithIcon[] = [
     metaDescription:
       "Zoveto MRO helps teams track maintenance requests, spare parts, service schedules, downtime, and operational follow-ups without losing work in chats.",
     problem:
-      "Maintenance work gets reported informally, spare parts are hard to trace, and downtime becomes visible only after operations are already affected.",
+      "Breakdowns get reported on WhatsApp. Spares leave the bin with no job number. The line is already down before anyone sees a pattern of repeat failures.",
     howItWorks: [
-      { step: "Report", description: "Teams log maintenance requests with asset, location, and urgency." },
-      { step: "Assign", description: "Owners and due dates are attached to each job." },
-      { step: "Consume", description: "Spare parts usage is linked to inventory." },
-      { step: "Review", description: "Downtime and repeat issues become visible." },
+      { step: "Report", description: "Log the fault with asset, plant location, and urgency before a fitter is sent." },
+      { step: "Assign", description: "Put an owner and due time on the job so it cannot sit as an unowned chat." },
+      { step: "Consume", description: "Issue the spare against the job so inventory drops with the work order, not later." },
+      { step: "Review", description: "Tally downtime hours and repeat tickets on the same asset after close." },
     ],
     keyFeatures: [
-      { title: "Maintenance request log", description: "Capture jobs with asset and urgency." },
-      { title: "Asset and location tracking", description: "Know where work is needed." },
-      { title: "Spare parts consumption", description: "Link usage back to inventory." },
-      { title: "Preventive schedules", description: "Plan service before breakdowns." },
-      { title: "Downtime visibility", description: "See repeat issues and lost hours." },
+      { title: "Maintenance request log", description: "Open a job with asset and urgency instead of a voice note to the supervisor." },
+      { title: "Asset and location tracking", description: "Send the fitter to Line 2 / Compressor 3, not the machine that stopped." },
+      { title: "Spare parts consumption", description: "Issue SKUs from stores against the job so the bin and the work order agree." },
+      { title: "Preventive schedules", description: "Calendar service on run hours or calendar date before the next trip." },
+      { title: "Downtime visibility", description: "See lost hours and repeat tickets on the same asset instead of a shift-end story." },
     ],
     integrations: ["inventory", "analytics"],
     metrics: [
@@ -285,5 +364,36 @@ export const modules: ModuleWithIcon[] = [
       { label: "Downtime follow-up", value: "Tracked" },
     ],
     targetRoles: ["Plant Manager", "Maintenance Head", "Operations Director"],
+  },
+  {
+    slug: "pos",
+    name: "Point of Sale",
+    icon: Store,
+    tagline: "Counter billing, customer lookup, and queued sales when the line drops.",
+    metaTitle: "POS Software for Trading Counters | Billing, Returns, Offline Queue | Zoveto",
+    metaDescription:
+      "Zoveto Point of Sale runs counter billing, barcode or SKU scan, customer lookup, cash and UPI tender, supervisor returns, cashier shifts, and offline bill queueing against warehouse stock.",
+    problem:
+      "Counter sales often live in a separate billing tool. Stock, credit, and returns do not match the warehouse, and a dropped connection stalls the queue.",
+    howItWorks: [
+      { step: "Open", description: "Cashiers open a shift with the register float before the first sale." },
+      { step: "Scan", description: "Barcode or SKU lines hit the bill; catalog search covers name lookup." },
+      { step: "Tender", description: "Cash, UPI QR, split, credit with a customer, or a manual card reference close the bill." },
+      { step: "Post", description: "Online sales post immediately. Offline sales queue and replay when the counter reconnects." },
+    ],
+    keyFeatures: [
+      { title: "Counter billing", description: "Scan or search SKUs, edit qty, hold or suspend a bill, then finalize on the payment rail." },
+      { title: "Customer at the counter", description: "Look up by name, phone, or GSTIN, keep walk-in, or create a new customer. Credit tender needs a customer on the bill." },
+      { title: "Offline queue", description: "If the connection drops, the sale is queued locally and posts when the register is back online." },
+      { title: "Returns with a supervisor", description: "Cashiers cannot process returns. A supervisor looks up a finalized bill and returns selected quantities with a reason." },
+      { title: "Register bound to stock", description: "Each register is tied to a warehouse. Insufficient on-hand stock blocks the line instead of selling ghost inventory." },
+    ],
+    integrations: ["inventory", "finance", "crm"],
+    metrics: [
+      { label: "Offline bills", value: "Queued" },
+      { label: "Returns", value: "Supervisor" },
+      { label: "Card tender", value: "Manual reference" },
+    ],
+    targetRoles: ["Counter Staff", "Store Manager", "Owner"],
   },
 ];

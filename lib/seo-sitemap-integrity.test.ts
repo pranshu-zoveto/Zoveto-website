@@ -37,6 +37,7 @@ describe("sitemap integrity", () => {
       "https://zoveto.com/",
       "https://zoveto.com/pricing",
       "https://zoveto.com/product",
+      "https://zoveto.com/command-center",
       "https://zoveto.com/contact",
       "https://zoveto.com/faq",
     ];

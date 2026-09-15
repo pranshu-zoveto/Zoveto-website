@@ -32,6 +32,21 @@ const ARCHITECTURE_LAYERS = [
   },
 ];
 
+const WORKFLOW_EXAMPLES = [
+  {
+    title: "Low-stock reorder",
+    body: "Posted inventory crosses the reorder point. A low-stock task opens in the exception queue instead of waiting for someone to notice it in a sheet.",
+  },
+  {
+    title: "Stalled purchase approval",
+    body: "A purchase request that sits past its amount, category, or role rule is queued with an owner and a next action, not lost in chat.",
+  },
+  {
+    title: "Delayed dispatch",
+    body: "When dispatch does not close on time, the order lands in a dispatch exception queue so warehouse and finance share the same stalled record.",
+  },
+];
+
 export function ProductClient() {
   const industries = getPublicIndustries();
 
@@ -59,6 +74,57 @@ export function ProductClient() {
           </IconCard>
         ))}
       </div>
+
+      <section
+        id="workflow-automation"
+        aria-labelledby="product-workflow-heading"
+        className="reveal-item float-card mx-auto w-full max-w-5xl scroll-mt-24 overflow-hidden md:scroll-mt-44"
+      >
+        <div className="grid md:grid-cols-12 md:items-stretch">
+          <div className="flex flex-col justify-center gap-4 p-8 md:col-span-5 md:p-10 lg:p-12">
+            <Text
+              id="product-workflow-heading"
+              variant="heading-2"
+              as="h2"
+              className="text-balance text-xl font-semibold tracking-tight text-foreground md:text-2xl"
+            >
+              Rules that fire from posted work
+            </Text>
+            <div className="max-w-prose space-y-3">
+              <Text variant="body-sm" className="leading-relaxed text-muted">
+                Workflow automation in Zoveto is not a side tool. It is rules sitting on the operating record. When a
+                posted event happens, the next handoff, alert, or exception queue updates without someone copying the
+                state into a chat.
+              </Text>
+              <Text variant="body-sm" className="leading-relaxed text-muted">
+                A quote can check stock before it is promised. A pick list can trigger billing once dispatch closes.
+                Finance reads the same source movement.
+              </Text>
+              <Text variant="body-sm" className="leading-relaxed text-muted">
+                Work that falls outside a rule does not vanish. It lands in an exception queue with an owner, a status,
+                a timestamp, and a next action.
+              </Text>
+            </div>
+          </div>
+
+          <div className="flex flex-col bg-surface/60 p-6 sm:p-8 md:col-span-7 md:p-10">
+            <p className="mb-4 shrink-0 text-xs font-semibold uppercase tracking-wide text-muted-2">
+              What actually fires
+            </p>
+            <ul className="grid flex-1 auto-rows-fr grid-cols-1 gap-3">
+              {WORKFLOW_EXAMPLES.map((example) => (
+                <li
+                  key={example.title}
+                  className="flex h-full flex-col rounded-xl border border-border bg-card p-4 shadow-sm"
+                >
+                  <p className="text-sm font-semibold text-foreground">{example.title}</p>
+                  <p className="mt-1 flex-1 text-xs leading-relaxed text-muted">{example.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <section
         aria-labelledby="product-industry-heading"

@@ -2,7 +2,10 @@ import { HOME_CONTAINER } from "@/lib/home-layout";
 
 export function HomeSystemIntro() {
   return (
-    <div className="bg-[#f5f5f7] pt-12 pb-8 md:pt-16 md:pb-10">
+    <div
+      data-system-intro
+      className="bg-transparent pt-8 pb-5 md:pt-10 md:pb-6 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-0 lg:z-[30] lg:flex lg:h-[100dvh] lg:items-start lg:pt-24 lg:pb-0 motion-reduce:relative motion-reduce:h-auto motion-reduce:pointer-events-auto motion-reduce:lg:pt-10"
+    >
       <div className={HOME_CONTAINER}>
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">The system</p>
         <h2

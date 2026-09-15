@@ -51,7 +51,7 @@ export function IndustryClient({ slug }: { slug: string }) {
       {slug === "spare-parts-trading" ? <SparePartsPhase1Sections /> : null}
 
       <RevealOnScroll>
-        <section className="mb-12 md:mb-16 mt-12 md:mt-16" aria-labelledby="pain-points-heading">
+        <section className="mb-12 md:mb-16" aria-labelledby="pain-points-heading">
           <Text variant="heading-1" as="h2" id="pain-points-heading" className="mb-6 text-xl text-foreground md:text-2xl">
             Where operations break today
           </Text>

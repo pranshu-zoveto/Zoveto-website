@@ -26,6 +26,7 @@ ${f.shortAnswer}
 ## Canonical pages
 - ${f.website}/
 - ${f.website}/product
+- ${f.website}/command-center
 - ${f.website}/pricing
 - ${f.website}/contact
 - ${f.website}/about

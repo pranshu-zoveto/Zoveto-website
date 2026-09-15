@@ -26,6 +26,7 @@ export type CmsBlogSitemapPost = {
 export const INDEXABLE_STATIC_PAGES: readonly StaticSitemapPage[] = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/product", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/command-center", changeFrequency: "monthly", priority: 0.86 },
   { path: "/pricing", changeFrequency: "weekly", priority: 0.9 },
   { path: "/about", changeFrequency: "monthly", priority: 0.75 },
   { path: "/team", changeFrequency: "monthly", priority: 0.72 },

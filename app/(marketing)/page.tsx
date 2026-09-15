@@ -36,7 +36,7 @@ const DashboardScrollDesktop = dynamic(() => import("@/components/sections/dashb
 const DashboardMobileModules = dynamic(
   () => import("@/components/sections/dashboard-scroll-mobile").then((m) => ({ default: m.DashboardMobileModules })),
   {
-    loading: () => <div className="min-h-[120px] bg-[#f5f5f7] lg:hidden" aria-hidden />,
+    loading: () => <div className="min-h-[120px] bg-background lg:hidden" aria-hidden />,
     ssr: true,
   },
 );
@@ -93,7 +93,7 @@ export default function Home() {
         <HomeProductConnects />
       </FluidMarketingSection>
 
-      <section id="the-system" aria-labelledby="system-heading" className="bg-[#f5f5f7]">
+      <section id="the-system" aria-labelledby="system-heading" className="relative bg-background">
         <HomeSystemIntro />
         <div className="hidden lg:block">
           <DashboardScrollDesktop />

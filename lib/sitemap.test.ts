@@ -27,6 +27,7 @@ describe("sitemap buildSitemapEntries", () => {
 
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/team"));
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/operational-proof"));
+    assert.ok(entries.some((e) => e.url === "https://zoveto.com/command-center"));
     for (const slug of getAllProofSlugs()) {
       assert.ok(entries.some((e) => e.url === `https://zoveto.com/operational-proof/${slug}`), slug);
     }

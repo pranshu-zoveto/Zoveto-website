@@ -33,6 +33,11 @@ const MODULE_PAGE_INTROS: Record<string, { chip: string; intro: string }> = {
     intro:
       "A scan-first warehouse management system for putaway, bin tracking, wave picking, packing, dispatch, returns, and gate control in one auditable flow.",
   },
+  pos: {
+    chip: "Counter execution layer",
+    intro:
+      "Counter billing, barcode or SKU scan, customer lookup, cashier shifts, supervisor returns, and queued sales when the line drops, posted against warehouse stock.",
+  },
   finance: {
     chip: "Finance operating layer",
     intro:
@@ -57,6 +62,11 @@ const MODULE_PAGE_INTROS: Record<string, { chip: string; intro: string }> = {
     chip: "Export execution layer",
     intro:
       "Export orders, documentation, dispatch stages, and finance handoffs stay on one row so customer updates are not a separate spreadsheet.",
+  },
+  import: {
+    chip: "Import execution layer",
+    intro:
+      "Inbound shipments, bill of entry, duty confirmation, and finance handoffs stay on one row so CHA updates are not a separate spreadsheet.",
   },
   mro: {
     chip: "Maintenance execution layer",

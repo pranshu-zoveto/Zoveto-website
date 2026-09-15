@@ -5,7 +5,7 @@
 export const WHATSAPP_FLOAT_PHONE = "919217380146";
 
 /** E.164-style tel: href for the public sales line (no spaces). */
-export const CONTACT_PHONE_TEL = `+${WHATSAPP_FLOAT_PHONE}`;
+export const CONTACT_PHONE_TEL = `tel:+${WHATSAPP_FLOAT_PHONE}`;
 
 /** Human-readable display for marketing surfaces. */
 export function getContactPhoneDisplay(): string {

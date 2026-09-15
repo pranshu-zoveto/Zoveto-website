@@ -49,6 +49,7 @@ export type MarketingEventName =
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[][];
   }
 }
 
@@ -97,10 +98,16 @@ export function trackEvent(eventName: string, params: TrackingParams = {}): void
 
   const safeParams = stripBlockedParams(params);
 
-  // 1. External (GA4)
-  if (typeof window.gtag === "function") {
-    window.gtag("event", eventName, safeParams);
-  }
+  // 1. External (GA4) — push directly onto dataLayer instead of gating on
+  // `typeof window.gtag === "function"`. ConditionalAnalyticsLoader (which defines
+  // window.gtag) and callers of trackEvent (e.g. AnalyticsRouteTracker's initial
+  // page_view) are both lazy-loaded independently via next/dynamic with no guaranteed
+  // mount order, so gtag can still be undefined on the very first render — silently
+  // dropping that event forever, since these effects only re-run on dependency change.
+  // gtag() itself is just `dataLayer.push(arguments)`, so pushing the same shape here
+  // is equivalent and never loses the event, loaded or not.
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(["event", eventName, safeParams]);
 
   // 2. Internal (Prisma TrackingEvent) — production only unless explicitly enabled in dev
   if (!shouldPersistInternalTracking()) return;

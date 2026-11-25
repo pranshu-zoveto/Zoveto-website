@@ -7,7 +7,7 @@ import { canonicalUrl } from "@/lib/site";
 const PATH = "/command-center";
 
 export const metadata: Metadata = {
-  title: "Command Center | Zoveto",
+  title: "Command Center for owners: web and WhatsApp | Zoveto",
   description:
     "Zoveto Command Center is the attention queue over sales, warehouse, and finance. See approvals, cash risk, and governed next actions without hunting across modules.",
   alternates: { canonical: canonicalUrl(PATH) },

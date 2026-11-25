@@ -30,6 +30,179 @@ export type SeoLanding = {
 
 const landings: SeoLanding[] = [
   {
+    path: "/vision",
+    breadcrumbName: "Zoveto Vision (early access)",
+    metaTitle: "Zoveto Vision: camera AI for warehouses and plants | Zoveto",
+    metaDescription:
+      "Early access: Zoveto Vision turns your warehouse and plant cameras into live status for machines, bays, stock zones and movement, on the same record as Zoveto.",
+    h1: "Zoveto Vision: see every warehouse and machine live, from your cameras",
+    directAnswer:
+      "Zoveto Vision uses the cameras you already have to show live status across warehouses: which machines are running or empty, which bays are full, and where movement is happening.\nIt is in early access: we run pilots with a small number of Indian manufacturers and warehouses before general release.",
+    intro:
+      "Owners of Indian plants and multi-warehouse businesses usually find out a machine sat empty, or a bay filled up, hours after it happened, from a phone call. Zoveto Vision is our pilot to close that gap: camera feeds become live status that sits next to the stock, orders, and dispatch you already run in Zoveto.",
+    sections: [
+      {
+        h2: "What Vision shows",
+        paragraphs: [
+          "Picture four machines on a floor. Vision reads the camera view and shows two running and two empty, so a supervisor or owner sees idle capacity while there is still time to load it.",
+        ],
+        bullets: [
+          "Machine status: running, idle, or empty, per machine and per shift.",
+          "Warehouse occupancy: which racks, bays, and staging zones are full or free.",
+          "Dock and gate activity: when loading starts, stops, or stalls.",
+          "Movement across zones: how material and people move between areas, for layout, safety, and bottleneck questions.",
+          "Several warehouses and plants in one view, alongside the Zoveto stock and dispatch records for each site.",
+        ],
+      },
+      {
+        h2: "How it connects to Zoveto",
+        paragraphs: [
+          "Vision is not a separate CCTV dashboard. The pilot goal is that a camera event (a machine going idle, a bay filling up) appears next to the work order, stock location, or dispatch it affects, and can raise an exception in Command Center like any other operational signal.",
+        ],
+      },
+      {
+        h2: "Early access: what to expect",
+        paragraphs: [
+          "Vision is a pilot, not general release. We set it up with each pilot customer on their own cameras and sites, agree what should be tracked, and check the results against what actually happened on the floor before anything is relied on.",
+          "Pilot pricing and timelines are agreed per site. Tell us how many warehouses, machines, and cameras you have when you apply.",
+        ],
+      },
+      {
+        h2: "Tracking people: privacy comes first",
+        paragraphs: [
+          "Where a pilot includes movement of people, the purpose has to be defined up front, for example safety in a loading zone or finding a bottleneck. Staff must be told, with notices or signage where cameras are used, and footage and movement data should be kept only as long as that purpose needs.",
+          "Under India's Digital Personal Data Protection Act, the employer remains responsible for how employee data is used. We agree the scope, access, and retention with each pilot customer before people tracking is switched on.",
+        ],
+      },
+      {
+        h2: "What you need for a pilot",
+        paragraphs: [
+          "IP cameras with a clear view of the machines, bays, or zones you care about, a stable network at each site, and one person on your side who knows the floor. Bring a floor plan and your current camera layout to the first call.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Zoveto Vision available to all customers today?",
+        a: "Not yet. Vision is in early access, and we run pilots with a small number of manufacturers and warehouse operators before general release. Request early access to apply for a pilot.",
+      },
+      {
+        q: "Can Vision tell me which machines are empty right now?",
+        a: "That is the core pilot use case: reading camera views of machines and showing which are running and which are idle or empty, so you can act during the shift instead of after it.",
+      },
+      {
+        q: "Do we need new cameras?",
+        a: "Often not. Pilots start with your existing IP cameras where the view and image quality are good enough. If a key machine or bay is not covered, we tell you during the site review.",
+      },
+      {
+        q: "Does Vision work across several warehouses?",
+        a: "Yes, multi-site is part of the pilot scope. Each warehouse or plant appears in one view, next to its Zoveto stock and dispatch records.",
+      },
+      {
+        q: "Can Vision track employee movement?",
+        a: "Pilots can include movement between zones, but only with a defined purpose, notice to staff, and agreed retention. As the employer, you stay responsible for employee data under India's data protection law, so we agree the scope with you first.",
+      },
+      {
+        q: "Where does the video go?",
+        a: "Storage, access, and retention are agreed per pilot before setup. Ask for the data flow for your site on the first call; we do not assume one setup fits every customer.",
+      },
+    ],
+    deepLink: { href: "/command-center", label: "See how exceptions reach Command Center" },
+  },
+  {
+    path: "/whatsapp",
+    breadcrumbName: "Zovi on WhatsApp",
+    metaTitle: "Zovi: your AI business buddy on WhatsApp | Zoveto",
+    metaDescription:
+      "Zovi is Zoveto's AI on WhatsApp: it answers owners on cash, stock and orders from posted records, sends a Daily Hustle List, and asks before it acts.",
+    h1: "Meet Zovi, your AI business buddy on WhatsApp",
+    directAnswer:
+      "Zovi is Zoveto's AI on WhatsApp. It lets verified owners ask about cash, stock, orders, and tasks by text or voice note, and confirm actions before anything posts.\nEvery morning, Zovi sends a Daily Hustle List: a to-do plan built from posted records, with impact measured from the same records the next day.",
+    intro:
+      "Most WhatsApp tools for Indian businesses log chats or send invoices. Zovi turns WhatsApp into a control surface for the people who already have authority in the company: owners, directors, and managers. AI understands the request, transcribes Hindi or English voice notes, and writes the explanation; the figures themselves come from the same posted ledgers, stock, and orders the rest of Zoveto uses, never from the model guessing.",
+    sections: [
+      {
+        h2: "Ask the company in chat, confirm before it acts",
+        paragraphs: [
+          "Link a verified WhatsApp number to a person and a company role. That person can then ask for sales, receivables, stock risk, and open tasks as chat answers or as PDF reports, scoped to what their role is allowed to see.",
+          "Anything that changes work, such as creating a task or sending a customer reminder, asks for confirmation first. Owners set their own preferences for report timing, the Daily Hustle List, leak alerts, and good-news messages.",
+        ],
+        bullets: [
+          "Verified number plus role scoping; not every employee can ask for everything.",
+          "Reports as chat answers or shareable PDFs.",
+          "Confirmation before any action that creates work or sends outreach.",
+          "Same numbers as the web Command Center, because they read the same records.",
+        ],
+      },
+      {
+        h2: "The Daily Hustle List: a morning plan that comes from your books",
+        paragraphs: [
+          "Every morning at the owner's chosen hour, Zovi sends the Daily Hustle List: a short ranked plan built from posted data: dues to collect, orders that are stuck, customers who have gone quiet, late purchase orders, cold leads, stock at risk, and sales below cost.",
+          "The owner replies DONE or SKIP against each item, or taps a button. The next day, impact is measured from the same records, for example whether the overdue payment actually arrived. If a written summary would invent a figure that is not in the records, it is rejected.",
+        ],
+        bullets: [
+          "Rule-based to-dos from live company data, not a static checklist.",
+          "Interactive WhatsApp buttons: pick an item, mark done, skip, send, confirm, cancel.",
+          "One-tap payment reminders, quote follow-ups, and supplier chasers from the company number after you reply YES.",
+          "Monthly sales target pace: set a target and the morning plan shows whether you are behind.",
+          "ANALYSIS returns a PDF; IMPACT shows what changed since the plan.",
+        ],
+      },
+      {
+        h2: "Leak alerts and good news",
+        paragraphs: [
+          "Zoveto can check every fifteen minutes for below-cost sales, large discounts, credit given to customers who are already overdue, and stock write-offs, and message the owner when one appears. Owners can also switch on good-news messages for large orders and payments.",
+        ],
+      },
+      {
+        h2: "Voice notes, quiet hours, and your own business number",
+        paragraphs: [
+          "Owners can send Hindi or English voice notes; they are transcribed and handled like typed commands where transcription is enabled on the workspace. When the WhatsApp session has gone cold, Zoveto sends an approved 'update ready' template with a button to open the plan, so the morning message still arrives within Meta's rules.",
+          "Messages come from the customer's own WhatsApp Business number, so customer and company data stays on the company's own channel.",
+        ],
+      },
+      {
+        h2: "What it is not",
+        paragraphs: [
+          "It is not a general chatbot that answers anything with invented numbers, and it does not post money transactions unattended. Narratives only explain figures that come from SQL over posted records.",
+        ],
+      },
+      {
+        h2: "What you need to set it up",
+        paragraphs: [
+          "A WhatsApp Business Cloud API number with Meta template approval for messages sent outside the 24-hour session window, and the owner phones you want to verify. Voice transcription needs an AI transcription key configured on the workspace. Bring your WhatsApp Business number and one owner phone to the demo.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Do we need WhatsApp Business or Meta approval?",
+        a: "Yes. Zovi runs on the WhatsApp Business Cloud API, and messages outside the 24-hour session window need Meta-approved templates. It does not work on a personal WhatsApp number out of the box.",
+      },
+      {
+        q: "Can any employee message the system and get company data?",
+        a: "No. Access is tied to a verified number and that person's role, so a sales manager cannot pull finance reports their role does not allow.",
+      },
+      {
+        q: "Where do the numbers in WhatsApp replies come from?",
+        a: "From the same posted ledgers, stock, and orders the web Command Center uses. Written summaries are checked against those figures, and a summary that invents a number is rejected.",
+      },
+      {
+        q: "Will Zoveto send messages to our customers automatically?",
+        a: "Only after the owner confirms. Payment reminders, quote follow-ups, and supplier chasers go out from your company number after you reply YES, using approved templates.",
+      },
+      {
+        q: "Does it understand voice notes in Hindi?",
+        a: "Hindi and English voice notes are supported where transcription is enabled on the workspace. They are handled like typed commands.",
+      },
+      {
+        q: "Is the Daily Hustle List a forecast made up by AI?",
+        a: "No. Its to-dos come from rules over posted company data such as receivables, open orders, and stock levels. AI writes the summary and ranks what to explain, and any summary that introduces a figure not in the records is rejected. Impact is re-measured from the same records the next day.",
+      },
+    ],
+    deepLink: { href: "/command-center", label: "See the web Command Center" },
+  },
+  {
     path: "/warehouse-management-system-india",
     breadcrumbName: "Warehouse management",
     metaTitle: "Warehouse management system | Zoveto WMS",
@@ -452,10 +625,10 @@ const landings: SeoLanding[] = [
       },
       {
         q: "Where is automation visible in Zoveto?",
-        a: "Automation appears through alerts, exceptions, nudges, and module-level workflows tied to the same operating record.",
+        a: "Automation appears through alerts, exception queues, and module-level workflows on the web, and through Zovi, the AI on WhatsApp, and its Daily Hustle List morning plan for verified owners. All of it reads the same operating record.",
       },
     ],
-    deepLink: { href: "/modules/analytics", label: "Explore Intelligence capabilities" },
+    deepLink: { href: "/whatsapp", label: "Meet Zovi, the AI on WhatsApp" },
   },
   {
     path: "/gst-billing-software-india",

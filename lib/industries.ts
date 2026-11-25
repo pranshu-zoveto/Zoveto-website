@@ -1,6 +1,6 @@
 import type { Industry } from "@/types";
 import { SPARE_PARTS_PHASE1_FAQS } from "@/lib/phase1-spare-parts-industry";
-import { Factory, ShoppingCart, Package, Warehouse, BrickWall, type LucideIcon } from "lucide-react";
+import { Factory, ShoppingCart, Package, Warehouse, BrickWall, FlaskConical, type LucideIcon } from "lucide-react";
 
 export interface IndustryWithIcon extends Industry {
   icon: LucideIcon;
@@ -13,6 +13,7 @@ export const PUBLIC_INDUSTRY_SLUGS = [
   "spare-parts-trading",
   "warehousing",
   "stone-marble-tiles",
+  "cosmetics-fmcg",
 ] as const;
 
 export type PublicIndustrySlug = (typeof PUBLIC_INDUSTRY_SLUGS)[number];
@@ -898,6 +899,80 @@ export const industries: IndustryWithIcon[] = [
         q: "How should a stone trader evaluate fit?",
         a: "Bring a real WhatsApp thread, a stuck overdue, and how you currently confirm godown stock. If those three cannot sit on one record without replacing Tally, this is the wrong shape. If they can, book a demo with your locations and item list.",
       },
+    ],
+  },
+  {
+    slug: "cosmetics-fmcg",
+    name: "Cosmetics and FMCG manufacturing",
+    h1IndustryPhrase: "cosmetics and FMCG manufacturing",
+    icon: FlaskConical,
+    headline: "Formula, sample, BOM, batch, and invoice on one record",
+    heroSub:
+      "If your formula lives in a sheet, sample feedback lives on WhatsApp, and batch cost lives in someone’s head, you are quoting margin you cannot defend. Zoveto keeps brand, formula, sample, order, packaging BOM, production, finished-goods SKU, dispatch, and GST invoice on one operating record, so a contract manufacturer or in-house brand can see what was approved, what was built, and what it cost without rebuilding the story at month end.",
+    metaTitle: "Cosmetics & FMCG Manufacturing ERP Software | Zoveto",
+    metaDescription:
+      "Cosmetics and FMCG manufacturing ERP: formulas, samples, stability, artwork and packaging BOM on one system. Inventory, orders, dispatch, and finance included.",
+    painPoints: [
+      { title: "Formula versions live in spreadsheets", description: "The approved formula, the trial the chemist tweaked, and the version production used drift apart. Nobody can say with confidence which one the last batch followed." },
+      { title: "No batch cost until after the quote", description: "Ingredient cost, density, and packaging are worked out after the brand has already been quoted. Margin is discovered, not planned." },
+      { title: "Artwork changes without a maker-checker", description: "A label file is replaced the night before a run. Production prints what was in the folder, not what the brand approved." },
+      { title: "Stability studies float free of the formula", description: "Stability results sit in a separate file, so nobody can open a formula and see which study was run against it." },
+      { title: "Packaging BOM picks are guesswork", description: "Bottles, caps, cartons, and labels are counted by memory. A line stops because a component was never reserved for the order." },
+      { title: "Shortages that never become a purchase", description: "Planning spots a raw material gap, but it stays a comment in a sheet. Purchasing hears about it when the line is already waiting." },
+      { title: "Brands and customers are two different lists", description: "The brand you make for and the customer you invoice are not linked, so reorders, samples, and dues are traced by hand." },
+    ],
+    workflow: [
+      { stage: "Brand brief and sample", before: "Sample requests and feedback scattered across WhatsApp, email, and a lab notebook.", after: "Samples and NPD work sit on the brand record, and reuse only approved formulas when you choose to reuse one." },
+      { stage: "Formula approval", before: "Several sheet versions with no clear owner of the approved one.", after: "A formula master with ingredient cost, unit, and density, so the approved version is the one orders and BOMs read from." },
+      { stage: "Order and BOM", before: "Sales order and packaging BOM typed separately, often twice.", after: "Direct orders build the sales order and BOM together, with duplicate-click protection so the same order is not created twice." },
+      { stage: "Planning and purchase", before: "Shortages noticed on the floor, then chased by phone.", after: "Planning shortage rows open a purchase request linked to the right stock item, so the gap becomes a tracked purchase." },
+      { stage: "Production to invoice", before: "Finished goods, dispatch, and GST invoice reconciled by hand after the truck leaves.", after: "Finished-goods SKUs, dispatch, and the GST invoice post from the same record production closed." },
+    ],
+    relevantModules: ["inventory", "procurement", "wms", "finance", "crm"],
+    moduleRelevance: {
+      inventory: "Ingredient and packaging stock linked to formulas and BOMs, so on-hand is what production will actually consume.",
+      procurement: "Planning shortages open purchase requests tied to the exact stock item, with supplier follow-up on the same record.",
+      wms: "Finished goods picked and dispatched from posted stock, so what left the plant matches what finance will bill.",
+      finance: "GST invoices from posted dispatch, with cost built from approved formulas instead of a post-quote estimate.",
+      crm: "Brands linked to the customers you invoice, with samples, orders, and dues visible on one account.",
+    },
+    modulePlaybooks: [
+      { id: "formula", title: "Formula and ingredient master", href: "/modules/inventory", body: "Formulas are the source of truth for everything downstream. Zoveto keeps an ingredient master with unit, cost, and density, and a formula master where only approved formulas are used on reuse paths. When a sample or order reuses a formula, it reads the approved version rather than whichever sheet was opened last. That is what makes batch cost defensible at the quoting stage instead of a surprise after the batch is filled." },
+      { id: "npd", title: "Samples, NPD, and stability", href: "/modules/crm", body: "Sample and new product development work sits on the brand, so feedback and revisions are not lost in chat. Stability studies are linked to the formula under test, so anyone opening a formula can see which studies exist for it. This page does not claim every regulatory dossier template out of the box; it claims that samples, formulas, and stability records share one record instead of three folders." },
+      { id: "artwork", title: "Artwork with maker-checker", href: "/product", body: "Artwork moves through stages with a maker-checker step, so a label or carton file cannot be silently replaced before a run. Production prints the version that was approved, and the approval trail stays on the record. For contract manufacturers handling many brands, this is the difference between a reprint and a clean run." },
+      { id: "planning", title: "Packaging BOM and planning", href: "/modules/procurement", body: "Packaging BOMs list the bottles, caps, cartons, and labels an order needs, and in-house finished-goods SKUs can be created from the same flow. When planning finds a shortage, the row opens a purchase request linked to the correct stock item, so purchasing works from the same gap planning saw. Shortages stop being a comment in a sheet and become a purchase you can track to receipt." },
+      { id: "dispatch-finance", title: "Dispatch, invoice, and reports", href: "/modules/finance", body: "Finished goods dispatch from posted stock, and the GST invoice inherits what actually left the plant. FMCG reports export as CSV when an auditor or brand owner asks, built from posted records rather than a spreadsheet rebuilt for the meeting. Bring one live formula and packaging pack to a demo and walk it from brief to invoice." },
+    ],
+    systemFlowSteps: [
+      { title: "Brand and brief captured", detail: "The brand is linked to the customer you invoice, so samples, orders, and dues sit on one account." },
+      { title: "Sample built from an approved formula", detail: "Reuse paths read only approved formulas, with ingredient cost and density on the record." },
+      { title: "Stability and artwork approved", detail: "Stability studies link to the formula; artwork passes a maker-checker stage before production." },
+      { title: "Order builds the BOM", detail: "A direct order creates the sales order and packaging BOM together, protected against duplicate submission." },
+      { title: "Shortage opens a purchase", detail: "Planning shortage rows raise a purchase request linked to the right stock item." },
+      { title: "Production to finished goods", detail: "Finished-goods SKUs post from the run, so stock is what was actually made." },
+      { title: "Dispatch and GST invoice", detail: "Dispatch closes the operational record and the invoice inherits posted quantities." },
+    ],
+    outcomes: [
+      "Quotes built on approved formula cost instead of a post-batch estimate",
+      "Fewer reprints when artwork cannot change without a checked approval",
+      "Shortages that turn into tracked purchase requests instead of floor-side phone calls",
+      "One brand-to-invoice record for contract manufacturing and in-house brands",
+    ],
+    proofPoints: [
+      "Formulas, ingredients, packaging BOM, samples, stability, artwork maker-checker, and planning shortage to purchase request are live in the product today.",
+      "No fabricated client counts, compliance certifications, or rupee savings. Fit is judged on your own formula and packaging pack in a demo.",
+      "Regulatory dossier templates are not claimed out of the box. The claim is one operating record from brief to invoice.",
+    ],
+    homepageFeatures: ["Approved formula master", "Samples and stability", "Artwork maker-checker", "Shortage to purchase request"],
+    directAnswer:
+      "Cosmetics and FMCG manufacturers lose margin when formulas, samples, artwork, and batch cost live in separate sheets and chats.\nZoveto keeps brand, formula, sample, BOM, production, dispatch, and GST invoice on one operating record.",
+    faqs: [
+      { q: "Is Zoveto suitable for contract cosmetics manufacturers?", a: "Yes, that is the main fit: teams making products for several brands who need approved formulas, samples, packaging BOMs, and invoices linked per brand. In-house brands and FMCG plants with the same brief-to-invoice chain also fit." },
+      { q: "Can we keep formula versions under control?", a: "Formulas live in a formula master with ingredient cost, unit, and density. Reuse paths for samples and orders read only approved formulas, so production does not pick up an unapproved trial by accident." },
+      { q: "Does Zoveto handle stability studies and artwork approval?", a: "Stability studies are linked to the formula under test, and artwork moves through stages with a maker-checker step. Both sit on the same record as the formula and the order." },
+      { q: "Does Zoveto include regulatory dossier templates?", a: "Not out of the box. Zoveto keeps the operating record that regulatory work draws on: formulas, batches, stability, and artwork approvals. Bring your dossier requirements to a demo so fit is checked against your actual filings." },
+      { q: "What happens when planning finds a raw material shortage?", a: "The shortage row can open a purchase request linked to the correct stock item, so purchasing works from the same gap planning saw instead of a forwarded message." },
+      { q: "How should a cosmetics manufacturer evaluate Zoveto?", a: "Bring one live formula and its packaging pack to a demo. Walk it from brand brief to sample, order, BOM, production, dispatch, and GST invoice on your own data." },
     ],
   },
 ];

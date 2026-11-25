@@ -4,7 +4,7 @@ import Link from "next/link";
 import { LegalPageShell } from "@/components/legal/LegalPageShell";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: "Privacy Policy | Zoveto",
   description:
     "Zoveto Privacy Policy: how we collect, use, store, and protect personal and business data. GDPR and DPDP-aligned practices.",
   alternates: { canonical: canonicalUrl("/privacy") },

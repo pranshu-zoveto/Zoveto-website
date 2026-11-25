@@ -33,6 +33,33 @@ This format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 
+## [2026-11-25] - Zovi, Vision early access, Cosmetics & FMCG, title fix
+
+### Added
+- `/whatsapp` WhatsApp Command Centre + Growth Manager page (SEO landing layout, FAQPage + Breadcrumb JSON-LD, sitemap, llms.txt). Copy follows the 2026-11-23 feature gap brief honesty rules (Meta/WhatsApp Business setup stated; no invented figures).
+- `/industries/cosmetics-fmcg` industry page (formula master, samples/NPD, stability, artwork maker-checker, packaging BOM, shortage→PR). Flows into sitemap, /product, /pricing, /directory automatically.
+- homepage: `HomeOwnersAndIndustries` band ("Owners run mornings on WhatsApp" + links to all six industry pages). Homepage previously linked to one industry only.
+- command-center: "Same attention queue, on web and WhatsApp" section with evidence-backed recommendation copy and a link to `/whatsapp`.
+- faq: WhatsApp Command Centre / Growth Manager and Cosmetics & FMCG categories (6 entries).
+- tests: `lib/website-gap-p0.test.ts` (new pages, honesty guards, title template, internal links).
+
+### Changed
+- pricing: Intelligence module bullets now name WhatsApp Command Centre, Growth Manager, leak alerts, evidence-backed recommendations, exception queues (prices unchanged).
+- nav: "WhatsApp" link added (desktop + mobile). footer: Command Center, WhatsApp for owners, Manufacturing, Cosmetics & FMCG links.
+- ai-business-automation-india: deep link and "where is automation visible" answer point to `/whatsapp`.
+- command-center: title rewritten for search ("Command Center for owners: web and WhatsApp | Zoveto").
+- llms.txt: last-updated date and new canonical pages.
+
+- `/vision` Zoveto Vision page (camera AI for machines, bays, zones, movement), labelled **early access / pilot**, with a privacy section (DPDP Act, notice to staff, retention) for people tracking; footer + llms.txt + sitemap.
+
+### Changed (naming)
+- brand: "WhatsApp Command Centre" is marketed as **Zovi** ("your AI business buddy on WhatsApp"), and Growth Manager as Zovi's **Daily Hustle List**, across /whatsapp, homepage, Command Center, pricing, FAQ. Copy keeps the rule that AI explains and figures come from posted records. URL stays `/whatsapp`.
+
+### Fixed
+- seo: root title template `"%s | Zoveto"` doubled the brand on most pages (live: "Command Center | Zoveto | Zoveto"). Template is now `"%s"`; the seven legal/contact/implementation titles that lacked the brand now carry it.
+
+---
+
 ## [2026-09-15] - Product gap pages and module coverage
 
 ### Added

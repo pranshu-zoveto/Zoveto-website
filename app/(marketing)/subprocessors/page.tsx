@@ -5,7 +5,7 @@ import { LegalPageShell } from "@/components/legal/LegalPageShell";
 import { SUBPROCESSORS } from "@/lib/subprocessors";
 
 export const metadata: Metadata = {
-  title: "Subprocessors",
+  title: "Subprocessors | Zoveto",
   description: "Current third-party subprocessors used by Zoveto for infrastructure, analytics, billing, and communication.",
   alternates: { canonical: canonicalUrl("/subprocessors") },
   robots: { index: true, follow: true },

@@ -64,9 +64,9 @@ export const BILLING_MODULES = [
     monthlyPrice: 5999,
     requires: ["ERP"],
     highlights: [
-      "AI nudges on stalled leads",
-      "Low-stock & overdue alerts",
-      "WhatsApp automation",
+      "Zovi: AI on WhatsApp",
+      "Daily Hustle List",
+      "Leak alerts & exception queues",
       "MIS dashboards",
     ],
   },

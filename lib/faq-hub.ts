@@ -196,6 +196,48 @@ export const FAQ_HUB_CATEGORIES: readonly FaqHubCategory[] = [
       },
     ],
   },
+  {
+    id: "whatsapp-owners",
+    title: "Zovi: AI on WhatsApp and the Daily Hustle List",
+    items: [
+      {
+        question: "Can a business owner run Zoveto from WhatsApp?",
+        answer:
+          "Yes. A verified owner or manager number can ask for cash, receivables, stock risk, and open orders, get PDF reports, and confirm actions such as reminders. It needs a WhatsApp Business Cloud API number and Meta template approval.",
+      },
+      {
+        question: "What is Zovi's Daily Hustle List?",
+        answer:
+          "A ranked morning to-do list built by rules over posted data: dues to collect, stuck orders, quiet customers, late purchase orders, and stock risk. Owners reply DONE or SKIP, and impact is re-measured from records the next day.",
+      },
+      {
+        question: "Does Zovi make up numbers?",
+        answer:
+          "No. AI reads the question and writes the explanation, but figures come from SQL over the same posted records as the web Command Center. Written summaries that would introduce a figure not present in the records are rejected.",
+      },
+      {
+        question: "What are leak alerts?",
+        answer:
+          "Optional messages that flag below-cost sales, large discounts, credit to overdue customers, and stock write-offs, checked every fifteen minutes, with optional good-news messages for large orders and payments.",
+      },
+    ],
+  },
+  {
+    id: "cosmetics-fmcg",
+    title: "Cosmetics and FMCG manufacturing",
+    items: [
+      {
+        question: "Does Zoveto support cosmetics formula and sample management?",
+        answer:
+          "Yes. Zoveto has formula and ingredient masters, samples and NPD that reuse approved formulas, stability studies linked to formulas, artwork stages with maker-checker, and packaging BOMs, on the same record as orders and invoices.",
+      },
+      {
+        question: "Can a planning shortage create a purchase request in Zoveto?",
+        answer:
+          "Yes. In the cosmetics and FMCG flow, a planning shortage row can open a purchase request linked to the right stock item, so purchasing works from the same gap planning saw.",
+      },
+    ],
+  },
 ];
 
 /** Client + tests: categories whose Q/A contain the query (case-insensitive). Empty query returns all categories. */

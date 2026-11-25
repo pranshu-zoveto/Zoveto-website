@@ -173,6 +173,12 @@ export function Navbar() {
             </div>
 
             <Link
+              href="/whatsapp"
+              className="inline-flex h-9 items-center whitespace-nowrap text-sm font-medium leading-none text-muted transition-colors hover:text-foreground"
+            >
+              Zovi AI
+            </Link>
+            <Link
               href="/pricing"
               className="inline-flex h-9 items-center whitespace-nowrap text-sm font-medium leading-none text-muted transition-colors hover:text-foreground"
             >
@@ -318,6 +324,7 @@ export function Navbar() {
               {/* Main nav links */}
               {[
                 { label: "Home",         href: "/" },
+                { label: "Zovi AI",      href: "/whatsapp" },
                 { label: "Pricing",      href: "/pricing" },
                 { label: "Compare",      href: "/compare" },
                 { label: "ODI Score",    href: "/owner-dependency-score" },

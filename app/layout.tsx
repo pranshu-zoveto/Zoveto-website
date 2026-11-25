@@ -42,7 +42,8 @@ export const metadata: Metadata = {
   },
   title: {
     default: ZOVETO_SITE_DEFAULT_TITLE,
-    template: "%s | Zoveto",
+    // Page titles carry their own brand suffix; a "%s | Zoveto" template doubled it ("… | Zoveto | Zoveto").
+    template: "%s",
   },
   description: ZOVETO_ORGANIZATION_DESCRIPTION,
   keywords: [

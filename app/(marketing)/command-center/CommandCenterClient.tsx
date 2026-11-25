@@ -28,6 +28,25 @@ const QUEUE_ITEMS = [
   },
 ] as const;
 
+const CHANNEL_CARDS = [
+  {
+    title: "Owner mornings on WhatsApp",
+    points: [
+      "Zovi sends a Daily Hustle List: a ranked daily plan from receivables, stuck orders, quiet customers, and stock risk.",
+      "Reply DONE or SKIP; impact is re-measured from the same records the next day.",
+      "Leak alerts for below-cost sales, large discounts, and credit to overdue accounts.",
+    ],
+  },
+  {
+    title: "Recommendations that must show evidence",
+    points: [
+      "Every recommendation links back to the source records it came from.",
+      "Actions are confirmed by a person and can be reversed where the workflow allows.",
+      "No invented KPIs: written summaries only explain figures that exist in posted data.",
+    ],
+  },
+] as const;
+
 const BANDS = [
   { name: "Priorities", job: "Decisions" },
   { name: "MIS & KPIs", job: "Inventory and margin" },
@@ -231,6 +250,45 @@ export function CommandCenterClient() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+      </FluidMarketingSection>
+
+      <FluidMarketingSection band={bandIndexForSection(4)} overlapTop stackBase>
+        <section id="web-and-whatsapp" aria-labelledby="web-and-whatsapp-heading" className="scroll-mt-28 pt-8 md:pt-10">
+          <div className="container mx-auto max-w-content px-4 sm:px-6">
+            <div className="mb-8 max-w-2xl md:mb-10">
+              <h2
+                id="web-and-whatsapp-heading"
+                className="text-[clamp(1.9rem,2.6vw,2.5rem)] font-semibold tracking-tight text-foreground"
+              >
+                Same attention queue, on web and WhatsApp
+              </h2>
+              <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-muted md:text-base">
+                Owners do not always open a laptop first. The queue on this desk is also reachable from a verified
+                WhatsApp number, with the same numbers, because both read the same posted records.
+              </p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              {CHANNEL_CARDS.map((card) => (
+                <div key={card.title} className="rounded-xl border border-border bg-card px-6 py-7 md:px-8 md:py-8">
+                  <h3 className="text-lg font-semibold tracking-tight text-foreground md:text-xl">{card.title}</h3>
+                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted">
+                    {card.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 text-sm">
+              <Link
+                href="/whatsapp"
+                className="font-semibold text-blue underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue/40"
+              >
+                Meet Zovi, the AI on WhatsApp →
+              </Link>
+            </p>
           </div>
         </section>
       </FluidMarketingSection>

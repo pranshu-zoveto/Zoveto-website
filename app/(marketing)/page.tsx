@@ -11,6 +11,7 @@ import { HomeProductHero } from "@/components/sections/home/HomeProductHero";
 import { HomeProductConnects } from "@/components/sections/home/HomeProductConnects";
 import { HomeSystemIntro } from "@/components/sections/home/HomeSystemIntro";
 import { HomeSystemMobileGrid } from "@/components/sections/home/HomeSystemMobileGrid";
+import { HomeOwnersAndIndustries } from "@/components/sections/home/HomeOwnersAndIndustries";
 import { DashboardDesktopLoadingFallback } from "@/components/sections/home/DashboardDesktopLoadingFallback";
 
 const LogoStrip = dynamic(() => import("@/components/sections/LogoStrip"));
@@ -115,24 +116,27 @@ export default function Home() {
         <FeaturesSection />
       </FluidMarketingSection>
       <FluidMarketingSection band={bandIndexForSection(4)} overlapTop stackBase>
-        <ComparisonSection />
+        <HomeOwnersAndIndustries />
       </FluidMarketingSection>
       <FluidMarketingSection band={bandIndexForSection(5)} overlapTop stackBase>
-        <HeardThisBeforeSection />
+        <ComparisonSection />
       </FluidMarketingSection>
       <FluidMarketingSection band={bandIndexForSection(6)} overlapTop stackBase>
-        <HowItWorksLandingSection />
+        <HeardThisBeforeSection />
       </FluidMarketingSection>
       <FluidMarketingSection band={bandIndexForSection(7)} overlapTop stackBase>
-        <ZeroClientTrustSection context="home" />
+        <HowItWorksLandingSection />
       </FluidMarketingSection>
       <FluidMarketingSection band={bandIndexForSection(8)} overlapTop stackBase>
-        <PricingSection />
+        <ZeroClientTrustSection context="home" />
       </FluidMarketingSection>
       <FluidMarketingSection band={bandIndexForSection(9)} overlapTop stackBase>
-        <LandingFAQSection />
+        <PricingSection />
       </FluidMarketingSection>
       <FluidMarketingSection band={bandIndexForSection(10)} overlapTop stackBase>
+        <LandingFAQSection />
+      </FluidMarketingSection>
+      <FluidMarketingSection band={bandIndexForSection(11)} overlapTop stackBase>
         <FinalCTASection />
       </FluidMarketingSection>
     </div>

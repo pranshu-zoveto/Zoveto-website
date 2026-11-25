@@ -13,7 +13,7 @@ const PATH = "/implementation";
 
 const STEPS = [
   {
-    title: "Fit check",
+    title: "Implementation and fit check | Zoveto",
     desc: "A short demo maps your current tools, branch count, team roles, and the first operating loop worth fixing.",
   },
   {

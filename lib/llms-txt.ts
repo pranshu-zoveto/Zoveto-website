@@ -1,6 +1,6 @@
 import { COMPANY_FACTS } from "@/lib/company-facts";
 
-const LAST_UPDATED = "2026-05-19";
+const LAST_UPDATED = "2026-11-23";
 
 /** Plain-text llms.txt for AI crawlers and citation tools. */
 export function buildLlmsTxt(): string {
@@ -27,6 +27,9 @@ ${f.shortAnswer}
 - ${f.website}/
 - ${f.website}/product
 - ${f.website}/command-center
+- ${f.website}/whatsapp
+- ${f.website}/vision
+- ${f.website}/industries/cosmetics-fmcg
 - ${f.website}/pricing
 - ${f.website}/contact
 - ${f.website}/about

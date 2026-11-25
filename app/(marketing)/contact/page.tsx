@@ -4,7 +4,7 @@ import { canonicalUrl } from "@/lib/site";
 import ContactClient from "./ContactClient";
 
 export const metadata: Metadata = {
-  title: "Contact & Book a Demo",
+  title: "Contact & Book a Demo | Zoveto",
   description:
     "Book a free 30-minute demo. See the product with your industry context. Talk to the founders. No pitch deck. Just the system.",
   alternates: { canonical: canonicalUrl("/contact") },

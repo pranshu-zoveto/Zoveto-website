@@ -15,6 +15,8 @@ export const SITEMAP_EXCLUDED_PATHS = [
   "/modules/fmcg-cosmetics",
   "/modules/cosmetics-fmcg",
   "/modules/cosmetics",
+  "/blog/what-is-a-company-operating-system",
+  "/operational-proof/rock-tear-parts",
 ] as const;
 
 /**

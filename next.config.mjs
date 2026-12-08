@@ -218,6 +218,9 @@ const nextConfig = {
       { source: "/modules/fmcg-cosmetics", destination: "/industries/cosmetics-fmcg", permanent: true },
       { source: "/modules/cosmetics-fmcg", destination: "/industries/cosmetics-fmcg", permanent: true },
       { source: "/modules/cosmetics", destination: "/industries/cosmetics-fmcg", permanent: true },
+      // 404s reported in Search Console (Dec 2026).
+      { source: "/blog/what-is-a-company-operating-system", destination: "/blog/what-is-company-operating-system", permanent: true },
+      { source: "/operational-proof/rock-tear-parts", destination: "/industries/stone-marble-tiles", permanent: true },
       {
         source: "/case-studies",
         destination: "/operational-proof",

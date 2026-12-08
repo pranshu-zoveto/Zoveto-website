@@ -42,13 +42,13 @@ export const metadata: Metadata = {
     description:
       "A 3-minute diagnostic for owner-led businesses. Find bottlenecks in approvals, pricing, dashboards, process knowledge, and succession readiness.",
     url: canonicalUrl(PATH),
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Owner Dependency Score Calculator | Zoveto",
     description: "Find out how much your business depends on you and what to fix first.",
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
 };
 

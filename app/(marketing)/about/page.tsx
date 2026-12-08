@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     description:
       "Why Zoveto exists: fewer blind spots, cleaner records, and operating control for teams that run real inventory, sales, finance, and people workflows.",
     url: canonicalUrl("/about"),
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "About Zoveto | Company OS built from shop-floor operating pain",
     description: "The story behind Zoveto: replacing chat-and-sheet operations with one accountable company OS.",
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
 };
 

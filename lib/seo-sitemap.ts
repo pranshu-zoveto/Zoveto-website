@@ -8,6 +8,14 @@ import { COMPARE_PAGES } from "@/lib/compare-pages";
 import { PUBLIC_INDUSTRY_SLUGS } from "@/lib/industries";
 import { isSitemapExcludedPath, normalizePathname } from "@/lib/seo-crawl-policy";
 import { canonicalUrl } from "@/lib/site";
+import SITEMAP_LASTMOD from "@/lib/generated/sitemap-lastmod.json";
+
+const LASTMOD: Record<string, string> = SITEMAP_LASTMOD;
+
+/** Real per-route last-modified date (from git, see scripts/generate-sitemap-lastmod.mjs). */
+function routeLastMod(path: string, group?: string): string | undefined {
+  return LASTMOD[path] ?? (group ? LASTMOD[group] : undefined);
+}
 
 type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
@@ -64,7 +72,8 @@ function entry(
 ): MetadataRoute.Sitemap[number] {
   return {
     url: canonicalUrl(path),
-    lastModified: opts.lastModified ?? new Date().toISOString(),
+    // Omit lastmod rather than stamping every URL with the deploy time.
+    ...(opts.lastModified ? { lastModified: opts.lastModified } : {}),
     changeFrequency: opts.changeFrequency,
     priority: opts.priority,
   };
@@ -86,18 +95,16 @@ function dedupeSitemapEntries(entries: MetadataRoute.Sitemap): MetadataRoute.Sit
 
 /** Builds the full indexable sitemap from live content registries. */
 export function buildSitemapEntries(opts: { cmsBlogPosts?: readonly CmsBlogSitemapPost[] } = {}): MetadataRoute.Sitemap {
-  const now = new Date().toISOString();
-
   const staticPages = INDEXABLE_STATIC_PAGES.map((page) =>
     entry(page.path, {
       changeFrequency: page.changeFrequency,
       priority: page.priority,
-      lastModified: now,
+      lastModified: routeLastMod(page.path),
     }),
   );
 
   const seoLandings = SEO_LANDING_PATHS.map((path) =>
-    entry(path, { changeFrequency: "monthly", priority: 0.78, lastModified: now }),
+    entry(path, { changeFrequency: "monthly", priority: 0.78, lastModified: routeLastMod(path) }),
   );
 
   const blogPosts = BLOG_POSTS.map((post) =>
@@ -117,14 +124,18 @@ export function buildSitemapEntries(opts: { cmsBlogPosts?: readonly CmsBlogSitem
   );
 
   const modulePages = modules.map((m) =>
-    entry(`/modules/${m.slug}`, { changeFrequency: "monthly", priority: 0.7, lastModified: now }),
+    entry(`/modules/${m.slug}`, {
+      changeFrequency: "monthly",
+      priority: 0.7,
+      lastModified: routeLastMod(`/modules/${m.slug}`, "/modules/*"),
+    }),
   );
 
   const operationalProofPages = getAllProofSlugs().map((slug) =>
     entry(`/operational-proof/${slug}`, {
       changeFrequency: "monthly",
       priority: 0.76,
-      lastModified: now,
+      lastModified: routeLastMod(`/operational-proof/${slug}`, "/operational-proof/*"),
     }),
   );
 
@@ -132,7 +143,7 @@ export function buildSitemapEntries(opts: { cmsBlogPosts?: readonly CmsBlogSitem
     entry(`/compare/${page.slug}`, {
       changeFrequency: "monthly",
       priority: 0.74,
-      lastModified: now,
+      lastModified: routeLastMod(`/compare/${page.slug}`, "/compare/*"),
     }),
   );
 
@@ -140,7 +151,7 @@ export function buildSitemapEntries(opts: { cmsBlogPosts?: readonly CmsBlogSitem
     entry(`/industries/${slug}`, {
       changeFrequency: "monthly",
       priority: 0.77,
-      lastModified: now,
+      lastModified: routeLastMod(`/industries/${slug}`, "/industries/*"),
     }),
   );
 

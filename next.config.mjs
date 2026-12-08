@@ -213,6 +213,11 @@ const nextConfig = {
         destination: "https://zoveto.com/:path*",
         permanent: true,
       },
+      // Legacy Cosmetics & FMCG slugs (404 in GSC) -> live industry page.
+      { source: "/industries/fmcg-cosmetics", destination: "/industries/cosmetics-fmcg", permanent: true },
+      { source: "/modules/fmcg-cosmetics", destination: "/industries/cosmetics-fmcg", permanent: true },
+      { source: "/modules/cosmetics-fmcg", destination: "/industries/cosmetics-fmcg", permanent: true },
+      { source: "/modules/cosmetics", destination: "/industries/cosmetics-fmcg", permanent: true },
       {
         source: "/case-studies",
         destination: "/operational-proof",

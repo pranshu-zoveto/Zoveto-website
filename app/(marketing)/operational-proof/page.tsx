@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     description:
       "Operational patterns from real teams: before/after workflow redesign across inventory, orders, and finance.",
     url: canonicalUrl("/operational-proof"),
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Operating Patterns | Zoveto",
     description: "Real operational patterns and outcomes, not fictional case studies.",
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
 };
 

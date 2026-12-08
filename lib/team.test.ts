@@ -15,8 +15,10 @@ describe("team data", () => {
     assert.equal(TEAM_MEMBERS.length, 2);
     assert.equal(TEAM_MEMBERS[0]!.id, "gourvansh-raina");
     assert.equal(TEAM_MEMBERS[1]!.id, "pranshu-gupta");
-    assert.match(TEAM_MEMBERS[0]!.role, /Co-Founder,\s*Zoveto/i);
-    assert.match(TEAM_MEMBERS[1]!.role, /Co-Founder,\s*Zoveto/i);
+    assert.equal(TEAM_MEMBERS[0]!.name, "Gourvansh Raina");
+    assert.match(TEAM_MEMBERS[0]!.role, /^Co-founder,\s*Zoveto/);
+    assert.equal(TEAM_MEMBERS[1]!.name, "Pranshu Gupta");
+    assert.match(TEAM_MEMBERS[1]!.role, /^Founder,\s*Zoveto/);
   });
 
   it("requires image URLs and 2–3 bio paragraphs", () => {

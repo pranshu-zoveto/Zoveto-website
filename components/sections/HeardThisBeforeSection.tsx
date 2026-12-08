@@ -6,7 +6,7 @@ import { IconCard } from "@/components/ui/IconCard";
 const PAIN_PROOF_CARDS = [
   {
     quote: "I still have to check everything myself.",
-    proof: "89% fewer approval escalations",
+    proof: "Approvals routed with an audit trail",
   },
   {
     quote: "We spend more time collecting data than using it.",
@@ -14,14 +14,14 @@ const PAIN_PROOF_CARDS = [
   },
   {
     quote: "We know the process is broken. Nobody has time to fix it.",
-    proof: "94% fewer dispatch errors",
+    proof: "Dispatch scanned against the order",
   },
 ];
 
 const PROOF_STRIP_METRICS = [
-  { value: "92%", label: "Revenue signals visible in real time" },
-  { value: "-4 hrs", label: "Saved per manager per week" },
-  { value: "Day 1", label: "Teams stopped using Excel manually" },
+  { value: "Live", label: "Revenue, stock, and cash on one dashboard" },
+  { value: "One record", label: "Sales, warehouse, and ledger stay in sync" },
+  { value: "15 days", label: "Free trial on the plan you choose" },
 ];
 
 export function HeardThisBeforeSection() {
@@ -34,7 +34,7 @@ export function HeardThisBeforeSection() {
             Every founder we talk to says this
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base text-muted md:text-lg">
-            These are real conversations before businesses switch to Zoveto.
+            What operators tell us on discovery calls, and what Zoveto changes.
           </p>
         </div>
 

@@ -70,15 +70,12 @@ export function ComparisonSection() {
 
             <div className="mt-8 grid gap-3 md:grid-cols-2 md:gap-x-6">
               <p className="text-xs font-medium uppercase tracking-wide text-muted-2">
-                Missing <span className="font-mono-geist font-semibold text-blue">30%</span> operational data
+                Spreadsheets leave <span className="font-mono-geist font-semibold text-blue">gaps</span> in operational data
               </p>
               <p className="text-xs font-medium uppercase tracking-wide text-muted-2">
-                <span className="font-mono-geist font-semibold text-blue">Zero</span> revenue leakage architecture
+                <span className="font-mono-geist font-semibold text-blue">One</span> record, no re-keying between tools
               </p>
             </div>
-            <p className="mt-3 text-xs text-muted-2">
-              Comparative percentages reflect anonymized implementation observations and vary by workflow maturity.
-            </p>
             <p className="mt-4 text-xs text-muted">
               Evaluating named vendors? See{" "}
               <Link href="/compare" className="font-medium text-blue underline-offset-4 hover:underline">

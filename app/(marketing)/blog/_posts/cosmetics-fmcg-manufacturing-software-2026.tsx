@@ -192,11 +192,11 @@ export default function CosmeticsFmcgManufacturingSoftware2026() {
       </ul>
       <p>
         See how it applies to your operation on the{" "}
-        <Link href="/industries/fmcg-cosmetics" className="font-medium text-blue underline-offset-4 hover:underline">
+        <Link href="/industries/cosmetics-fmcg" className="font-medium text-blue underline-offset-4 hover:underline">
           Cosmetics &amp; FMCG industry page
         </Link>
         , explore the{" "}
-        <Link href="/modules/fmcg-cosmetics" className="font-medium text-blue underline-offset-4 hover:underline">
+        <Link href="/industries/cosmetics-fmcg" className="font-medium text-blue underline-offset-4 hover:underline">
           Formula &amp; Compliance module
         </Link>{" "}
         directly, or{" "}

@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     description:
       "Five independently purchasable modules. Two bundles for better value. One enterprise option. No lock-in until you're sure.",
     url: canonicalUrl("/pricing"),
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Zoveto pricing | Modular — pick what you need",
     description: "Buy only the modules you need. Bundle for better rates. Scale without lock-in.",
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
 };
 

@@ -3,7 +3,9 @@ import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ZOVETO_ORGANIZATION_DESCRIPTION, ZOVETO_SITE_DEFAULT_TITLE } from "@/lib/brand-entity";
-import { BRAND_CANONICAL_ORIGIN, BRAND_LOGO_ICON } from "@/lib/branding";
+import { BRAND_LOGO_ICON } from "@/lib/branding";
+import { OG_IMAGE_ALT, OG_IMAGE_PATH } from "@/lib/og-image";
+import { TWITTER_HANDLE } from "@/lib/social";
 import { siteUrl } from "@/lib/site";
 
 const geistSans = Geist({
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   icons: {
     icon: [{ url: BRAND_LOGO_ICON, type: "image/svg+xml" }],
-    apple: [{ url: BRAND_LOGO_ICON, type: "image/svg+xml" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
     shortcut: [BRAND_LOGO_ICON],
   },
   title: {
@@ -65,26 +67,23 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: BRAND_CANONICAL_ORIGIN,
+    // "./" resolves to the current route, so pages without their own openGraph get a self og:url.
+    url: "./",
     siteName: "Zoveto",
-    title: ZOVETO_SITE_DEFAULT_TITLE,
-    description: ZOVETO_ORGANIZATION_DESCRIPTION,
+    // title/description intentionally omitted: Next fills them from each page's own title/description.
     images: [
       {
-        url: "/og-image.png",
+        url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: "Zoveto, Company Operating System for SMBs.",
+        alt: OG_IMAGE_ALT,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: ZOVETO_SITE_DEFAULT_TITLE,
-    description: ZOVETO_ORGANIZATION_DESCRIPTION,
-    images: ["/og-image.png"],
-    creator: "@zoveto",
-    site: "@zoveto",
+    images: [{ url: OG_IMAGE_PATH, width: 1200, height: 630, alt: OG_IMAGE_ALT }],
+    ...(TWITTER_HANDLE ? { creator: TWITTER_HANDLE, site: TWITTER_HANDLE } : {}),
   },
   robots: {
     index: true,
@@ -98,11 +97,8 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: `${BRAND_CANONICAL_ORIGIN}/`,
-    languages: {
-      en: `${BRAND_CANONICAL_ORIGIN}/`,
-      "en-IN": `${BRAND_CANONICAL_ORIGIN}/`,
-    },
+    // Self-canonical by default; pages that set their own canonical override this.
+    canonical: "./",
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,

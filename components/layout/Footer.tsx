@@ -1,9 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import FooterNewsletter from "@/components/layout/FooterNewsletter";
-import { LINKEDIN_COMPANY_URL } from "@/lib/social";
+import { INSTAGRAM_URL, LINKEDIN_COMPANY_URL, TWITTER_URL } from "@/lib/social";
 import { EARLY_ACCESS_CTA_HREF, EARLY_ACCESS_CTA_LABEL } from "@/lib/marketing-cta";
 import { cn } from "@/lib/utils";
+import { CONTACT_PHONE_TEL, getContactPhoneDisplay } from "@/lib/whatsapp-float";
+import { LEAD_STAFF_INBOX } from "@/lib/lead-intake-mail";
 
 const LINK_COLS: { title: string; links: { label: string; href: string }[] }[] = [
   {
@@ -65,8 +67,8 @@ const LINK_COLS: { title: string; links: { label: string; href: string }[] }[] =
     title: "Social",
     links: [
       { label: "LinkedIn", href: LINKEDIN_COMPANY_URL },
-      { label: "Instagram", href: "https://www.instagram.com/zoveto.os/" },
-      { label: "X", href: "https://twitter.com/zoveto" },
+      { label: "Instagram", href: INSTAGRAM_URL },
+      ...(TWITTER_URL ? [{ label: "X", href: TWITTER_URL }] : []),
     ],
   },
 ];
@@ -91,6 +93,15 @@ export function Footer() {
             <p className="mt-7 text-[15px] leading-relaxed text-muted">
               Software for teams that need clean records before the day ends.
             </p>
+            <address className="mt-5 flex flex-col gap-1.5 text-[15px] not-italic leading-relaxed text-muted">
+              <a href={CONTACT_PHONE_TEL} className="font-medium text-foreground hover:text-foreground/90">
+                {getContactPhoneDisplay()}
+              </a>
+              <a href={`mailto:${LEAD_STAFF_INBOX}`} className="hover:text-foreground">
+                {LEAD_STAFF_INBOX}
+              </a>
+              <span>Mon–Fri, 10:00 AM–7:00 PM IST</span>
+            </address>
             <p className="mt-7 font-mono-geist text-[10px] font-semibold uppercase leading-relaxed tracking-label text-muted">
               © {year} Zoveto Technologies. All rights reserved.
             </p>

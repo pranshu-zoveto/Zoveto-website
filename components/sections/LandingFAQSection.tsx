@@ -42,7 +42,7 @@ const FAQ_CATEGORIES: FAQCategory[] = [
       {
         question: "Are there free inventory tools for growing SMBs?",
         answer:
-          "Free tools help early teams start, but they usually cap users, records, and workflows quickly. As complexity grows, hidden coordination cost becomes the real expense. Zoveto has a free entry tier and paid plans that scale without data fragmentation.",
+          "Free tools help early teams start, but they usually cap users, records, and workflows quickly. As complexity grows, hidden coordination cost becomes the real expense. Zoveto starts with a 15-day free trial on the plan you choose, and paid plans scale without data fragmentation.",
       },
       {
         question: "Inventory software cost and features: what should you compare?",

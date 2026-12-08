@@ -42,13 +42,13 @@ export const metadata: Metadata = {
     title: "Reorder Point Calculator | Zoveto",
     description: "Calculate reorder points and connect inventory planning to Zoveto workflows.",
     url: canonicalUrl(PATH),
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Reorder Point Calculator | Zoveto",
     description: "Free reorder point calculator for inventory teams.",
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
 };
 

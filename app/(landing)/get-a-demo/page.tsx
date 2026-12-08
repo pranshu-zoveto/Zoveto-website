@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Get a Demo — Zoveto",
     description: "See your data in Zoveto in 15 minutes. GST-native, INR billing, Razorpay built in.",
     url: canonicalUrl("/get-a-demo"),
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
 };
 

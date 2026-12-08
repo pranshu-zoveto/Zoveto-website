@@ -14,7 +14,7 @@ export function ProductSoftwareApplicationSchema() {
     operatingSystem: "Web",
     description: ZOVETO_ORGANIZATION_DESCRIPTION,
     url: `${base}/product`,
-    image: `${base}/og-image.png`,
+    image: `${base}/og/zoveto-og-1200x630.png`,
     areaServed: {
       "@type": "Country",
       name: "India",

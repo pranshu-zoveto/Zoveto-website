@@ -11,6 +11,10 @@ export const SITEMAP_EXCLUDED_PATHS = [
   "/privacy-policy",
   "/terms-of-service",
   "/modules/hr",
+  "/industries/fmcg-cosmetics",
+  "/modules/fmcg-cosmetics",
+  "/modules/cosmetics-fmcg",
+  "/modules/cosmetics",
 ] as const;
 
 /**
@@ -26,9 +30,11 @@ export const ROBOTS_DISALLOW_PREFIXES = [
   "/admin",
   "/dashboard",
   "/login",
-  "/app",
+  // "/app" alone would also block /apple-touch-icon.png (robots rules are prefix matches).
+  "/app$",
+  "/app/",
   "/go/",
-  "/_next/",
+  // /_next/ is NOT disallowed: Google needs CSS/JS to render pages.
   "/signup",
 ] as const;
 

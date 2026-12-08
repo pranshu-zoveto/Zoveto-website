@@ -19,7 +19,9 @@ export function buildPageMetadata(input: PageMetadataInput): Metadata {
   const index = !noindex;
   const follow = input.follow ?? (noindex ? false : true);
   const url = canonicalUrl(pathname);
-  const ogImage = input.ogImage ?? "/og-image.png";
+  const ogImage = input.ogImage
+    ? { url: input.ogImage }
+    : { url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" };
 
   return {
     title,

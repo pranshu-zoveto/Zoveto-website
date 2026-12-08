@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { bookDemo } from "@/lib/api";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
@@ -37,6 +37,19 @@ export function DemoBookingForm() {
   const [preferredTime, setPreferredTime] = useState("");
   const [message, setMessage] = useState("");
   const [consentGiven, setConsentGiven] = useState(false);
+  // Lead context from CTA links such as /contact?intent=operational-proof&slug=inventory-chaos
+  const [leadContext, setLeadContext] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const intent = params.get("intent")?.slice(0, 60);
+    const slug = params.get("slug")?.slice(0, 80);
+    if (intent || slug) {
+      setLeadContext([intent, slug].filter(Boolean).join(" / "));
+      trackMarketingEvent("contact_intent_view", { intent: intent ?? "", slug: slug ?? "" });
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,7 +94,9 @@ export function DemoBookingForm() {
         phone: phone.trim() || undefined,
         preferredDate: preferredDate || undefined,
         preferredTime: preferredTime || undefined,
-        message: message.trim() || undefined,
+        message:
+          [leadContext ? `[Came from: ${leadContext}]` : "", message.trim()].filter(Boolean).join("\n") ||
+          undefined,
       });
       setStatus("success");
       trackMarketingEvent("demo_request_submit", {
@@ -92,6 +107,7 @@ export function DemoBookingForm() {
         timeline,
         preferred_date: preferredDate,
         preferred_time: preferredTime,
+        lead_context: leadContext ?? "",
       });
       trackEvent("generate_lead", {
         method: "demo_booking_form",

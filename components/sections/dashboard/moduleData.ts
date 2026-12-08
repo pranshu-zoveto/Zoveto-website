@@ -25,8 +25,8 @@ export const MODULES: DashboardModule[] = [
     headline: "Run your warehouse like a machine.",
     body: "Current stock by location. Structured pick, pack, and dispatch workflows. Lot tracking with FIFO/FEFO. Barcode-driven operations. Your team stops reacting and starts executing.",
     stats: [
-      { value: "40%", label: "Fewer stockouts" },
-      { value: "3×", label: "Faster dispatch" },
+      { value: "FIFO/FEFO", label: "Lot and expiry tracking" },
+      { value: "Barcode", label: "Pick, pack, and dispatch" },
       { value: "Zero", label: "Excel runbooks" },
     ],
     bullets: [
@@ -46,9 +46,9 @@ export const MODULES: DashboardModule[] = [
     headline: "Procurement that runs on logic, not follow-ups.",
     body: "Auto-generate purchase orders from stock levels. Compare suppliers in one place. Full 3-way matching before payments are released.",
     stats: [
-      { value: "~8%", label: "Procurement leakage caught" },
-      { value: "100%", label: "GRN-PO matching" },
-      { value: "2 days", label: "PO cycle time" },
+      { value: "Auto", label: "POs from reorder points" },
+      { value: "3-way", label: "PO, GRN, and invoice match" },
+      { value: "One view", label: "Supplier price comparison" },
     ],
     bullets: [
       "Auto purchase requests from reorder points",
@@ -67,9 +67,9 @@ export const MODULES: DashboardModule[] = [
     headline: "Close deals. Never lose a follow-up.",
     body: "Track your full sales pipeline from lead to payment. Follow up on WhatsApp, email, or SMS. Every order syncs with inventory and finance. No missed revenue.",
     stats: [
-      { value: "23%", label: "Higher conversion" },
-      { value: "Zero", label: "Revenue leakage (target)" },
-      { value: "4 min", label: "Avg. quotation time" },
+      { value: "WhatsApp", label: "Lead capture and follow-up" },
+      { value: "1 click", label: "Quotation to sales order" },
+      { value: "GST", label: "Invoices, e-invoices, e-way bills" },
     ],
     bullets: [
       "Lead capture from WhatsApp, email, SMS, web, and referrals",
@@ -88,9 +88,9 @@ export const MODULES: DashboardModule[] = [
     headline: "HR that actually works for your team.",
     body: "Attendance, payroll, and compliance in one place.Automated calculations. No manual work.",
     stats: [
-      { value: "100%", label: "Payroll accuracy" },
-      { value: "8 hrs", label: "Saved/month on payroll" },
-      { value: "Zero", label: "Compliance penalties" },
+      { value: "PF · ESI · PT", label: "Auto-calculated in payroll" },
+      { value: "Mobile", label: "Attendance and leave approvals" },
+      { value: "WhatsApp", label: "Salary slips delivered" },
     ],
     bullets: [
       "Biometric / mobile attendance integration",
@@ -110,8 +110,8 @@ export const MODULES: DashboardModule[] = [
     body: "Daily P&L, Balance Sheet, and Cash Flow. GST returns auto-prepared. Every sale, purchase, and payment posts automatically to your ledger.",
     stats: [
       { value: "Live", label: "P&L and cash flow" },
-      { value: "100%", label: "GST compliance" },
-      { value: "1 click", label: "GST return filing" },
+      { value: "GSTR-1/3B", label: "Returns auto-prepared" },
+      { value: "Auto", label: "Ledger posting from every sale" },
     ],
     bullets: [
       "Double-entry accounting: auto-posted",

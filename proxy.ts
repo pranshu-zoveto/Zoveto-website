@@ -59,10 +59,11 @@ function canonicalHostRedirect(request: NextRequest): NextResponse | null {
 
   const host = hostHeader.split(":")[0]?.toLowerCase();
   if (host === "www.zoveto.com") {
-    const url = request.nextUrl.clone();
-    url.protocol = "https:";
-    url.host = "zoveto.com";
-    return NextResponse.redirect(url, 308);
+    // Build a fresh absolute URL: cloning nextUrl and setting .host can keep the
+    // incoming www host behind Vercel's proxy, which produced a www -> www 308 loop.
+    const { pathname, search } = request.nextUrl;
+    const target = new URL(`${pathname}${search}`, "https://zoveto.com");
+    return NextResponse.redirect(target.toString(), 301);
   }
 
   const { pathname } = request.nextUrl;
@@ -72,15 +73,8 @@ function canonicalHostRedirect(request: NextRequest): NextResponse | null {
     return NextResponse.redirect(url, 308);
   }
 
-  if (
-    (request.method === "GET" || request.method === "HEAD") &&
-    pathname === "/contact" &&
-    (request.nextUrl.searchParams.has("intent") || request.nextUrl.searchParams.has("slug"))
-  ) {
-    const url = request.nextUrl.clone();
-    url.search = "";
-    return NextResponse.redirect(url, 308);
-  }
+  // /contact keeps intent, slug and UTM params: the page reads them to set context.
+  // (Previously these were 308-stripped, which lost lead intent from operational-proof CTAs.)
 
   return null;
 }

@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     description:
       "Practical, authoritative guides on ERP, GST compliance, WMS, and AI for SMBs. No filler, no fluff.",
     url: canonicalUrl("/blog"),
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Zoveto Blog: ERP & Ops Insights for SMBs",
     description:
       "Practical, authoritative guides on ERP, GST compliance, WMS, and AI for SMBs.",
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
 };
 

@@ -124,11 +124,13 @@ export default function CompanyFactsPage() {
                     LinkedIn
                   </a>
                 </li>
-                <li>
-                  <a href={f.social.twitter} className="text-blue hover:underline" rel="noopener noreferrer">
-                    X (Twitter)
-                  </a>
-                </li>
+                {f.social.twitter ? (
+                  <li>
+                    <a href={f.social.twitter} className="text-blue hover:underline" rel="noopener noreferrer">
+                      X (Twitter)
+                    </a>
+                  </li>
+                ) : null}
                 <li>
                   <a href={f.social.instagram} className="text-blue hover:underline" rel="noopener noreferrer">
                     Instagram

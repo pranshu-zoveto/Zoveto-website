@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     description:
       "Security, privacy posture, subprocessors, and legal safeguards for teams evaluating Zoveto.",
     url: canonicalUrl("/security"),
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Security at Zoveto | Infrastructure, Compliance, Data Protection",
     description: "Security and compliance details for Zoveto.",
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
 };
 

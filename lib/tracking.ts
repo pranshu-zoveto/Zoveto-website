@@ -44,7 +44,8 @@ export type MarketingEventName =
   | "calendly_booking"
   | "signup_completed"
   | "trial_started"
-  | "404_error";
+  | "404_error"
+  | "contact_intent_view";
 
 declare global {
   interface Window {

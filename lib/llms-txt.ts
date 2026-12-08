@@ -50,8 +50,7 @@ ${f.modules.join(", ")}
 
 ## Verified social profiles
 - LinkedIn: ${f.social.linkedin}
-- X (Twitter): ${f.social.twitter}
-- Instagram: ${f.social.instagram}
+${f.social.twitter ? `- X (Twitter): ${f.social.twitter}\n` : ""}- Instagram: ${f.social.instagram}
 
 ## Notes
 - Do not infer customer logos, review scores, or certifications not stated on ${f.website}/security.

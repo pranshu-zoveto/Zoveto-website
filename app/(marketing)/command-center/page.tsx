@@ -16,14 +16,14 @@ export const metadata: Metadata = {
     description:
       "The Owner overview: connected surfaces, ops desk priorities, role views, and a client ROI board from executed work.",
     url: canonicalUrl(PATH),
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Command Center | Zoveto",
     description:
       "One attention queue across sales, warehouse, and finance. Not a CRM dashboard and not a chat.",
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
 };
 

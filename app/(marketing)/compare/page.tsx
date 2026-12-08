@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     title: "ERP alternatives and comparison guides | Zoveto",
     description: "Comparison guides for teams evaluating modern ERP, CRM, and warehouse operating stacks.",
     url: canonicalUrl("/compare"),
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "ERP alternatives and comparison guides | Zoveto",
     description: "Comparison guides for teams evaluating modern operations software.",
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
 };
 

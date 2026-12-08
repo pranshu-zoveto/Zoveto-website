@@ -53,7 +53,7 @@ const PricingSection = dynamic(() => import("@/components/sections/PricingSectio
 export const metadata: Metadata = {
   title: "Zoveto, Company Operating System | ERP, CRM, Warehouse & AI in One",
   description:
-    "Stop running your business on disconnected tools. Zoveto connects inventory, sales, warehouse, finance, HR, and AI agents around one operating record. Go live in 2-4 weeks.",
+    "Stop running your business on disconnected tools. Zoveto connects inventory, sales, warehouse, finance, HR, and AI agents around one operating record. Start with a 15-day free trial.",
   keywords: [
     "business operating system",
     "ZOVETO ERP",
@@ -70,14 +70,14 @@ export const metadata: Metadata = {
     description:
       "Zoveto gives inventory, sales, warehouse, finance, and HR one operating record, so teams stop rebuilding the truth in spreadsheets.",
     url: BRAND_CANONICAL_ORIGIN,
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "One system. Entire company. | Zoveto",
     description:
       "Inventory, sales, warehouse, finance, and HR on one operating record, without the daily export-and-chase loop.",
-    images: ["/og-image.png"],
+    images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
 };
 

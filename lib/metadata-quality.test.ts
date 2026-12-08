@@ -80,12 +80,12 @@ describe("metadata quality for key routes", () => {
     assert.equal(robots.follow, false);
   });
 
-  it("root layout alternates and homepage canonical stay aligned (hreflang + no slash mismatch)", () => {
+  it("root layout defaults to self-canonical and self og:url (never the homepage for every route)", () => {
     const layoutSource = fs.readFileSync(path.join(process.cwd(), "app/layout.tsx"), "utf8");
     assert.ok(layoutSource.includes("alternates:"), "root layout must define metadata.alternates");
-    assert.ok(layoutSource.includes("languages:"), "root layout alternates must include hreflang languages");
-    assert.ok(layoutSource.includes('"en-IN"') && layoutSource.includes("en:"), "hreflang must include en and en-IN");
-    assert.ok(layoutSource.includes("canonical:"), "root layout must set canonical");
+    assert.ok(layoutSource.includes('canonical: "./"'), "root canonical must resolve to the current route");
+    assert.ok(layoutSource.includes('url: "./"'), "root og:url must resolve to the current route");
+    assert.ok(!layoutSource.includes("languages:"), "root must not point every page's hreflang at the homepage");
     assert.equal(homeMetadata.alternates?.canonical, BRAND_CANONICAL_ORIGIN);
   });
 });

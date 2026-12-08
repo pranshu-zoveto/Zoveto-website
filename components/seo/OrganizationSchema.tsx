@@ -1,9 +1,9 @@
 import React from "react";
 import { ZOVETO_ORGANIZATION_DESCRIPTION } from "@/lib/brand-entity";
-import { BRAND_LOGO_ICON } from "@/lib/branding";
 import { LEAD_STAFF_INBOX } from "@/lib/lead-intake-mail";
 import { VERIFIED_SAME_AS } from "@/lib/social";
 import { siteUrl } from "@/lib/site";
+import { WHATSAPP_FLOAT_PHONE } from "@/lib/whatsapp-float";
 
 /** Organization JSON-LD - use on the homepage (or wherever brand entity should be declared). */
 export function OrganizationSchema() {
@@ -17,7 +17,8 @@ export function OrganizationSchema() {
     url: base,
     logo: {
       "@type": "ImageObject",
-      url: `${base}${BRAND_LOGO_ICON}`,
+      // 512x512 PNG raster of the brand icon (declared size matches the file).
+      url: `${base}/brand/logo-icon-512.png`,
       width: 512,
       height: 512,
     },
@@ -41,9 +42,11 @@ export function OrganizationSchema() {
     ],
     contactPoint: {
       "@type": "ContactPoint",
-      contactType: "customer support",
+      contactType: "sales",
+      telephone: `+${WHATSAPP_FLOAT_PHONE}`,
       email: LEAD_STAFF_INBOX,
-      availableLanguage: ["English", "Hindi"],
+      // Hindi removed until the founder confirms it as a public support language.
+      availableLanguage: ["English"],
       areaServed: "IN",
     },
   };

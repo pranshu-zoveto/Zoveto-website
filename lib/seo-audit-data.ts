@@ -553,7 +553,7 @@ function staticDescFor(path: string): string {
   const map: Record<string, string> = {
     "/": "Zoveto is a Company Operating System for SMBs: inventory, CRM, WMS, finance, and HR on one platform.",
     "/pricing": "Transparent pricing for Zoveto — the Company Operating System for SMBs.",
-    "/contact": "Book a demo or contact Zoveto. 30 minutes, your industry, no generic slides.",
+    "/contact": "Book a demo or contact Zoveto. About 20 minutes, your industry, no generic slides.",
     "/blog": "ERP insights, GST guides, and business operation strategy for SMBs.",
     "/faq": "Frequently asked questions about Zoveto, ERP, inventory, GST, and CRM for businesses.",
   };

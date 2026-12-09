@@ -47,3 +47,7 @@ next-env.d.ts
 # Google Cloud Service Account Keys
 zoveto-analytics-*.json
 *-credentials.json
+
+# Local agent output and QA captures
+Claude outputs/
+assets/*-qa/

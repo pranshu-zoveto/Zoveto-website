@@ -9,12 +9,12 @@ const MODULES = [
   { name: "Intelligence", sub: "Reports · Alerts · BI" },
 ] as const;
 
-/** Phone-only module map. Desktop keeps the existing GSAP zoom; tablet keeps DashboardMobileModules. */
+/** Static module map under the system intro. Replaces the GSAP zoom animation. */
 export function HomeSystemMobileGrid() {
   return (
-    <div className="block pb-14 sm:hidden">
+    <div className="pb-14 md:pb-20">
       <div className={HOME_CONTAINER}>
-        <div className="mx-auto grid max-w-lg grid-cols-2 gap-3">
+        <div className="mx-auto grid max-w-lg grid-cols-2 gap-3 md:max-w-3xl md:grid-cols-3">
           {MODULES.map((module) => (
             <div key={module.name} className="rounded-xl border border-border bg-white p-4">
               <p className="text-[15px] font-semibold text-foreground">{module.name}</p>

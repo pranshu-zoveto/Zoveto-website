@@ -12,7 +12,6 @@ import { HomeProductConnects } from "@/components/sections/home/HomeProductConne
 import { HomeSystemIntro } from "@/components/sections/home/HomeSystemIntro";
 import { HomeSystemMobileGrid } from "@/components/sections/home/HomeSystemMobileGrid";
 import { HomeOwnersAndIndustries } from "@/components/sections/home/HomeOwnersAndIndustries";
-import { DashboardDesktopLoadingFallback } from "@/components/sections/home/DashboardDesktopLoadingFallback";
 
 const LogoStrip = dynamic(() => import("@/components/sections/LogoStrip"));
 const ProductTourInteractive = dynamic(() => import("@/components/sections/home/ProductTourInteractive"), {
@@ -26,20 +25,6 @@ const LandingFAQSection = dynamic(() => import("@/components/sections/LandingFAQ
 const FinalCTASection = dynamic(() => import("@/components/sections/FinalCTASection"));
 const ZeroClientTrustSection = dynamic(() =>
   import("@/components/sections/ZeroClientTrustSection").then((m) => ({ default: m.ZeroClientTrustSection })),
-);
-
-/** Desktop GSAP pinned system animation - defer parse/execute behind `next/dynamic`. */
-const DashboardScrollDesktop = dynamic(() => import("@/components/sections/dashboard-scroll-desktop"), {
-  loading: () => <DashboardDesktopLoadingFallback />,
-});
-
-/** Tablet modules strip - client-only; split chunk so it is not on the LCP-critical path. */
-const DashboardMobileModules = dynamic(
-  () => import("@/components/sections/dashboard-scroll-mobile").then((m) => ({ default: m.DashboardMobileModules })),
-  {
-    loading: () => <div className="min-h-[120px] bg-background lg:hidden" aria-hidden />,
-    ssr: true,
-  },
 );
 
 const FeaturesSection = dynamic(() => import("@/components/sections/FeaturesSection"), {
@@ -96,12 +81,6 @@ export default function Home() {
 
       <section id="the-system" aria-labelledby="system-heading" className="relative bg-background">
         <HomeSystemIntro />
-        <div className="hidden lg:block">
-          <DashboardScrollDesktop />
-        </div>
-        <div className="hidden sm:block lg:hidden">
-          <DashboardMobileModules />
-        </div>
         <HomeSystemMobileGrid />
       </section>
 

@@ -14,10 +14,12 @@ describe("home landing critical path (LCP)", () => {
     assert.ok(!src.includes('from "gsap/') && !src.includes("from 'gsap/"));
   });
 
-  it("lazy-loads the desktop system animation behind a dynamic loading fallback", () => {
+  it("does not mount the GSAP system animation on the homepage", () => {
     const src = readPageSource();
-    assert.match(src, /dashboard-scroll-desktop/);
-    assert.match(src, /loading:\s*\(\)\s*=>\s*<DashboardDesktopLoadingFallback/);
+    assert.ok(!src.includes("dashboard-scroll-desktop"));
+    assert.ok(!src.includes("DashboardScrollDesktop"));
+    assert.ok(!src.includes("DashboardDesktopLoadingFallback"));
+    assert.ok(!src.includes("DashboardMobileModules"));
   });
 
   it("keeps an SSR-first product heading on the page", () => {
@@ -26,38 +28,31 @@ describe("home landing critical path (LCP)", () => {
     assert.ok(src.includes("product-demo-heading") || src.includes("HomeProductHero"));
   });
 
-  it("places the product tour before the module animation", () => {
+  it("places the product tour before the system section", () => {
     const src = readPageSource();
     const product = src.indexOf("<ProductTourInteractive");
-    const desktop = src.indexOf("<DashboardScrollDesktop");
-    const mobile = src.indexOf("<DashboardMobileModules");
+    const system = src.indexOf("<HomeSystemIntro");
     assert.ok(product >= 0, "product tour should render on the homepage");
-    assert.ok(desktop >= 0 && mobile >= 0, "existing module animation should still mount");
-    assert.ok(product < desktop && product < mobile, "product must appear before the module animation");
+    assert.ok(system >= 0, "system section should still render");
+    assert.ok(product < system, "product must appear before the system section");
     assert.ok(!src.includes("<HomeHeroLcpShell"), "old marketing hero shell must not precede the product");
   });
 
-  it("introduces the moved animation as a system section, not a second hero", () => {
+  it("introduces the system section as a heading plus static module grid, not a second hero", () => {
     const src = readPageSource();
     assert.ok(src.includes("HomeProductHero"));
     assert.ok(src.includes("HomeProductConnects"));
     assert.ok(src.includes("HomeSystemIntro"));
+    assert.ok(src.includes("HomeSystemMobileGrid"));
     assert.ok(src.indexOf("<HomeProductHero") < src.indexOf("<HomeSystemIntro"));
-    assert.ok(src.indexOf("<HomeSystemIntro") < src.indexOf("<DashboardScrollDesktop"));
-    const desktop = fs.readFileSync(
-      path.join(process.cwd(), "components/sections/dashboard-scroll-desktop.tsx"),
-      "utf8",
-    );
-    assert.ok(!desktop.includes("HOME_HERO_VALUE_PROP"), "animation must not duplicate the old hero headline");
-    assert.ok(!desktop.includes("HOME_HERO_PRIMARY_CTA"), "animation must not duplicate the old hero CTA");
+    assert.ok(src.indexOf("<HomeSystemIntro") < src.indexOf("<HomeSystemMobileGrid"));
   });
 
-  it("defers the tablet module strip and keeps the animation files split", () => {
+  it("does not pull the old scroll-animation chunks onto the homepage", () => {
     const page = readPageSource();
-    assert.match(page, /dynamic\(\s*\(\)\s*=>\s*import\(".*dashboard-scroll-mobile/);
+    assert.ok(!page.includes("dashboard-scroll-mobile"));
+    assert.ok(!page.includes("dashboard-scroll-desktop"));
     assert.ok(fs.existsSync(path.join(process.cwd(), "components/sections/home/StaticDashboardHero.tsx")));
-    assert.ok(fs.existsSync(path.join(process.cwd(), "components/sections/dashboard-scroll-mobile.tsx")));
-    assert.ok(fs.existsSync(path.join(process.cwd(), "components/sections/dashboard-scroll-desktop.tsx")));
     assert.ok(!fs.existsSync(path.join(process.cwd(), "components/sections/DashboardScrollSection.tsx")));
   });
 

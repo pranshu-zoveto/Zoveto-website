@@ -4,8 +4,8 @@ import { canonicalUrl } from "@/lib/site";
 import { LegalPageShell } from "@/components/legal/LegalPageShell";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy | Zoveto",
-  description: "How Zoveto uses cookies, analytics, and consent controls on our website and services.",
+  title: "Cookie Policy | Zoveto Technologies",
+  description: "How zoveto.com uses essential, analytics and marketing cookies, what each one does, and how to change your consent preferences at any time.",
   alternates: { canonical: canonicalUrl("/cookie-policy") },
   robots: { index: true, follow: true },
 };

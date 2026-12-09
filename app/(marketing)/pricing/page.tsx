@@ -13,9 +13,9 @@ import { PricingFAQSection } from "./PricingFAQSection";
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: "Zoveto Pricing — Modular ERP from ₹5,999/mo | WMS, CRM, ERP, HRMS, Intelligence",
+  title: "Zoveto Pricing: Modular ERP Plans for Indian SMEs",
   description:
-    "Transparent modular pricing for Zoveto's operating system. Buy individual modules from ₹5,999/mo or save with bundles — Operations Suite ₹14,999/mo (WMS+ERP+CRM) or Business OS ₹24,999/mo (all 5 modules). No hidden fees.",
+    "Modular pricing for WMS, ERP, CRM, HRMS and Intelligence, or save with a bundle. Every plan starts with a 15-day free trial. Prices exclude GST.",
   alternates: { canonical: canonicalUrl("/pricing") },
   openGraph: {
     title: "Zoveto pricing | Modular — pick what you need",

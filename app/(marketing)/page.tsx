@@ -36,9 +36,9 @@ const PricingSection = dynamic(() => import("@/components/sections/PricingSectio
 });
 
 export const metadata: Metadata = {
-  title: "Zoveto, Company Operating System | ERP, CRM, Warehouse & AI in One",
+  title: "Zoveto: ERP for Distributors & Manufacturers in India",
   description:
-    "Stop running your business on disconnected tools. Zoveto connects inventory, sales, warehouse, finance, HR, and AI agents around one operating record. Start with a 15-day free trial.",
+    "One operating system for Indian distributors, traders and manufacturers: inventory, warehouse, sales, GST billing, finance and HR. 15-day free trial.",
   keywords: [
     "business operating system",
     "ZOVETO ERP",

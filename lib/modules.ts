@@ -12,7 +12,7 @@ export const modules: ModuleWithIcon[] = [
     name: "Inventory Intelligence",
     icon: Package,
     tagline: "Every SKU traced from GRN to dispatch.",
-    metaTitle: "Inventory Management Software | Stock Ledger, Reorder Alerts, Barcode | Zoveto",
+    metaTitle: "Inventory Module: Stock, Batches & Reorders | Zoveto",
     metaDescription:
       "Inventory across warehouses with reorder alerts, barcode and QR scanning, batch and expiry tracking, and stock movements tied to one operating record.",
     problem:
@@ -43,9 +43,9 @@ export const modules: ModuleWithIcon[] = [
     name: "Sales Command Centre",
     icon: Users,
     tagline: "Leads, quotes, and orders on one timeline.",
-    metaTitle: "Sales CRM Software for SMB Operations | Lead, Quote, Order in One Flow | Zoveto",
+    metaTitle: "Sales CRM Module: Lead to Order to Invoice | Zoveto",
     metaDescription:
-      "Zoveto Sales Command Centre connects leads, follow-ups, quotation builder, order lifecycle, customer history, live inventory, and finance handoffs in one CRM for operations teams.",
+      "Zoveto's CRM module: capture leads from WhatsApp and email, run the pipeline, turn quotes into sales orders and invoices, and follow up on payments.",
     problem:
       "Leads live in chats and sheets. Follow-ups slip. Quotes take days because stock and price checks are manual.",
     howItWorks: [
@@ -74,9 +74,9 @@ export const modules: ModuleWithIcon[] = [
     name: "Warehouse Management System",
     icon: Warehouse,
     tagline: "Scan-first picking and packing you can audit.",
-    metaTitle: "Warehouse Management System | WMS, Bin Tracking, Dispatch | Zoveto",
+    metaTitle: "WMS Module: Bins, Picking & Dispatch | Zoveto",
     metaDescription:
-      "Zoveto WMS connects bin tracking, wave picking, scan validation, packing, returns, dispatch, gate logs, inventory, billing, and analytics in one warehouse execution system.",
+      "Zoveto's warehouse module: GRN and putaway, bin tracking, wave picking, gate entry, dispatch and returns, tied to inventory and GST invoicing.",
     problem:
       "Bins move without system updates. Pickers guess. Dispatch lags and finance learns stock truth too late.",
     howItWorks: [
@@ -105,9 +105,9 @@ export const modules: ModuleWithIcon[] = [
     name: "Finance OS",
     icon: Calculator,
     tagline: "Operational postings feed the ledger the same day.",
-    metaTitle: "Finance OS for SMBs | GST, Ledger, Cash, Reconciliation | Zoveto",
+    metaTitle: "Finance Module: GST, Ledger & Reconciliation | Zoveto",
     metaDescription:
-      "Zoveto Finance OS connects sales, stock, purchases, receipts, payouts, bank reconciliation, GST, P&L, cash visibility, and compliance workflows in one operating ledger.",
+      "Zoveto's finance module: double-entry postings from every sale and purchase, GSTR-1 and 3B data, bank reconciliation, P&L and cash flow.",
     problem:
       "Tally lags ops. Owners ask for cash and margin mid-month and still wait on exports and fixes.",
     howItWorks: [
@@ -136,7 +136,7 @@ export const modules: ModuleWithIcon[] = [
     name: "People & Payroll",
     icon: Fingerprint,
     tagline: "Attendance, statutory deductions, and payslips in one run.",
-    metaTitle: "HRMS and Payroll Software | Attendance, PF, ESI, Payslips | Zoveto",
+    metaTitle: "HRMS Module: Attendance, PF, ESI & Payslips | Zoveto",
     metaDescription:
       "Zoveto HRMS connects attendance, shifts, leave, PF, ESI, TDS, payroll runs, payslips, employee self-service, and finance postings for shop and office teams.",
     problem:
@@ -167,9 +167,9 @@ export const modules: ModuleWithIcon[] = [
     name: "Helpdesk",
     icon: LifeBuoy,
     tagline: "Raise, assign, and close tickets with a visible owner.",
-    metaTitle: "Helpdesk Software | Tickets, Assignment, Support Threads | Zoveto",
+    metaTitle: "Helpdesk Module: Tickets & Support Threads | Zoveto",
     metaDescription:
-      "Zoveto Helpdesk lets teams raise internal tickets, assign an owner, track status and first-response due times, and send platform tickets to Zoveto from the same operating record.",
+      "Zoveto's helpdesk module: customer tickets, assignment, SLAs and support threads linked to orders, invoices and customer history.",
     problem:
       "Issues sit in chats and inboxes. Nobody owns them. The same failure repeats because there is no ticket trail.",
     howItWorks: [
@@ -214,9 +214,9 @@ export const modules: ModuleWithIcon[] = [
     name: "Business Intelligence Layer",
     icon: PieChart,
     tagline: "KPIs drilled down to the voucher that moved the number.",
-    metaTitle: "Business Intelligence Dashboard for SMBs | ERP KPI Drilldowns | Zoveto",
+    metaTitle: "Intelligence Module: KPIs, Alerts & Drilldowns | Zoveto",
     metaDescription:
-      "Zoveto Business Intelligence Layer gives SMB leaders ERP, CRM, inventory, finance, and HR dashboards with KPI alerts, source drilldowns, and scheduled reporting packs.",
+      "Zoveto's intelligence module: KPI dashboards, drilldowns to source records, and alerts for low stock, stalled leads and overdue collections.",
     problem:
       "Leaders open five tools and still export to Excel. No one trusts one version of revenue or stock value.",
     howItWorks: [
@@ -245,7 +245,7 @@ export const modules: ModuleWithIcon[] = [
     name: "Procurement",
     icon: ShoppingCart,
     tagline: "Purchase requests, vendors, approvals, and incoming material in one flow.",
-    metaTitle: "Procurement Software for Indian SMBs | Purchase Orders, Vendors, Approvals | Zoveto",
+    metaTitle: "Procurement Software: POs, Vendors & GRN | Zoveto",
     metaDescription:
       "Zoveto Procurement connects purchase requests, vendor follow-ups, approvals, GRN, bills, and inventory so buying decisions stay tied to live business needs.",
     problem:
@@ -276,9 +276,9 @@ export const modules: ModuleWithIcon[] = [
     name: "Export Operations",
     icon: Globe,
     tagline: "Export orders, documents, dispatch stages, and customer communication tracked together.",
-    metaTitle: "Export Management Software | Export Orders, Documents, Dispatch Tracking | Zoveto",
+    metaTitle: "Export Management Software for India | Zoveto",
     metaDescription:
-      "Zoveto Export Operations helps Indian exporters track export orders, documentation, dispatch stages, customer updates, and finance handoffs from one operating record.",
+      "Export orders, shipping documents and dispatch tracking for Indian exporters, connected to inventory, invoicing and finance in Zoveto.",
     problem:
       "Commercial invoice, packing list, and shipping bill live in email. Packing happens from a spreadsheet. The buyer asks for status and nobody can say if the container left.",
     howItWorks: [
@@ -307,9 +307,9 @@ export const modules: ModuleWithIcon[] = [
     name: "Import Operations",
     icon: Ship,
     tagline: "Import shipments, customs gates, duty posting, and supplier communication tracked together.",
-    metaTitle: "Import Management Software | Import Shipments, Customs, Duty Tracking | Zoveto",
+    metaTitle: "Import Management: Shipments, Customs & Duty | Zoveto",
     metaDescription:
-      "Zoveto Import Operations helps Indian importers track inbound shipments, customs and BOE, duty posting, CHA updates, and finance handoffs from one operating record.",
+      "Track import shipments, customs clearance and duty in Zoveto, with landed cost flowing into inventory valuation and finance.",
     problem:
       "Bill of entry, duty challan, and CHA updates live in email. The container is at the port and finance still does not have a landed cost.",
     howItWorks: [
@@ -339,7 +339,7 @@ export const modules: ModuleWithIcon[] = [
     name: "MRO",
     icon: Wrench,
     tagline: "Maintenance requests, spares, service schedules, and downtime visible in one place.",
-    metaTitle: "MRO Software | Maintenance, Spares, Service Scheduling | Zoveto",
+    metaTitle: "MRO Software: Maintenance & Spares | Zoveto",
     metaDescription:
       "Zoveto MRO helps teams track maintenance requests, spare parts, service schedules, downtime, and operational follow-ups without losing work in chats.",
     problem:
@@ -370,9 +370,9 @@ export const modules: ModuleWithIcon[] = [
     name: "Point of Sale",
     icon: Store,
     tagline: "Counter billing, customer lookup, and queued sales when the line drops.",
-    metaTitle: "POS Software for Trading Counters | Billing, Returns, Offline Queue | Zoveto",
+    metaTitle: "POS Billing for Trading Counters | Zoveto",
     metaDescription:
-      "Zoveto Point of Sale runs counter billing, barcode or SKU scan, customer lookup, cash and UPI tender, supervisor returns, cashier shifts, and offline bill queueing against warehouse stock.",
+      "Counter billing for traders: GST invoices, returns and an offline queue, with sales posting to the same stock and ledger as your warehouse.",
     problem:
       "Counter sales often live in a separate billing tool. Stock, credit, and returns do not match the warehouse, and a dropped connection stalls the queue.",
     howItWorks: [

@@ -3,6 +3,8 @@
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Shorter title for search results (<60 chars incl. " | Zoveto Blog"). Falls back to title. */
+  seoTitle?: string;
   subtitle: string;
   excerpt: string; // 1–2 sentence summary shown on the index card
   date: string; // ISO 8601 format: "2026-05-10"
@@ -21,9 +23,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "cosmetics-fmcg-manufacturing-software-2026",
     title: "Cosmetics Manufacturing Software: 8 Operational Gaps Costing You Margin in 2026",
+    seoTitle: "Cosmetics Manufacturing Software: 8 Gaps (2026)",
     subtitle: "Compliance documentation, batch traceability, and real batch cost, what's actually broken.",
     excerpt:
-      "Eight problems keep showing up in cosmetics and FMCG manufacturing: fragmented compliance documents, batch traceability under audit pressure, and real batch cost you only discover after quoting. Here's what's broken, and what to look for in software that fixes it.",
+      "Where cosmetics and FMCG manufacturers lose margin: batch traceability, formula control, compliance documents and real batch cost, and what to fix.",
     date: "2026-08-17",
     readingTime: "10 min read",
     category: "Industry",
@@ -38,6 +41,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "cost-of-disconnected-software-india-smb",
     title: "Why SMBs Lose ₹6.5 Lakh Every Year to Disconnected Software",
+    seoTitle: "Cost of Disconnected Software for Indian SMBs",
     subtitle: "Stockouts, missed leads, reconciliation, and GST errors add up fast.",
     excerpt:
       "Stockouts, missed leads, manual reconciliation, and GST errors silently drain SMBs. Here's where the money goes, and how to stop the leak.",
@@ -61,6 +65,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "gst-erp-software-india-2026",
     title: "GST ERP Software 2026: The Complete Compliance Guide",
+    seoTitle: "GST ERP Software 2026: Compliance Guide",
     subtitle: "e-Invoicing, GSTR filing, HSN, and what to look for before you buy.",
     excerpt:
       "Everything businesses need to know about GST-compliant ERP software in 2026: e-invoicing, IRN, GSTR filing, HSN codes, and what to look for before buying.",
@@ -84,9 +89,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "zoho-one-vs-zoveto-architecture",
     title: "Zoho One vs Zoveto: The Architectural Difference That Actually Matters",
+    seoTitle: "Zoho One vs Zoveto: Architecture Compared",
     subtitle: "45 apps vs one unified platform: what SMBs should know.",
     excerpt:
-      "Zoho One bundles 45+ apps on one subscription. Zoveto is one unified platform. This comparison explains the architectural difference and why it matters for distributors and manufacturers.",
+      "Zoho One bundles many apps that sync; Zoveto runs one operating record. What that difference means for stock, orders and books in Indian SMEs.",
     date: "2026-05-15",
     readingTime: "10 min read",
     category: "Comparisons",
@@ -107,9 +113,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "tally-vs-zoveto-cloud-erp-india",
     title: "Tally vs Zoveto: Why Indian Businesses Are Moving to Cloud ERP in 2026",
+    seoTitle: "Tally vs Zoveto: Moving to Cloud ERP in India",
     subtitle: "An honest comparison for SMBs.",
     excerpt:
-      "Tally is the region's most trusted accounting software. Zoveto is a cloud ERP with CRM, WMS, and AI built in. Here is an honest comparison to help you decide which one your business actually needs.",
+      "An honest comparison of Tally and Zoveto for Indian SMEs: accounting vs operations, inventory, GST billing, multi-user access and when to switch.",
     date: "2026-05-12",
     readingTime: "7 min read",
     category: "Comparisons",

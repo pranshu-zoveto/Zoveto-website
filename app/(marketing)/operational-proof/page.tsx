@@ -5,9 +5,9 @@ import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { canonicalUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Operating Patterns | Zoveto",
+  title: "Operating Patterns: Excel, Tally & Orders | Zoveto",
   description:
-    "See how businesses replaced their disconnected tool stacks with Zoveto and achieved measurable improvements in inventory accuracy, order fulfilment, and operational efficiency.",
+    "How Indian SMEs move from Excel, Tally and WhatsApp to one operating record: inventory chaos, manual orders and disconnected books, step by step.",
   alternates: { canonical: canonicalUrl("/operational-proof") },
   openGraph: {
     title: "Operating Patterns | Zoveto",

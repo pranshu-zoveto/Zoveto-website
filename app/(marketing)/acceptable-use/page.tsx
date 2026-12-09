@@ -4,8 +4,8 @@ import { canonicalUrl } from "@/lib/site";
 import { LegalPageShell } from "@/components/legal/LegalPageShell";
 
 export const metadata: Metadata = {
-  title: "Acceptable Use Policy | Zoveto",
-  description: "Rules for lawful and secure use of Zoveto services.",
+  title: "Acceptable Use Policy | Zoveto Technologies",
+  description: "Rules for using Zoveto responsibly: prohibited content and activities, security testing limits, automation use and how violations are handled.",
   alternates: { canonical: canonicalUrl("/acceptable-use") },
   robots: { index: true, follow: true },
 };

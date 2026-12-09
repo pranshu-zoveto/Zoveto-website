@@ -7,7 +7,7 @@ import { SUBPROCESSORS } from "@/lib/subprocessors";
 export const metadata: Metadata = {
   title: "Data Processing Agreement | Zoveto",
   description:
-    "Review Zoveto's Data Processing Agreement covering DPDP Act 2023 alignment, processing purposes, data categories, subprocessors, security, audit, export, and deletion.",
+    "Zoveto's Data Processing Agreement: how we process customer data, security measures, subprocessors, breach notification and data return or deletion.",
   alternates: { canonical: canonicalUrl("/dpa") },
   robots: { index: true, follow: true },
 };

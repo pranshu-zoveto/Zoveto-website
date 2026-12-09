@@ -202,7 +202,7 @@ export async function generateMetadata({
   const date = dbPost ? dbPost.createdAt.toISOString() : staticPost!.date;
 
   return {
-    title: `${title} | Zoveto Blog`,
+    title: `${(!dbPost && staticPost?.seoTitle) || title} | Zoveto Blog`,
     description: excerpt || "",
     alternates: { canonical: canonicalUrl(`/blog/${slug}`) },
     openGraph: {

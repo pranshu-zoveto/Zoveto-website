@@ -116,7 +116,7 @@ export function ContactClient() {
       <div className="absolute top-0 left-0 w-full h-full bg-blue-light/30 -z-0 opacity-60 select-none pointer-events-none" />
 
       <div className="container max-w-content mx-auto px-4 sm:px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-start">
+        <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-start [&>*]:min-w-0">
           <div>
             <Text variant="label-uppercase" className="mb-4">
               Contact us

@@ -4,7 +4,7 @@ import { canonicalUrl } from "@/lib/site";
 import { LegalPageShell } from "@/components/legal/LegalPageShell";
 
 export const metadata: Metadata = {
-  title: "Security at Zoveto | Infrastructure, Compliance, Data Protection",
+  title: "Security at Zoveto: Data Protection & Access",
   description:
     "Security at Zoveto: infrastructure safeguards, access controls, data ownership, compliance posture, and responsible disclosure.",
   alternates: { canonical: canonicalUrl("/security") },

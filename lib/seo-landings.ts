@@ -2,6 +2,7 @@
  * SEO landing pages - copy and meta only (rendered by App Router pages).
  * Keep titles distinct from /modules/* pages to limit cannibalization.
  */
+import { SEO_LANDING_DEPTH } from "@/lib/seo-landing-depth";
 
 export type SeoLandingSection = {
   h2: string;
@@ -26,6 +27,10 @@ export type SeoLanding = {
   faqs: SeoLandingFaq[];
   /** Contextual deep link (module or product overview) */
   deepLink: { href: string; label: string };
+  /** Small label above the H1. */
+  eyebrow?: string;
+  /** Related pages linked at the bottom (internal linking). */
+  related?: { href: string; label: string }[];
 };
 
 const landings: SeoLanding[] = [
@@ -997,6 +1002,19 @@ const landings: SeoLanding[] = [
     deepLink: { href: "/product", label: "See the Zoveto product overview" },
   },
 ];
+
+// Merge depth content (keyword-targeted meta/H1, workflow sections, FAQs, related links).
+for (const l of landings) {
+  const d = SEO_LANDING_DEPTH[l.path];
+  if (!d) continue;
+  l.metaTitle = d.metaTitle;
+  l.metaDescription = d.metaDescription;
+  l.h1 = d.h1;
+  l.eyebrow = d.eyebrow;
+  l.sections = [...l.sections.filter((s) => s.h2 !== "How Zoveto fits"), ...d.sections];
+  l.faqs = [...l.faqs, ...d.faqs];
+  l.related = d.related;
+}
 
 export const SEO_LANDING_PATHS: readonly string[] = landings.map((l) => l.path);
 

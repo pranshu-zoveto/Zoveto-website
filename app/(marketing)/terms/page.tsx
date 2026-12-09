@@ -4,9 +4,9 @@ import Link from "next/link";
 import { LegalPageShell } from "@/components/legal/LegalPageShell";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Zoveto",
+  title: "Terms of Service | Zoveto Technologies",
   description:
-    "Zoveto Terms of Service: SaaS usage, subscriptions, billing, acceptable use, liability, and account policies.",
+    "Terms of Service for Zoveto: accounts, acceptable use, subscriptions, billing, data ownership and liability for businesses using the Zoveto platform.",
   alternates: { canonical: canonicalUrl("/terms") },
   robots: { index: true, follow: true },
 };

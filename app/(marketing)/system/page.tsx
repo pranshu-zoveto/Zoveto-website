@@ -3,9 +3,9 @@ import { SystemScrollStory } from "@/components/system/SystemScrollStory";
 import { canonicalUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "System Overview | Zoveto",
+  title: "How the Zoveto Operating System Works",
   description:
-    "One stack for ERP, CRM, and AI automations. Run orders, stock, and cash with fewer tools and less rework.",
+    "How Zoveto connects sales, inventory, warehouse, finance and HR on one posted operating record, so every team works from the same numbers.",
   alternates: { canonical: canonicalUrl("/system") },
   keywords: [
     "system overview",

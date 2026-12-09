@@ -26,7 +26,7 @@ export function SeoLandingLayout({ landing }: Props) {
       <div className="container relative z-10 mx-auto max-w-content px-5 sm:px-6">
         <article className="mx-auto max-w-3xl">
           <Text variant="label-uppercase" className="mb-4 text-muted-2">
-            Operations · Scaling teams
+            {landing.eyebrow ?? landing.breadcrumbName}
           </Text>
           <Text variant="display-2" as="h1" className="mb-6 text-balance text-foreground">
             {landing.h1}
@@ -76,6 +76,23 @@ export function SeoLandingLayout({ landing }: Props) {
               {landing.deepLink.label}
             </Link>
           </div>
+
+          {landing.related && landing.related.length > 0 ? (
+            <nav aria-labelledby="related-heading" className="mb-12 rounded-2xl border border-border bg-card p-5 sm:p-6">
+              <Text variant="heading-1" as="h2" id="related-heading" className="mb-4 text-lg text-foreground">
+                Related pages
+              </Text>
+              <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                {landing.related.map((r) => (
+                  <li key={r.href}>
+                    <Link href={r.href} className="text-[15px] font-medium text-blue underline-offset-4 hover:underline">
+                      {r.label} →
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
 
           <section className="space-y-6" aria-labelledby="faq-heading">
             <Text variant="heading-1" as="h2" id="faq-heading" className="text-xl text-foreground">

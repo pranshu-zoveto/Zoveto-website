@@ -12,7 +12,7 @@ export const operationalProofs: OperationalProof[] = [
     ctaLabel: "View system flow",
     problemSummary:
       "Stock truth lives in spreadsheets and memory. Dispatch runs on verbal handoffs, so mismatches surface only when customers complain.",
-    metaTitle: "Inventory chaos to warehouse execution | Zoveto Operating Pattern",
+    metaTitle: "Inventory Chaos to Warehouse Execution | Zoveto",
     metaDescription:
       "Observed SME pattern: no SKU discipline, manual counts, dispatch errors. How barcode, zones, and scan validation redesign the flow, no client names.",
     currentRealitySteps: [
@@ -55,9 +55,9 @@ export const operationalProofs: OperationalProof[] = [
     ctaLabel: "View system flow",
     problemSummary:
       "Orders arrive on calls and chats, get retyped into sheets, and lose linkage to stock and billing, so revenue recognition lags and mistakes multiply.",
-    metaTitle: "Manual orders to flow control | Zoveto Operating Pattern",
+    metaTitle: "Manual Orders to Order Flow Control | Zoveto",
     metaDescription:
-      "Pattern: WhatsApp orders, duplicates, missed dispatch, late invoices. One pipeline, one record, warehouse sync, instant invoice trigger, pattern-based, not a client story.",
+      "How a trading business moves from orders on WhatsApp and paper to a controlled flow: order capture, stock check, dispatch and invoice in Zoveto.",
     currentRealitySteps: [
       { label: "Capture", detail: "Screenshots and voice notes to an order desk" },
       { label: "Entry", detail: "Parallel Excel and Tally entries; version drift" },
@@ -93,7 +93,7 @@ export const operationalProofs: OperationalProof[] = [
     ctaLabel: "View system flow",
     problemSummary:
       "Sales and ops live in Excel while finance lives in Tally, so nobody sees the same numbers until week-end merges and arguments.",
-    metaTitle: "Excel + Tally to one operating system | Zoveto Operating Pattern",
+    metaTitle: "Excel + Tally to One Operating System | Zoveto",
     metaDescription:
       "Split systems and manual reconciliation. How connected teams, live financial ops, and one dashboard replace the merge cycle, pattern-led proof.",
     currentRealitySteps: [

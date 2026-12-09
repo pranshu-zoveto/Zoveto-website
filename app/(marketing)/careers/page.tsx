@@ -6,7 +6,7 @@ import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { canonicalUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Careers at Zoveto",
+  title: "Careers at Zoveto | Build Software for Indian SMEs",
   description:
     "We are building the operating system for businesses that run on real operations. Get in touch if you want to shape that journey.",
   alternates: { canonical: canonicalUrl("/careers") },

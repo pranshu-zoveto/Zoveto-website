@@ -139,7 +139,7 @@ export function IndustryClient({ slug }: { slug: string }) {
             Representative UI from the same product surface your teams would run day to day, not decorative mockups.
           </Text>
         </div>
-        <div className="grid gap-6 lg:grid-cols-3 md:gap-8">
+        <div className="grid gap-6 lg:grid-cols-3 md:gap-8 [&>*]:min-w-0">
           <div className="space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-2">Dashboard</p>
             <div className="overflow-hidden rounded-2xl border border-border bg-[#f5f5f7] shadow-card">

@@ -9,7 +9,7 @@ const PATH = "/command-center";
 export const metadata: Metadata = {
   title: "Command Center for owners: web and WhatsApp | Zoveto",
   description:
-    "Zoveto Command Center is the attention queue over sales, warehouse, and finance. See approvals, cash risk, and governed next actions without hunting across modules.",
+    "Owner Command Center for Indian SMEs: live stock, orders, receivables and cash on the web, with a daily to-do list and answers on WhatsApp.",
   alternates: { canonical: canonicalUrl(PATH) },
   openGraph: {
     title: "Command Center | Zoveto",

@@ -21,6 +21,7 @@ const LINK_COLS: { title: string; links: { label: string; href: string }[] }[] =
       { label: "Vision (early access)", href: "/vision" },
       { label: "Blog", href: "/blog" },
       { label: "Implementation", href: "/implementation" },
+      { label: "How the system works", href: "/system" },
     ],
   },
   {
@@ -38,6 +39,23 @@ const LINK_COLS: { title: string; links: { label: string; href: string }[] }[] =
       { label: "Cosmetics & FMCG", href: "/industries/cosmetics-fmcg" },
       { label: "Auto Parts Traders", href: "/industries/spare-parts-trading" },
       { label: "All Solutions", href: "/directory" },
+    ],
+  },
+  {
+    title: "Software",
+    links: [
+      { label: "ERP for distributors", href: "/erp-software-distributors-india" },
+      { label: "ERP for small business", href: "/erp-software-small-business-india" },
+      { label: "Inventory software", href: "/inventory-management-software-india" },
+      { label: "Warehouse management", href: "/warehouse-management-system-india" },
+      { label: "GST billing software", href: "/gst-billing-software-india" },
+      { label: "B2B CRM software", href: "/crm-software-india" },
+      { label: "HR & payroll software", href: "/hr-payroll-software-india" },
+      { label: "AI automation", href: "/ai-business-automation-india" },
+      { label: "Migrate from Tally", href: "/migrate-from-tally" },
+      { label: "Migrate from Excel", href: "/migrate-from-excel" },
+      { label: "Migrate from Zoho", href: "/migrate-from-zoho" },
+      { label: "Reorder point calculator", href: "/reorder-point-calculator" },
     ],
   },
   {
@@ -107,7 +125,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid min-w-0 grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 md:grid-cols-3 lg:grid-cols-5 lg:gap-x-8 xl:gap-x-12">
+          <div className="grid min-w-0 grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 md:grid-cols-3 lg:gap-x-8 xl:gap-x-12">
             {LINK_COLS.map((col) => (
               <div key={col.title}>
                 <div className={colLabel}>{col.title}</div>

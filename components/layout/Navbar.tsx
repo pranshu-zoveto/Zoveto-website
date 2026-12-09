@@ -132,7 +132,7 @@ export function Navbar() {
             <NavbarWordmark freeze={brandWordmarkFreeze} />
           </Link>
 
-          <div className="hidden lg:flex items-center h-9 gap-8">
+          <div className="hidden lg:flex items-center h-9 gap-5 xl:gap-8">
             <div
               onMouseEnter={() => setActiveDropdown("modules")}
               onMouseLeave={() => setActiveDropdown(null)}
@@ -192,7 +192,7 @@ export function Navbar() {
             </Link>
             <Link
               href="/owner-dependency-score"
-              className="inline-flex h-9 items-center whitespace-nowrap text-sm font-medium leading-none text-muted transition-colors hover:text-foreground"
+              className="hidden xl:inline-flex h-9 items-center whitespace-nowrap text-sm font-medium leading-none text-muted transition-colors hover:text-foreground"
             >
               ODI Score
             </Link>
@@ -210,7 +210,7 @@ export function Navbar() {
             </Link>
             <Link
               href="/about"
-              className="inline-flex h-9 items-center whitespace-nowrap text-sm font-medium leading-none text-muted transition-colors hover:text-foreground"
+              className="hidden xl:inline-flex h-9 items-center whitespace-nowrap text-sm font-medium leading-none text-muted transition-colors hover:text-foreground"
             >
               About
             </Link>

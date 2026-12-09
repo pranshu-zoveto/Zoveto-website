@@ -120,7 +120,7 @@ export function ProblemSection() {
     >
       <div className="container relative z-10 mx-auto max-w-content px-4 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-[56px]">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <SectionLabel className="mb-6 border-red/20 bg-red/10 text-red lg:mb-4">The reality</SectionLabel>
             <h2 className="max-w-xl text-[clamp(2.2rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-tight text-foreground">
               Your business is <span className="text-red">bleeding.</span>
@@ -166,7 +166,7 @@ export function ProblemSection() {
                 })}
               </div>
 
-              <div className="hidden gap-2 overflow-x-auto pb-1 sm:flex lg:hidden">
+              <div className="flex gap-2 overflow-x-auto pb-1 lg:hidden">
                 {FLOW_STEPS.map((step) => {
                   const isActive = activeStep === step;
                   return (

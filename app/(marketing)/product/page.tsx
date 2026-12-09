@@ -56,7 +56,7 @@ export default function ProductOSPage() {
 
           <div className="relative z-10 flex flex-col items-center">
             <div className="w-full max-w-5xl overflow-hidden rounded-[var(--float-radius)] border border-border shadow-float">
-              <div className="group grid grid-cols-12 items-start gap-x-8 gap-y-6 border-b border-border bg-card p-8 md:p-10 lg:items-center lg:gap-y-8">
+              <div className="group grid grid-cols-12 items-start gap-x-0 lg:gap-x-8 gap-y-6 border-b border-border bg-card p-8 md:p-10 lg:items-center lg:gap-y-8">
                 <div className="col-span-12 lg:col-span-4 lg:max-w-md">
                   <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-blue">L3: Interface</div>
                   <Text variant="heading-1" as="h3" className="text-2xl text-foreground transition-colors group-hover:text-blue">
@@ -75,7 +75,7 @@ export default function ProductOSPage() {
                 </div>
               </div>
 
-              <div className="group relative grid grid-cols-12 items-start gap-x-8 gap-y-6 border-x border-b border-border bg-card p-8 md:p-10 lg:items-center lg:gap-y-8">
+              <div className="group relative grid grid-cols-12 items-start gap-x-0 lg:gap-x-8 gap-y-6 border-x border-b border-border bg-card p-8 md:p-10 lg:items-center lg:gap-y-8">
                 <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-teal/30 to-transparent" />
                 <div className="col-span-12 lg:col-span-4 lg:max-w-md">
                   <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-teal">L2: Process</div>
@@ -95,7 +95,7 @@ export default function ProductOSPage() {
                 </div>
               </div>
 
-              <div className="group grid grid-cols-12 items-start gap-x-8 gap-y-6 border-x border-border bg-surface p-8 md:p-10 lg:items-center lg:gap-y-8">
+              <div className="group grid grid-cols-12 items-start gap-x-0 lg:gap-x-8 gap-y-6 border-x border-border bg-surface p-8 md:p-10 lg:items-center lg:gap-y-8">
                 <div className="col-span-12 lg:col-span-4 lg:max-w-md">
                   <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-2">L1: Foundation</div>
                   <Text variant="heading-1" as="h3" className="text-2xl text-foreground">

@@ -6,7 +6,7 @@ import { COMPANY_FACTS } from "@/lib/company-facts";
 import { canonicalUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Company Facts | Zoveto",
+  title: "Zoveto Company Facts: Founders, Product, Contact",
   description:
     "Verified company facts for Zoveto Technologies: product category, modules, contact, and canonical pages for AI citation and entity clarity.",
   alternates: { canonical: canonicalUrl("/company-facts") },

@@ -5,7 +5,7 @@ import { canonicalUrl } from "@/lib/site";
 import AboutNarrativeClient from "./AboutNarrativeClient";
 
 export const metadata: Metadata = {
-  title: "About Zoveto | Company OS built from shop-floor operating pain",
+  title: "About Zoveto | Operating System for Indian SMEs",
   description:
     "Zoveto was shaped by the mess operators know: stock in sheets, orders in chats, finance in another tool, and leaders waiting for the truth.",
   alternates: { canonical: canonicalUrl("/about") },

@@ -54,7 +54,7 @@ const FAQS = [
 ] as const;
 
 export const metadata: Metadata = {
-  title: "Zoveto implementation path | Founder-led setup for SMB operations",
+  title: "Zoveto Implementation: Founder-Led ERP Setup",
   description:
     "See how Zoveto handles fit checks, workspace setup, data import guidance, team onboarding, and go-live support without fake client proof.",
   alternates: { canonical: canonicalUrl(PATH) },

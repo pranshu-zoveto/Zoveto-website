@@ -162,7 +162,7 @@ export function Footer() {
                 "inline-block shrink-0 rounded-full bg-blue shadow-[0_0_0_0.045em_rgba(0,113,227,0.18)]",
                 "h-[0.28em] w-[0.28em] min-h-[12px] min-w-[12px]",
                 "max-h-[0.52em] max-w-[0.52em]",
-                "translate-y-[0.06em]",
+                "translate-y-[-0.44em]",
               )}
             />
           </p>

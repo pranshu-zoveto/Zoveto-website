@@ -34,7 +34,7 @@ export function BrandHeroWordmark({ as: Tag = "h2", className, compact = false }
         className={cn(
           "inline-block shrink-0 rounded-full bg-blue",
           "h-[0.3em] w-[0.3em] min-h-[11px] min-w-[11px] max-h-[22px] max-w-[22px]",
-          "translate-y-[0.07em] shadow-[0_0_0_2px_rgba(0,113,227,0.16)]"
+          "translate-y-[-0.42em] shadow-[0_0_0_2px_rgba(0,113,227,0.16)]"
         )}
       />
     </Tag>

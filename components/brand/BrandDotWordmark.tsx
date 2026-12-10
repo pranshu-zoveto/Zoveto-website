@@ -22,7 +22,8 @@ export function BrandDotWordmark({ className }: Props) {
           height: "0.26em",
           minWidth: 5,
           minHeight: 5,
-          transform: "translateY(0.06em)",
+          // Dot sits at cap height (top of the letters), not on the baseline.
+          transform: "translateY(var(--brand-dot-lift, -0.46em))",
         }}
       />
     </span>

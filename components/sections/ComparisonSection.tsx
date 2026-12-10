@@ -70,10 +70,10 @@ export function ComparisonSection() {
 
             <div className="mt-8 grid gap-3 md:grid-cols-2 md:gap-x-6">
               <p className="text-xs font-medium uppercase tracking-wide text-muted-2">
-                Spreadsheets leave <span className="font-mono-geist font-semibold text-blue">gaps</span> in operational data
+                Spreadsheets leave <span className="font-sans font-semibold text-blue">gaps</span> in operational data
               </p>
               <p className="text-xs font-medium uppercase tracking-wide text-muted-2">
-                <span className="font-mono-geist font-semibold text-blue">One</span> record, no re-keying between tools
+                <span className="font-sans font-semibold text-blue">One</span> record, no re-keying between tools
               </p>
             </div>
             <p className="mt-4 text-xs text-muted">

@@ -211,7 +211,7 @@ export function OfferPriceBlock({
     <div className={cn("min-w-0", align === "right" && "lg:text-right")}>
       {p.list ? (
         <p className={cn("flex flex-wrap items-center gap-2", align === "right" && "lg:justify-end")}>
-          <span className="font-mono-geist text-[15px] font-medium tabular-nums text-muted line-through decoration-muted/70">
+          <span className="font-sans text-[15px] font-medium tabular-nums text-muted line-through decoration-muted/70">
             {formatAmount(p.list, currency)}
           </span>
           <span className="rounded-full bg-[#e8f7ee] px-2 py-0.5 text-[11px] font-bold text-[#11824b]">{off}% off</span>
@@ -219,7 +219,7 @@ export function OfferPriceBlock({
       ) : null}
       <p
         className={cn(
-          "mt-1 flex flex-wrap items-baseline font-mono-geist font-bold leading-none tabular-nums tracking-tight text-foreground",
+          "mt-1 flex flex-wrap items-baseline font-sans font-bold leading-none tabular-nums tracking-tight text-foreground",
           align === "right" && "lg:justify-end",
           size === "lg" ? "text-[2.25rem] sm:text-[2.5rem]" : "text-[2rem]",
         )}

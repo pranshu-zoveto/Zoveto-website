@@ -422,7 +422,7 @@ function CommandCenterScene({ play, onInteract }: { play: TourPlayState; onInter
                 )}
               >
                 <p className="text-[10px] font-medium uppercase tracking-wide text-muted-2">{label}</p>
-                <p className="mt-1 font-mono text-lg font-semibold tabular-nums tracking-tight">{value}</p>
+                <p className="mt-1 font-sans text-lg font-semibold tabular-nums tracking-tight">{value}</p>
                 <p className="mt-1 text-[10px] leading-snug text-muted">{hint}</p>
               </button>
             ))}
@@ -536,7 +536,7 @@ function SalesScene({ play, onInteract }: { play: TourPlayState; onInteract: Int
                   <span className="block text-[11px] leading-snug text-foreground">{lane.label}</span>
                   <span className="text-[10px] text-muted-2">{lane.tag}</span>
                 </span>
-                <span className={cn("font-mono text-lg font-semibold tabular-nums", lane.id === "ship" ? "text-[var(--warning)]" : "")}>
+                <span className={cn("font-sans text-lg font-semibold tabular-nums", lane.id === "ship" ? "text-[var(--warning)]" : "")}>
                   {lane.n}
                 </span>
               </button>
@@ -584,7 +584,7 @@ function SalesScene({ play, onInteract }: { play: TourPlayState; onInteract: Int
                 >
                   <td className="px-2.5 py-1.5 font-medium text-blue">{row.id}</td>
                   <td className="truncate px-2.5 py-1.5">{row.customer}</td>
-                  <td className="hidden px-2.5 py-1.5 font-mono tabular-nums md:table-cell">{row.amount}</td>
+                  <td className="hidden px-2.5 py-1.5 font-sans tabular-nums md:table-cell">{row.amount}</td>
                   <td className="px-2.5 py-1.5">
                     <Badge tone={row.health === "HEALTHY" ? "green" : "red"}>{row.health}</Badge>
                   </td>
@@ -718,7 +718,7 @@ function WarehouseScene({ play, onInteract }: { play: TourPlayState; onInteract:
               )}
             >
               <p className="text-[10px] uppercase tracking-wide text-muted-2">{stat.label}</p>
-              <p className="font-mono text-lg font-semibold tabular-nums">{stat.value}</p>
+              <p className="font-sans text-lg font-semibold tabular-nums">{stat.value}</p>
             </button>
           ))}
         </div>
@@ -897,7 +897,7 @@ function FinanceScene({ play, onInteract }: { play: TourPlayState; onInteract: I
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px]">
           <button type="button" data-tour="fin-total" onClick={() => onInteract({ finFilter: "all", financeRow: null })}>
-            <span className="font-mono font-semibold tabular-nums">{total}</span> invoices
+            <span className="font-sans font-semibold tabular-nums">{total}</span> invoices
           </button>
           <button
             type="button"
@@ -905,7 +905,7 @@ function FinanceScene({ play, onInteract }: { play: TourPlayState; onInteract: I
             onClick={() => onInteract({ finFilter: play.finFilter === "posted" ? "all" : "posted", financeRow: null })}
             className={play.finFilter === "posted" ? "text-blue" : ""}
           >
-            <span className="font-mono font-semibold tabular-nums">{posted}</span> posted
+            <span className="font-sans font-semibold tabular-nums">{posted}</span> posted
           </button>
           <button
             type="button"
@@ -913,7 +913,7 @@ function FinanceScene({ play, onInteract }: { play: TourPlayState; onInteract: I
             onClick={() => onInteract({ finFilter: play.finFilter === "draft" ? "all" : "draft", financeRow: null })}
             className={play.finFilter === "draft" ? "text-blue" : ""}
           >
-            <span className="font-mono font-semibold tabular-nums">{draft}</span> draft
+            <span className="font-sans font-semibold tabular-nums">{draft}</span> draft
           </button>
           <span className="text-muted">Taxable ₹1,05,91,983.00</span>
           <span className="text-muted">Total ₹1,27,22,630.08</span>
@@ -952,8 +952,8 @@ function FinanceScene({ play, onInteract }: { play: TourPlayState; onInteract: I
                 >
                   <td className="px-2.5 py-1.5 font-medium text-blue">{row.id}</td>
                   <td className="truncate px-2.5 py-1.5">{row.customer}</td>
-                  <td className="hidden px-2.5 py-1.5 font-mono tabular-nums md:table-cell">{row.taxable}</td>
-                  <td className="hidden px-2.5 py-1.5 font-mono tabular-nums md:table-cell">{row.total}</td>
+                  <td className="hidden px-2.5 py-1.5 font-sans tabular-nums md:table-cell">{row.taxable}</td>
+                  <td className="hidden px-2.5 py-1.5 font-sans tabular-nums md:table-cell">{row.total}</td>
                   <td className="px-2.5 py-1.5">
                     <Badge tone={row.status === "Posted" ? "blue" : "gray"}>{row.status}</Badge>
                   </td>
@@ -982,7 +982,7 @@ function FinanceScene({ play, onInteract }: { play: TourPlayState; onInteract: I
             <p className="mt-2 text-[11px] text-muted">
               {openRow.status} · {openRow.gst} · {openRow.date}
             </p>
-            <p className="mt-2 font-mono text-[12px] tabular-nums">
+            <p className="mt-2 font-sans text-[12px] tabular-nums">
               {openRow.taxable} taxable · {openRow.total} total
             </p>
             <button

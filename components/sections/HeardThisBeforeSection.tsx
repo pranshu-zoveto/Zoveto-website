@@ -47,7 +47,7 @@ export function HeardThisBeforeSection() {
                 className="md:items-baseline"
                 label={item.quote}
                 labelClassName="text-xl font-medium leading-snug md:text-2xl"
-                aside={<p className="font-mono-geist text-sm font-semibold text-blue">{item.proof}</p>}
+                aside={<p className="font-sans text-sm font-semibold text-blue">{item.proof}</p>}
               />
             ))}
           </ul>
@@ -55,7 +55,7 @@ export function HeardThisBeforeSection() {
           <div className="reveal-item mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
             {PROOF_STRIP_METRICS.map((metric) => (
               <div key={metric.value}>
-                <p className="font-mono-geist text-lg font-semibold tabular-nums text-blue">{metric.value}</p>
+                <p className="font-sans text-lg font-semibold tabular-nums text-blue">{metric.value}</p>
                 <p className="mt-1 text-sm leading-relaxed text-muted">{metric.label}</p>
               </div>
             ))}

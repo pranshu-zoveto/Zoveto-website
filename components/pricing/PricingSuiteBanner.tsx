@@ -78,7 +78,7 @@ export function PricingSuiteBanner({
         </div>
       ) : (
       <div className="lg:text-right">
-        <p className="font-mono-geist text-4xl font-bold tabular-nums tracking-tight text-foreground sm:text-5xl">
+        <p className="font-sans text-4xl font-bold tabular-nums tracking-tight text-foreground sm:text-5xl">
           {formatListPrice(bundle.monthlyPrice, bundle.usdMonthlyPrice, currency)}
         </p>
         <p className="mt-1 text-sm text-muted">

@@ -79,7 +79,7 @@ export function HomePricing() {
           {START_STEPS.map((s, i) => (
             <li key={s.title} className="min-w-0">
               <p className="text-[15px] font-semibold text-foreground">
-                <span className="mr-2 font-mono-geist text-xs text-blue">0{i + 1}</span>
+                <span className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--blue-dim)] text-[11px] font-semibold text-blue">{i + 1}</span>
                 {s.title}
               </p>
               <p className="mt-1 text-[14px] leading-snug text-muted">{s.body}</p>
@@ -123,7 +123,7 @@ function TraderCards({ currency, cycle }: { currency: PricingCurrency; cycle: Bi
                 <span className="min-w-0 text-foreground">
                   {m.name} <span className="text-muted">· {m.tagline}</span>
                 </span>
-                <span className="shrink-0 font-mono-geist font-semibold tabular-nums text-foreground">
+                <span className="shrink-0 font-sans font-semibold tabular-nums text-foreground">
                   {formatListPrice(m.monthlyPrice, m.usdMonthlyPrice, currency)}
                 </span>
               </li>
@@ -218,7 +218,7 @@ function SimplePrice({ label, note, prefix, padTop }: { label: string; note: str
     <div>
       <p
         className={cn(
-          "flex items-baseline gap-2 font-mono-geist text-[2rem] font-bold leading-none tabular-nums tracking-tight text-foreground",
+          "flex items-baseline gap-2 font-sans text-[2rem] font-bold leading-none tabular-nums tracking-tight text-foreground",
           padTop && "pt-[26px]",
         )}
       >

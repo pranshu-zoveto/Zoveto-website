@@ -130,7 +130,7 @@ export function CommandCenterClient() {
                 <ol className="reveal-item space-y-6 lg:col-span-7">
                   {QUEUE_ITEMS.map((item, index) => (
                     <li key={item.title} className="border-b border-border pb-6 last:border-b-0 last:pb-0">
-                      <p className="font-mono-geist text-[11px] font-semibold tabular-nums text-muted-2">
+                      <p className="font-sans text-[11px] font-semibold tabular-nums text-muted-2">
                         {String(index + 1).padStart(2, "0")}
                       </p>
                       <h3 className="mt-2 text-lg font-semibold tracking-tight text-foreground">{item.title}</h3>

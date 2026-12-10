@@ -32,7 +32,7 @@ export function PricingModuleCard({ mod, currency = "inr", className }: PricingM
       </div>
 
       <div className="mt-5">
-        <p className="whitespace-nowrap font-mono-geist text-3xl font-bold tabular-nums tracking-tight text-foreground">
+        <p className="whitespace-nowrap font-sans text-3xl font-bold tabular-nums tracking-tight text-foreground">
           {formatListPrice(mod.monthlyPrice, mod.usdMonthlyPrice, currency)}
           <span className="ml-1 text-sm font-semibold text-muted">/mo</span>
         </p>

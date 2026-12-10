@@ -8,32 +8,16 @@ import { ProductSoftwareApplicationSchema } from "@/components/seo/ProductSoftwa
 import { WebSiteSchema } from "@/components/seo/WebSiteSchema";
 import { FluidMarketingSection, MarketingHeroFeather } from "@/components/layout/FluidMarketingSection";
 import { HomeProductHero } from "@/components/sections/home/HomeProductHero";
-import { HomeProductConnects } from "@/components/sections/home/HomeProductConnects";
-import { HomeSystemIntro } from "@/components/sections/home/HomeSystemIntro";
-import { HomeSystemMobileGrid } from "@/components/sections/home/HomeSystemMobileGrid";
+import { HomeSystem } from "@/components/sections/home/HomeSystem";
+import { HomeHowToStart } from "@/components/sections/home/HomeHowToStart";
 import { HomeOwnersAndIndustries } from "@/components/sections/home/HomeOwnersAndIndustries";
 
-const LogoStrip = dynamic(() => import("@/components/sections/LogoStrip"));
 const ProductTourInteractive = dynamic(() => import("@/components/sections/home/ProductTourInteractive"), {
   loading: () => <div className="aspect-[16/10] w-full sm:aspect-[1920/894]" aria-hidden />,
 });
 const ProblemSection = dynamic(() => import("@/components/sections/ProblemSection"));
-const ComparisonSection = dynamic(() => import("@/components/sections/ComparisonSection"));
-const HeardThisBeforeSection = dynamic(() => import("@/components/sections/HeardThisBeforeSection"));
-const HowItWorksLandingSection = dynamic(() => import("@/components/sections/HowItWorksLandingSection"));
 const LandingFAQSection = dynamic(() => import("@/components/sections/LandingFAQSection"));
 const FinalCTASection = dynamic(() => import("@/components/sections/FinalCTASection"));
-const ZeroClientTrustSection = dynamic(() =>
-  import("@/components/sections/ZeroClientTrustSection").then((m) => ({ default: m.ZeroClientTrustSection })),
-);
-
-const FeaturesSection = dynamic(() => import("@/components/sections/FeaturesSection"), {
-  loading: () => <div className="min-h-[280px] animate-pulse bg-background" aria-hidden />,
-});
-
-const PricingSection = dynamic(() => import("@/components/sections/PricingSection"), {
-  loading: () => <div className="min-h-[360px] animate-pulse bg-background" aria-hidden />,
-});
 
 export const metadata: Metadata = {
   title: "Zoveto: ERP for Distributors & Manufacturers in India",
@@ -76,41 +60,17 @@ export default function Home() {
 
       <FluidMarketingSection band={bandIndexForSection(0)} stackBase>
         <HomeProductHero media={{ kind: "interactive", children: <ProductTourInteractive /> }} />
-        <HomeProductConnects />
       </FluidMarketingSection>
-
-      <section id="the-system" aria-labelledby="system-heading" className="relative bg-background">
-        <HomeSystemIntro />
-        <HomeSystemMobileGrid />
-      </section>
-
       <MarketingHeroFeather />
-      <FluidMarketingSection band={bandIndexForSection(1)} stackBase>
-        <LogoStrip />
-      </FluidMarketingSection>
-      <FluidMarketingSection band={bandIndexForSection(2)} overlapTop stackBase>
+      <FluidMarketingSection band={bandIndexForSection(2)} stackBase>
         <ProblemSection />
       </FluidMarketingSection>
-      <FluidMarketingSection band={bandIndexForSection(3)} stackBase>
-        <FeaturesSection />
-      </FluidMarketingSection>
+      <HomeSystem />
       <FluidMarketingSection band={bandIndexForSection(4)} overlapTop stackBase>
         <HomeOwnersAndIndustries />
       </FluidMarketingSection>
-      <FluidMarketingSection band={bandIndexForSection(5)} overlapTop stackBase>
-        <ComparisonSection />
-      </FluidMarketingSection>
-      <FluidMarketingSection band={bandIndexForSection(6)} overlapTop stackBase>
-        <HeardThisBeforeSection />
-      </FluidMarketingSection>
       <FluidMarketingSection band={bandIndexForSection(7)} overlapTop stackBase>
-        <HowItWorksLandingSection />
-      </FluidMarketingSection>
-      <FluidMarketingSection band={bandIndexForSection(8)} overlapTop stackBase>
-        <ZeroClientTrustSection context="home" />
-      </FluidMarketingSection>
-      <FluidMarketingSection band={bandIndexForSection(9)} overlapTop stackBase>
-        <PricingSection />
+        <HomeHowToStart />
       </FluidMarketingSection>
       <FluidMarketingSection band={bandIndexForSection(10)} overlapTop stackBase>
         <LandingFAQSection />

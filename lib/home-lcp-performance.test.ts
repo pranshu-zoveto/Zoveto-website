@@ -31,21 +31,22 @@ describe("home landing critical path (LCP)", () => {
   it("places the product tour before the system section", () => {
     const src = readPageSource();
     const product = src.indexOf("<ProductTourInteractive");
-    const system = src.indexOf("<HomeSystemIntro");
+    const system = src.indexOf("<HomeSystem ");
     assert.ok(product >= 0, "product tour should render on the homepage");
     assert.ok(system >= 0, "system section should still render");
     assert.ok(product < system, "product must appear before the system section");
     assert.ok(!src.includes("<HomeHeroLcpShell"), "old marketing hero shell must not precede the product");
   });
 
-  it("introduces the system section as a heading plus static module grid, not a second hero", () => {
+  it("keeps the homepage to six content sections in a fixed order (Dec 2026 compact homepage)", () => {
     const src = readPageSource();
-    assert.ok(src.includes("HomeProductHero"));
-    assert.ok(src.includes("HomeProductConnects"));
-    assert.ok(src.includes("HomeSystemIntro"));
-    assert.ok(src.includes("HomeSystemMobileGrid"));
-    assert.ok(src.indexOf("<HomeProductHero") < src.indexOf("<HomeSystemIntro"));
-    assert.ok(src.indexOf("<HomeSystemIntro") < src.indexOf("<HomeSystemMobileGrid"));
+    const order = ["<HomeProductHero", "<ProblemSection", "<HomeSystem ", "<HomeOwnersAndIndustries", "<HomeHowToStart", "<LandingFAQSection", "<FinalCTASection"];
+    const idx = order.map((tag) => src.indexOf(tag));
+    idx.forEach((i, n) => assert.ok(i >= 0, `${order[n]} missing`));
+    for (let n = 1; n < idx.length; n++) assert.ok(idx[n - 1] < idx[n], `${order[n - 1]} must precede ${order[n]}`);
+    for (const removed of ["<FeaturesSection", "<PricingSection", "<ComparisonSection", "<HeardThisBeforeSection", "<LogoStrip", "<ZeroClientTrustSection"]) {
+      assert.ok(!src.includes(removed), `${removed} should not be on the homepage`);
+    }
   });
 
   it("does not pull the old scroll-animation chunks onto the homepage", () => {

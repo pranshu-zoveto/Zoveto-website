@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { HOME_CONTAINER } from "@/lib/home-layout";
+import { EARLY_ACCESS_CTA_HREF, EARLY_ACCESS_CTA_LABEL } from "@/lib/marketing-cta";
 import { ProductMediaStage, type ProductMediaSource } from "./ProductMediaStage";
 
 type HomeProductHeroProps = {
@@ -13,23 +15,35 @@ export function HomeProductHero({ media }: HomeProductHeroProps) {
     >
       <div className={HOME_CONTAINER}>
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
-          For distributors, traders, and manufacturers
+          ERP for distributors, traders &amp; manufacturers in India
         </p>
         <h1
           id="product-demo-heading"
-          className="max-w-[24ch] text-balance text-[clamp(2.25rem,8vw,2.75rem)] font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl"
+          className="max-w-[20ch] text-balance text-[clamp(2.5rem,9vw,3.25rem)] font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
         >
-          The operating system for distributors and manufacturers.
+          Where system becomes one.
         </h1>
-        <p className="mt-4 max-w-[62ch] text-pretty text-base font-medium leading-relaxed text-muted sm:text-lg">
-          Inventory, warehouse, sales, GST billing, and finance in one system, so stock, orders, and books
+        <p className="mt-5 max-w-[60ch] text-pretty text-base font-medium leading-relaxed text-muted sm:text-lg">
+          Inventory, warehouse, sales, GST billing, finance and HR on one operating record, so stock, orders and books
           match without the Excel and WhatsApp chase.
         </p>
-        <p
-          id="product-explore-label"
-          className="mt-8 text-base font-medium leading-snug text-muted sm:mt-10 sm:text-lg"
-        >
-          Explore the product.
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <Link
+            href={EARLY_ACCESS_CTA_HREF}
+            className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-blue px-6 text-[15px] font-semibold text-white transition hover:bg-blue/90"
+          >
+            {EARLY_ACCESS_CTA_LABEL}
+          </Link>
+          <Link
+            href="/contact#demo"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-border bg-white px-6 text-[15px] font-semibold text-foreground transition hover:bg-surface"
+          >
+            Book a 20-minute demo
+          </Link>
+          <span className="text-sm text-muted-2 sm:ml-2">15-day free trial · Founder-led onboarding</span>
+        </div>
+        <p id="product-explore-label" className="mt-10 hidden text-sm font-medium text-muted-2 sm:mt-12 sm:block">
+          Explore the product: click a tab to switch module.
         </p>
         <div className="mt-4">
           <ProductMediaStage source={media} />

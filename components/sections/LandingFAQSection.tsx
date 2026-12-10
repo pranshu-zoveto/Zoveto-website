@@ -4,66 +4,38 @@ import { LandingFAQReveal } from "@/components/sections/LandingFAQReveal";
 
 const FAQ_CATEGORIES: FAQCategory[] = [
   {
-    id: "buying",
-    label: "Buying",
+    id: "zoveto",
+    label: "Zoveto",
     items: [
       {
-        question: "Where should teams buy inventory software?",
+        question: "What is Zoveto?",
         answer:
-          "Most teams start with a reseller or a referral and end up with disconnected tools. Those setups usually skip go-live support and process fit. Zoveto is bought directly with guided onboarding, so stock, finance, and CRM come live as one system.",
+          "Zoveto is an operating system for Indian distributors, traders and manufacturers. Inventory, warehouse, sales and CRM, purchase, GST billing, finance and HR run on one operating record, so a sales order, the stock it reserves, the dispatch and the invoice are the same data, not copies in different tools.",
       },
       {
-        question: "What inventory software fits manufacturing best?",
+        question: "Who is Zoveto built for?",
         answer:
-          "Manufacturers lose margin when inventory, batches, and dispatch are tracked in separate apps. Generic tools miss real shop-floor dependencies and audit trails. Zoveto combines inventory, QC-ready workflows, and finance visibility in one operating stack.",
-      },
-    ],
-  },
-  {
-    id: "features",
-    label: "Features",
-    items: [
-      {
-        question: "Which inventory software includes ERP, CRM, and automations together?",
-        answer:
-          "Most inventory tools stop at stock counts and push CRM to another app. That creates duplicate data and late decisions across teams. Zoveto keeps ERP, CRM, and automation triggers on shared data so teams act on the same numbers.",
+          "Growing SMEs that have outgrown Tally, Excel and WhatsApp: distributors and stockists, spare parts traders, warehousing teams, and manufacturers including cosmetics and FMCG. It fits best when several people touch each order and stock sits in more than one place.",
       },
       {
-        question: "Can inventory software push MIS updates over WhatsApp, email, or SMS?",
+        question: "Does Zoveto replace Tally?",
         answer:
-          "Leaders often wait for manual reports that arrive after decisions are due. Spreadsheet-based MIS usually depends on one person being available every morning. Zoveto automates MIS summaries, with live operational and cash signals, over WhatsApp, email, or SMS, so your channel matches how the team already works.",
-      },
-    ],
-  },
-  {
-    id: "pricing",
-    label: "Pricing",
-    items: [
-      {
-        question: "Are there free inventory tools for growing SMBs?",
-        answer:
-          "Free tools help early teams start, but they usually cap users, records, and workflows quickly. As complexity grows, hidden coordination cost becomes the real expense. Zoveto starts with a 15-day free trial on the plan you choose, and paid plans scale without data fragmentation.",
+          "Zoveto runs your operations and keeps double-entry books, P&L, GSTR-1/3B data and bank reconciliation, with export for your CA. It is not a like-for-like copy of Tally for voucher-only accounting; many teams keep past years in Tally as an archive and run operations in Zoveto.",
       },
       {
-        question: "Inventory software cost and features: what should you compare?",
+        question: "Does it handle GST, e-invoices and e-way bills?",
         answer:
-          "Teams often compare only monthly price and miss implementation, training, and automation depth. Cheap plans can become costly when processes stay manual. Zoveto pricing is mapped to use-stage with clear feature progression from Starter to Enterprise.",
-      },
-    ],
-  },
-  {
-    id: "general",
-    label: "General",
-    items: [
-      {
-        question: "How long does it take to set up inventory software like Zoveto?",
-        answer:
-          "Traditional ERP rollouts take months because each module is configured in isolation. That delay slows adoption and leaves teams on old workflows. Zoveto deployments typically go live in two to four weeks with guided setup and migration.",
+          "Yes. GST invoices, e-invoices and e-way bills are generated from what actually shipped, credit notes link to returns, and GSTR-1 and GSTR-3B data come from the posted records.",
       },
       {
-        question: "Is Zoveto tax- and compliance-ready for regulated markets?",
+        question: "How do we get started, and what does it cost?",
         answer:
-          "Finance teams struggle when tax reporting depends on manual consolidation from multiple tools. Errors usually appear late, close to filing deadlines. Zoveto keeps invoicing and ledger data compliance-ready, including GST when you operate locally, with reconciliation support built into daily operations.",
+          "Book a founder-led walkthrough (about 20 minutes). Qualified teams get a 15-day free trial on the plan they choose and go live one workflow at a time. Pricing is modular per month, excluding GST; see the pricing page for plans and bundles.",
+      },
+      {
+        question: "Is our business data secure?",
+        answer:
+          "Zoveto uses role-based access, audit trails, TLS encryption and tenant-isolated data, and you can export your data. Details are on the security page.",
       },
     ],
   },
@@ -90,19 +62,19 @@ export function LandingFAQSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative scroll-mt-24 bg-transparent py-section-mobile md:py-section"
+      className="relative scroll-mt-24 bg-transparent py-section-mobile md:py-20"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <div className="container mx-auto max-w-content px-4 sm:px-6">
         <h2 id="faq-heading" className="sr-only">
-          Answers for operators, founders, and IT
+          Questions buyers ask first
         </h2>
         <LandingFAQReveal
           categories={FAQ_CATEGORIES}
           eyebrow="FAQ"
-          title="Answers for operators, founders, and IT"
-          description="Straight answers on ERP, WMS, CRM, and automations for scaling operations teams."
-          defaultOpenIndex={0}
+          title="Questions buyers ask first"
+          description="Straight answers before you book a walkthrough."
+          defaultOpenIndex={-1}
         />
       </div>
     </section>

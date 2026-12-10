@@ -54,6 +54,7 @@ export function FAQSections({
   return (
     <div className={cn("mx-auto w-full", className)}>
       <div className="float-card p-5 sm:p-7 md:p-8">
+        {categories.length > 1 ? (
         <div className="mb-6 flex flex-wrap gap-2.5 md:mb-7" role="tablist" aria-label="FAQ categories">
           {categories.map((category) => {
             const isActive = category.id === activeCategory?.id;
@@ -78,6 +79,7 @@ export function FAQSections({
             );
           })}
         </div>
+        ) : null}
 
         <p className="text-sm font-semibold text-blue">{eyebrow}</p>
         <h3 className="mt-1 max-w-3xl text-3xl font-semibold tracking-tight text-foreground md:text-[2.1rem] md:leading-tight">

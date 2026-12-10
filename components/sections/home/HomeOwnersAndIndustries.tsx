@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HOME_CONTAINER } from "@/lib/home-layout";
 import { getPublicIndustries } from "@/lib/industries";
+import { ZoviPhoneDemo } from "@/components/sections/home/ZoviPhoneDemo";
 
 /** Short labels for the homepage industry links (full names live on the industry pages). */
 const INDUSTRY_LINK_LABELS: Record<string, string> = {
@@ -23,48 +24,59 @@ const OWNER_POINTS = [
   },
   {
     title: "Answers with evidence",
-    body: "Cash, stock, and order questions answered from the same records as the web Command Center. Actions wait for your YES.",
+    body: "Cash, stock and order questions answered from the same records as the web Command Center.",
   },
 ] as const;
 
-/** Homepage band: owner WhatsApp surface + industry entry points (server component, no client JS). */
+/** Homepage band: Zovi on WhatsApp (animated phone demo) + industry entry points. */
 export function HomeOwnersAndIndustries() {
   const industries = getPublicIndustries();
   return (
     <section aria-labelledby="owners-whatsapp-heading" className="py-14 md:py-16">
       <div className={HOME_CONTAINER}>
-        <div className="max-w-2xl">
-          <h2
-            id="owners-whatsapp-heading"
-            className="text-[clamp(1.75rem,2.6vw,2.5rem)] font-semibold leading-tight tracking-tight text-foreground"
-          >
-            Owners run mornings on WhatsApp
-          </h2>
-          <p className="mt-3 max-w-[62ch] text-pretty text-sm leading-relaxed text-muted sm:text-base">
-            Zovi, our AI on WhatsApp, lets verified owners and managers ask about cash, stock, and orders by text or Hindi/English voice
-            note. Requires a WhatsApp Business number; AI explains, but every figure comes from posted records.
-          </p>
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+          <div className="min-w-0">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-blue">Zovi AI</p>
+            <h2
+              id="owners-whatsapp-heading"
+              className="text-balance text-[clamp(1.875rem,6.5vw,2.5rem)] font-semibold leading-[1.12] tracking-tight text-foreground"
+            >
+              Run your company from WhatsApp.
+            </h2>
+            <p className="mt-4 max-w-[56ch] text-pretty text-base leading-relaxed text-muted sm:text-lg">
+              Zovi is Zoveto&apos;s AI on WhatsApp. Owners and managers ask about cash, stock and orders by text or a
+              Hindi/English voice note, get a ranked to-do list every morning, and act on it in the chat.
+            </p>
+
+            <ul className="mt-6 space-y-4">
+              {OWNER_POINTS.map((point) => (
+                <li key={point.title} className="flex gap-3">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue" aria-hidden />
+                  <div className="min-w-0">
+                    <h3 className="text-[16px] font-semibold tracking-tight text-foreground">{point.title}</h3>
+                    <p className="mt-0.5 text-[15px] leading-relaxed text-muted">{point.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-5 text-[13px] text-muted-2">
+              Needs a WhatsApp Business number. Every figure comes from posted records; actions wait for your YES.
+            </p>
+            <p className="mt-2 text-sm">
+              <Link
+                href="/whatsapp"
+                className="inline-flex min-h-11 items-center font-semibold text-blue underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue/40"
+              >
+                Meet Zovi →
+              </Link>
+            </p>
+          </div>
+
+          <ZoviPhoneDemo />
         </div>
 
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {OWNER_POINTS.map((point) => (
-            <li key={point.title} className="rounded-xl border border-border bg-card px-5 py-6">
-              <h3 className="text-base font-semibold tracking-tight text-foreground">{point.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{point.body}</p>
-            </li>
-          ))}
-        </ul>
-
-        <p className="mt-4 text-sm">
-          <Link
-            href="/whatsapp"
-            className="inline-flex min-h-11 items-center font-semibold text-blue underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue/40"
-          >
-            Meet Zovi →
-          </Link>
-        </p>
-
-        <div className="mt-8 flex flex-col gap-4 border-t border-border pt-8">
+        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-8">
           <h2 className="shrink-0 text-lg font-semibold tracking-tight text-foreground sm:text-xl">Built for these operations</h2>
           <ul className="flex flex-wrap gap-2.5">
             {industries.map((ind) => (

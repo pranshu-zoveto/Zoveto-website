@@ -948,3 +948,9 @@
   font-variant-numeric: tabular-nums;
 }
 
+
+/* Zovi phone demo: new chat message slide-in */
+@keyframes zoviIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}

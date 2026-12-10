@@ -24,8 +24,8 @@ export function HomeProductHero({ media }: HomeProductHeroProps) {
           Where system becomes one.
         </h1>
         <p className="mt-5 max-w-[60ch] text-pretty text-base font-medium leading-relaxed text-muted sm:text-lg">
-          Inventory, warehouse, sales, GST billing, finance and HR on one operating record, so stock, orders and books
-          match without the Excel and WhatsApp chase.
+          Inventory, warehouse, sales, GST billing, finance and HR on one operating record, with Zovi, your AI on
+          WhatsApp, so stock, orders and books match without the Excel chase.
         </p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link

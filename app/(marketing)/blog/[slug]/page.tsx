@@ -29,6 +29,7 @@ import CostOfDisconnectedSoftwareIndiaSmb from "@/app/(marketing)/blog/_posts/co
 import CosmeticsFmcgManufacturingSoftware2026 from "@/app/(marketing)/blog/_posts/cosmetics-fmcg-manufacturing-software-2026";
 import prisma from "@/lib/db";
 import { marked } from "marked";
+import { cmsPostSeo, faqsFromCmsHtml } from "@/lib/blog-seo";
 
 /** Maps slug → the corresponding content component. Add every new post here. */
 const POST_CONTENT_MAP: Record<string, ComponentType> = {
@@ -196,13 +197,14 @@ export async function generateMetadata({
   
   if (!staticPost && !dbPost) return {};
   
-  const title = dbPost ? dbPost.title : staticPost!.title;
-  const excerpt = dbPost ? dbPost.excerpt : staticPost!.excerpt;
+  const cmsSeo = dbPost ? cmsPostSeo(dbPost) : null;
+  const title = cmsSeo ? cmsSeo.title : staticPost!.title;
+  const excerpt = cmsSeo ? cmsSeo.description : staticPost!.excerpt;
   const coverImage = dbPost ? dbPost.coverImage : staticPost!.coverImage;
   const date = dbPost ? dbPost.createdAt.toISOString() : staticPost!.date;
 
   return {
-    title: `${(!dbPost && staticPost?.seoTitle) || title} | Zoveto Blog`,
+    title: cmsSeo ? { absolute: `${cmsSeo.title} | Zoveto` } : `${staticPost?.seoTitle || title} | Zoveto Blog`,
     description: excerpt || "",
     alternates: { canonical: canonicalUrl(`/blog/${slug}`) },
     openGraph: {
@@ -276,7 +278,7 @@ export default async function BlogPostPage({
 
   const post = dbPost ? {
     title: dbPost.title,
-    excerpt: dbPost.excerpt,
+    excerpt: cmsPostSeo(dbPost).description,
     coverImage: dbPost.coverImage,
     content: parsedContent,
     date: dbPost.createdAt.toISOString(),
@@ -291,6 +293,7 @@ export default async function BlogPostPage({
   } : staticPost!;
 
   const related = BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, 3);
+  const cmsFaqs = dbPost ? faqsFromCmsHtml(parsedContent) : [];
 
   return (
     <main className="relative bg-background pb-24 pt-24 md:pt-36">
@@ -308,9 +311,11 @@ export default async function BlogPostPage({
         datePublished={post.date}
         image={post.coverImage || undefined}
       />
-      {POST_FAQS[slug] && (
+      {POST_FAQS[slug] ? (
         <FAQPageSchema url={canonicalUrl(`/blog/${slug}`)} faqs={POST_FAQS[slug]} />
-      )}
+      ) : cmsFaqs.length > 0 ? (
+        <FAQPageSchema url={canonicalUrl(`/blog/${slug}`)} faqs={cmsFaqs} />
+      ) : null}
 
       <div className="container mx-auto max-w-content px-4 sm:px-6">
         <div className="mb-10">

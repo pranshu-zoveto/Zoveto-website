@@ -15,6 +15,10 @@ const faqs = [
     a: "It is a 0 to 100 score that shows how well your business can run when the owner is unavailable. A higher score means fewer owner bottlenecks.",
   },
   {
+    q: "Is the Owner Score the same as the Owner Dependency Score?",
+    a: "Yes. Owner Score is the short name for the Owner Dependency Score: one number from 0 to 100 for how much the business still runs through the owner.",
+  },
+  {
     q: "How is the score calculated?",
     a: "The score is based on weighted answers across pricing authority, approvals, process knowledge, decision speed, relationship dependence, and succession readiness.",
   },
@@ -33,12 +37,12 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: "Owner Dependency Score Calculator | Zoveto",
+  title: "Owner Score Test: Owner Dependency Score Calculator | Zoveto",
   description:
-    "Calculate how dependent your business is on the owner. Get an instant Owner Dependency Score, weak areas, and a Zoveto action plan.",
+    "Take the 3-minute Owner Score test: see how much your business depends on you, a 0-100 Owner Dependency Score, your weakest areas, and what to fix first.",
   alternates: { canonical: canonicalUrl(PATH) },
   openGraph: {
-    title: "Owner Dependency Score Calculator | Zoveto",
+    title: "Owner Score Test: Owner Dependency Score Calculator",
     description:
       "A 3-minute diagnostic for owner-led businesses. Find bottlenecks in approvals, pricing, dashboards, process knowledge, and succession readiness.",
     url: canonicalUrl(PATH),
@@ -46,7 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Owner Dependency Score Calculator | Zoveto",
+    title: "Owner Score Test: Owner Dependency Score Calculator",
     description: "Find out how much your business depends on you and what to fix first.",
     images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },

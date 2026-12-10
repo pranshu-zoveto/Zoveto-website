@@ -220,12 +220,43 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
   },
 
   "/tally-alternative-india": {
-    metaTitle: "Tally Alternative for Growing Businesses | Zoveto",
+    // GSC Sep-Dec 2026: "tally alternative(s)", "software like tally", "softwares similar to tally",
+    // "tally competitors", "alternative to tally accounting software" ~260 impr at pos 30-80.
+    // Searchers want the list of options, so the page now answers that first.
+    metaTitle: "Tally Alternatives in India (2026): Options Compared | Zoveto",
     metaDescription:
-      "Outgrowing Tally plus Excel? Zoveto adds orders, inventory, warehouse, CRM and GST billing on one record. An honest guide to when to switch, and when not to.",
-    h1: "A Tally alternative for growing Indian businesses",
-    eyebrow: "Tally alternative",
+      "Software like Tally compared: Zoho Books, Busy, Marg, Vyapar, ERPNext, Odoo, SAP Business One and Zoveto. Which fits your business, and when to stay on Tally.",
+    h1: "Tally alternatives for growing Indian businesses",
+    eyebrow: "Tally alternatives",
     sections: [
+      {
+        h2: "Software like Tally: the main alternatives in India",
+        paragraphs: [
+          "There is no single best alternative to Tally. The right choice depends on what you are outgrowing: accounting alone, or the operations around it. These are the options Indian businesses most often compare:",
+        ],
+        bullets: [
+          "Zoho Books: cloud accounting with GST returns, e-invoicing and bank feeds. A good fit if you mainly want Tally-style books in the cloud, or already use other Zoho apps.",
+          "Busy: desktop accounting and inventory built for Indian traders and distributors. The closest to Tally in feel, so retraining is light.",
+          "Marg ERP: billing and inventory widely used by pharma, FMCG and retail distributors, with strong batch and expiry handling.",
+          "Vyapar: a mobile-first billing and stock app for small shops and single-owner businesses.",
+          "ERPNext and Odoo: open-source ERPs that cover accounting, stock, CRM and manufacturing. Free to license, but most teams need a paid partner to set them up and maintain them.",
+          "SAP Business One: a mid-market ERP for larger companies with an IT team and a longer implementation budget.",
+          "Zoveto: one operating system for orders, inventory, warehouse, CRM, GST billing and finance, built for distributors, traders and manufacturers who run Tally plus Excel and WhatsApp today.",
+        ],
+      },
+      {
+        h2: "How to choose between them",
+        paragraphs: [
+          "Start from the problem, not the feature list. If only your books are painful, an accounting tool such as Zoho Books or Busy is usually enough. If the pain is everything before the books (stock that does not match, orders tracked in sheets, dispatches nobody can trace), you need a system where sales, warehouse and billing share one record.",
+        ],
+        bullets: [
+          "Accounting only, one location: stay on Tally, or move to Zoho Books or Busy.",
+          "Billing and stock for a small shop: Vyapar or Marg.",
+          "In-house developers and time to customise: ERPNext or Odoo.",
+          "Large company with an IT team: SAP Business One.",
+          "Growing distributor, trader or manufacturer running Tally plus Excel: Zoveto.",
+        ],
+      },
       {
         h2: "What changes when you move operations off Tally",
         paragraphs: [
@@ -246,6 +277,18 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       },
     ],
     faqs: [
+      {
+        q: "What software is similar to Tally?",
+        a: "The closest to Tally in feel are Busy and Marg, which are also desktop-first and built for Indian GST. Zoho Books is the most common cloud accounting alternative. If you need operations as well as accounting, compare ERPs such as Zoveto, ERPNext or Odoo.",
+      },
+      {
+        q: "Is there free software like Tally?",
+        a: "ERPNext and Odoo Community are open source and free to license, but most businesses pay a partner to implement and support them. Zoveto has no free plan; qualified teams get a 15-day free trial.",
+      },
+      {
+        q: "Which Tally alternative is best for inventory and warehouse?",
+        a: "Choose a system where stock, warehouse tasks and invoices share one record, so dispatch posts the invoice and the ledger without re-typing. That is what Zoveto is built for; ERPNext and Odoo can do it with more setup.",
+      },
       {
         q: "Will our CA be able to work with Zoveto data?",
         a: "Zoveto keeps double-entry books, P&L, GSTR-1/3B data and bank reconciliation, and data can be exported for your CA.",

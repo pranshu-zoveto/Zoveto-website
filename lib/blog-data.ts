@@ -1,5 +1,6 @@
 import prisma from "@/lib/db";
 import { BlogPost, BLOG_POSTS } from "./blog-posts";
+import { cmsPostSeo } from "./blog-seo";
 
 export type UnifiedBlogPost = BlogPost & {
   source: "static" | "cms";
@@ -23,7 +24,7 @@ export async function getAllUnifiedBlogPosts(filters?: { category?: string; sour
     subtitle: post.title, // fallback since BlogPost model might not have subtitle
     slug: post.slug,
     date: post.createdAt.toISOString(),
-    excerpt: post.excerpt || "",
+    excerpt: cmsPostSeo(post).description,
     readingTime: "5 min read",
     category: "News",
     coverImage: post.coverImage || undefined,

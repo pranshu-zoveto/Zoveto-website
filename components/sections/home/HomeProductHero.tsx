@@ -15,7 +15,7 @@ export function HomeProductHero({ media }: HomeProductHeroProps) {
     >
       <div className={HOME_CONTAINER}>
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
-          ERP for distributors, traders &amp; manufacturers in India
+          OS for distributors, traders &amp; manufacturers in India
         </p>
         <h1
           id="product-demo-heading"

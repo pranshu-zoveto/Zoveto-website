@@ -2,12 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   EARLY_ACCESS_CTA_HREF,
   EARLY_ACCESS_CTA_LABEL,
-  EARLY_ACCESS_CTA_LABEL_SHORT,
 } from "@/lib/marketing-cta";
 import { Button } from "@/components/ui/Button";
 import { BrandIcon } from "@/components/brand/BrandLogos";
@@ -192,7 +191,7 @@ export function Navbar() {
             </Link>
             <Link
               href="/owner-dependency-score"
-              className="hidden xl:inline-flex h-9 items-center whitespace-nowrap text-sm font-medium leading-none text-muted transition-colors hover:text-foreground"
+              className="hidden lg:inline-flex h-9 items-center whitespace-nowrap text-sm font-medium leading-none text-muted transition-colors hover:text-foreground"
             >
               ODI Score
             </Link>
@@ -210,31 +209,13 @@ export function Navbar() {
             </Link>
             <Link
               href="/about"
-              className="hidden xl:inline-flex h-9 items-center whitespace-nowrap text-sm font-medium leading-none text-muted transition-colors hover:text-foreground"
+              className="hidden lg:inline-flex h-9 items-center whitespace-nowrap text-sm font-medium leading-none text-muted transition-colors hover:text-foreground"
             >
               About
             </Link>
           </div>
 
-          <div className="hidden lg:flex h-9 items-center gap-3 self-center">
-            <Link href={EARLY_ACCESS_CTA_HREF} className="inline-flex">
-              <Button variant="primary" size="sm" className="rounded-xl">
-                {EARLY_ACCESS_CTA_LABEL} <ArrowRight size={14} className="shrink-0" />
-              </Button>
-            </Link>
-          </div>
-
           <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 lg:hidden">
-            <Link href={EARLY_ACCESS_CTA_HREF} className="min-w-0">
-              <Button
-                variant="primary"
-                size="sm"
-                className="min-h-[44px] max-w-[9.5rem] truncate px-2.5 text-[11px] min-[380px]:max-w-none min-[380px]:px-3.5 min-[380px]:text-xs"
-              >
-                {EARLY_ACCESS_CTA_LABEL_SHORT}
-              </Button>
-            </Link>
-
             <button
               type="button"
               ref={menuButtonRef}

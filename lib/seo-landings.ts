@@ -253,6 +253,97 @@ const landings: SeoLanding[] = [
     ],
   },
   {
+    path: "/ppic-software",
+    breadcrumbName: "PPIC software",
+    eyebrow: "PPIC · Production planning and inventory control",
+    metaTitle: "PPIC Software for FMCG & Cosmetics Manufacturers | Zoveto",
+    metaDescription:
+      "Zoveto PPIC runs every manufacturing order through 9 stages, from planning and purchase to QC, production, filling, packaging and dispatch, on one record.",
+    h1: "PPIC software that runs every order from plan to dispatch",
+    directAnswer:
+      "Zoveto PPIC (production planning and inventory control) gives each manufacturing order one tracker with nine stages: planning, purchase, procurement, material testing, production, filling, packaging, finished goods and dispatch.\nEach stage has an owner, checks and an SLA, and an order only moves on when its checks pass.",
+    intro:
+      "Most FMCG, cosmetics and personal-care plants in India and around the world still run PPIC on a whiteboard, an Excel planner and a WhatsApp group. The planner promises a date before checking material, purchasing hears about shortages late, QC results live in a folder, and nobody can say where an order actually is. Zoveto puts the whole journey on one order record, so planning, purchase, stores, QC, production and dispatch work from the same numbers and the owner can see every order's stage at a glance.",
+    sections: [
+      {
+        h2: "Nine stages, one order tracker",
+        paragraphs: [
+          "Every order opens a PPIC tracker. Each stage is its own screen for the person who works it all day, and the order page shows the whole journey in one view. Both read the same record, so there is never a second status to keep in sync.",
+        ],
+        bullets: [
+          "Planning: raw and packaging material checked against the order BOM.",
+          "Purchase and procurement: shortages become purchase orders; receipts are checked against documents.",
+          "Material testing: QC clears inputs before they reach the line.",
+          "Production: pilot and bulk batches, each with its own BOM, RM issue, QC and photos.",
+          "Filling and packaging: quantities and packing material posted as the work happens.",
+          "Finished goods and dispatch: batch number, Mfg/Exp dates, MRP and cost on every finished batch, then dispatch and GST invoice.",
+        ],
+      },
+      {
+        h2: "Plan with material checked, not hoped for",
+        paragraphs: [
+          "Planning reads the order's formula and packaging BOM and checks raw and packing material against live stock before a date is promised. Shortages raise purchase requests linked to the right stock item, and packaging the client supplies is tracked without being bought again.",
+          "Several orders on the same formula can run side by side, and bulk production can be split into batches that each carry their own BOM, so a big order does not have to wait for one giant batch.",
+        ],
+      },
+      {
+        h2: "Quality gates, batches and documents built in",
+        paragraphs: [
+          "Material testing sits between receiving and production, so untested inputs cannot slip onto the line. Every pilot and bulk batch keeps its RM issue, QC results and photos, and finished batches carry batch number, manufacturing and expiry dates, MRP and cost.",
+          "Certificates of analysis and MSDS can be generated from your own templates and attached to the stage that needs them, so the paperwork travels with the batch instead of living in a separate folder.",
+        ],
+      },
+      {
+        h2: "Owners, SLAs and escalation for every stage",
+        paragraphs: [
+          "Each stage has an owner and a time limit. A breach escalates no matter which screen anyone is looking at, and a rejected stage needs a reason and goes back to the right step. Stuck and late orders show up for the owner instead of being found at dispatch.",
+        ],
+        bullets: [
+          "Stage owners, checklists and SLAs set per company.",
+          "Reject with a reason; the order routes back, nothing is silently skipped.",
+          "Every stage change is recorded on the order, with who did it and when.",
+        ],
+      },
+      {
+        h2: "Built for cosmetics, personal care and FMCG plants",
+        paragraphs: [
+          "Zoveto PPIC is built for brand owners and contract (third-party and private-label) manufacturers in cosmetics, personal care and FMCG. It connects to the formula master, samples and stability, artwork approval, inventory, purchase, finance and HR in the same system, so PPIC is not one more tool to reconcile.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is PPIC?",
+        a: "PPIC stands for production planning and inventory control: deciding what to make and when, making sure material is available, and tracking each order through production to dispatch. In Zoveto it is one tracker per order with nine stages.",
+      },
+      {
+        q: "Which stages does Zoveto PPIC cover?",
+        a: "Planning, purchase, procurement, material testing, production (pilot and bulk), filling, packaging, finished goods and dispatch. Each stage has its own screen, owner, checks and SLA.",
+      },
+      {
+        q: "Does it work for contract or third-party manufacturers?",
+        a: "Yes. Orders are linked to the brand and the customer you invoice, client-supplied packaging is tracked without being purchased, and batch documents such as CoA can be generated per batch.",
+      },
+      {
+        q: "Can several orders use the same formula at the same time?",
+        a: "Yes. Orders on the same formula run in parallel, and bulk production can be split into several batches, each with its own BOM, material issue and QC.",
+      },
+      {
+        q: "How much does PPIC cost?",
+        a: "PPIC is included in the FMCG & Cosmetics plan, which covers everything with unlimited users: ₹45,000 a month (launch price, list ₹50,000) or ₹4,50,000 a year, excluding GST.",
+      },
+    ],
+    deepLink: { href: "/industries/cosmetics-fmcg", label: "See Zoveto for cosmetics and FMCG" },
+    related: [
+      { href: "/industries/cosmetics-fmcg", label: "Cosmetics & FMCG" },
+      { href: "/industries/manufacturing", label: "Manufacturing" },
+      { href: "/modules/procurement", label: "Procurement" },
+      { href: "/inventory-management-software-india", label: "Inventory software" },
+      { href: "/whatsapp", label: "Zovi on WhatsApp" },
+      { href: "/pricing", label: "Pricing and plans" },
+    ],
+  },
+  {
     path: "/warehouse-management-system-india",
     breadcrumbName: "Warehouse management",
     metaTitle: "Warehouse management system | Zoveto WMS",

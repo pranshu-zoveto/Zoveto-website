@@ -218,7 +218,7 @@ export const FMCG_COSMETICS_PLAN = {
     "Samples, NPD and stability studies linked to the formula",
     "Artwork with maker-checker approval before every run",
     "Packaging BOM, planning shortages to purchase requests",
-    "Production, finished goods, dispatch and GST invoice",
+    "PPIC: 9-stage order tracker from planning to dispatch",
     "Inventory, warehouse, CRM, finance, HR & payroll",
     "Full Zovi on WhatsApp for owners and managers",
     "Unlimited users, no per-seat charges",

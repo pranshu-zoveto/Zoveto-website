@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PPIC_STAGES } from "@/lib/ppic-stages";
 import { HOME_CONTAINER } from "@/lib/home-layout";
 
 const FLOW = ["Sales order", "Stock reserved", "Warehouse picks", "Invoice posts"] as const;
@@ -64,6 +65,34 @@ export function HomeSystem() {
             </li>
           ))}
         </ul>
+
+        <Link
+          href="/ppic-software"
+          className="group mt-3 flex flex-col gap-4 rounded-2xl border border-blue/30 bg-[var(--blue-dim)] p-5 transition hover:border-blue/60 hover:shadow-sm sm:p-6 lg:mt-4 lg:flex-row lg:items-center lg:gap-8"
+        >
+          <div className="min-w-0 lg:w-[300px] lg:shrink-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-blue">For manufacturers</p>
+            <p className="mt-1 text-[17px] font-semibold leading-snug text-foreground sm:text-[18px]">
+              PPIC built in: every order, plan to dispatch
+            </p>
+            <p className="mt-1 text-[13.5px] leading-snug text-muted">
+              Nine tracked stages with QC gates, batches and an SLA on each step.
+            </p>
+          </div>
+          <ol aria-label="PPIC stages" className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-2">
+            {PPIC_STAGES.map((s, i) => (
+              <li key={s.name} className="flex items-center gap-1.5 text-[12.5px] font-medium text-foreground">
+                {i > 0 ? (
+                  <span className="text-muted-2" aria-hidden>
+                    →
+                  </span>
+                ) : null}
+                <span className="rounded-full border border-blue/20 bg-white px-2.5 py-1">{s.name}</span>
+              </li>
+            ))}
+          </ol>
+          <span className="shrink-0 text-[13.5px] font-semibold text-blue">See PPIC →</span>
+        </Link>
       </div>
     </section>
   );

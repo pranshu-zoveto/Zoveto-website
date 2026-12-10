@@ -14,9 +14,6 @@ import {
   usePricingIndustry,
 } from "@/components/pricing/PricingControls";
 import { FmcgPlanCard } from "@/components/pricing/FmcgPlanCard";
-import { Text } from "@/components/ui/Text";
-import { PricingFeatureComparison } from "@/components/pricing/PricingFeatureComparison";
-import BackgroundComponents from "@/components/ui/background-components";
 import { MarketingPageView } from "@/components/tracking/MarketingPageView";
 import { ZeroClientTrustSection } from "@/components/sections/ZeroClientTrustSection";
 import { getPublicIndustries } from "@/lib/industries";
@@ -156,11 +153,6 @@ export function PricingClient() {
       {/* ── 4. Trust signals ──────────────────────────────────────────────── */}
       <ZeroClientTrustSection context="pricing" className="mx-auto mt-10 max-w-5xl md:mt-12" />
 
-      {/* ── 5. Feature comparison table (desktop only) ────────────────────── */}
-      <div className={industry === "fmcg-cosmetics" ? "hidden" : "hidden md:block"}>
-        <PricingFeatureComparison />
-      </div>
-
       {/* ── 6. Industry fit + Compare ─────────────────────────────────────── */}
       <div className="mx-auto mb-12 grid max-w-5xl gap-4 sm:gap-5 md:mb-14 md:grid-cols-2 md:gap-6">
         <section
@@ -260,41 +252,6 @@ export function PricingClient() {
         </section>
       </div>
 
-      {/* ── 7. ROI snapshot ───────────────────────────────────────────────── */}
-      <section className="relative mx-auto mb-20 max-w-4xl overflow-hidden rounded-2xl border border-[#EAEAEA] bg-gradient-to-b from-card to-[#FAFBFF] p-6 text-left shadow-[0_10px_35px_rgba(15,23,42,0.06)] md:p-8">
-        <BackgroundComponents variant="cool" intensity="subtle" />
-        <div className="relative z-10 mx-auto max-w-3xl">
-          <Text variant="label-uppercase" className="mb-2">
-            ROI snapshot
-          </Text>
-          <Text variant="heading-1" as="h2" className="text-[clamp(1.75rem,2.4vw,2.375rem)] leading-tight text-foreground">
-            Where your money comes back
-          </Text>
-
-          <div className="mt-6 grid gap-3 md:gap-3.5">
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-[#EAEAEA] bg-card/90 px-4 py-3">
-              <p className="text-sm font-medium text-foreground md:text-base">Reduce stockouts</p>
-              <p className="text-sm font-semibold text-blue md:text-base">save ₹2–3L/year</p>
-            </div>
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-[#EAEAEA] bg-card/90 px-4 py-3">
-              <p className="text-sm font-medium text-foreground md:text-base">Faster lead follow-ups</p>
-              <p className="text-sm font-semibold text-blue md:text-base">+20–30% conversions</p>
-            </div>
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-[#EAEAEA] bg-card/90 px-4 py-3">
-              <p className="text-sm font-medium text-foreground md:text-base">Automated reconciliation</p>
-              <p className="text-sm font-semibold text-blue md:text-base">save 40+ hrs/month</p>
-            </div>
-          </div>
-
-          <Text variant="body-sm" className="mt-5 text-muted">
-            Most teams recover the cost within the first few months of operations.
-          </Text>
-          <Text variant="body-sm" className="mt-2 text-muted-2">
-            Illustrative ROI estimates based on observed implementation patterns; actual outcomes vary by process maturity,
-            team adoption, and baseline operational metrics.
-          </Text>
-        </div>
-      </section>
     </>
   );
 }

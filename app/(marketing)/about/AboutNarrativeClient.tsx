@@ -145,7 +145,7 @@ export default function AboutNarrativeClient() {
                 </span>
                 <div>
                   <p className="text-sm font-semibold text-foreground">Company OS control room</p>
-                  <p className="text-[11px] font-medium text-muted-2">One system. One operating truth.</p>
+                  <p className="text-[11px] font-medium text-muted-2">One system, one operating truth.</p>
                 </div>
               </div>
               <span className="rounded-full border border-green/20 bg-green/10 px-3 py-1 text-[11px] font-semibold text-foreground">

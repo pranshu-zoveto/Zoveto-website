@@ -125,18 +125,10 @@ export function ProblemSection() {
             <h2 className="max-w-xl text-[clamp(2.2rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-tight text-foreground">
               Your business is <span className="text-red">bleeding.</span>
             </h2>
-            <div className="mt-6 max-w-[480px] space-y-4 lg:mt-6 lg:space-y-3">
-              <p className="text-base leading-[1.6] text-[#666] md:text-lg">
-                Not dramatically. Slowly. Every day.
-                <br />
-                In the cracks between tools that don&apos;t talk to each other.
-              </p>
-              <p className="text-base leading-[1.6] text-[#666] md:text-lg">
-                Small misses pile up across teams
-                <br />
-                until your day is spent fixing avoidable issues.
-              </p>
-            </div>
+            <p className="mt-6 max-w-[480px] text-pretty text-base leading-[1.6] text-[#666] md:text-lg">
+              Not dramatically, but slowly and every day, in the gaps between tools that don&apos;t talk to each other.
+              Small misses pile up across teams until your day goes on fixing avoidable issues.
+            </p>
             <div className="mt-6 max-w-[520px] rounded-2xl border border-[#e5e7eb] bg-white px-4 py-3 md:px-6 lg:mt-4">
               <div className="hidden flex-wrap items-center gap-y-2 text-xs font-medium tracking-wide text-[#6b7280] sm:text-[0.8rem] lg:flex">
                 {FLOW_STEPS.map((step) => {
@@ -185,15 +177,10 @@ export function ProblemSection() {
               </div>
             </div>
 
-            <p className="mt-6 max-w-[520px] text-left text-[clamp(1rem,1.1vw,1.125rem)] leading-[1.5] lg:mt-4">
-              <span className="font-medium text-foreground/65">
-                Your spreadsheet is your assistant.
-                <br />
-                Your inbox is your CRM.
-              </span>
-              <br />
+            <p className="mt-6 max-w-[520px] text-pretty text-left text-[clamp(1rem,1.1vw,1.125rem)] font-medium leading-[1.5] text-foreground/65 lg:mt-4">
+              Your spreadsheet and your inbox keep the business going, but{" "}
               <span className="font-semibold text-foreground">
-                Neither is your <span className="text-red">operating system</span>.
+                neither is your <span className="text-red">operating system</span>.
               </span>
             </p>
           </div>

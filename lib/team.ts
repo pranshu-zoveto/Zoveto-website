@@ -66,7 +66,7 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
     image:
       "https://res.cloudinary.com/dnldtmbg5/image/upload/gourvansh_biywq8.jpg",
     imageObjectClass: "object-[50%_26%]",
-    cardTagline: "Co-founder. Engineers reliable customer-facing systems.",
+    cardTagline: "Engineers reliable customer-facing systems.",
     bio: [
       "Gourvansh co-founded Zoveto. He studied software engineering at MIT Manipal and ships web and data systems tied to operator needs.",
       "He builds crisp customer journeys and keeps performance honest under load. He cares about small details that save hours at work.",

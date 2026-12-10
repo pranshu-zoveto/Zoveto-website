@@ -69,8 +69,9 @@ export function FooterNewsletter({ inputId = "footer-newsletter-email", variant 
       />
       <div
         className={cn(
-          "mb-4 font-mono-geist text-[11px] font-medium uppercase tracking-[0.18em]",
-          isEditorial ? "text-neutral-800" : "text-muted-2"
+          isEditorial
+            ? "mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted"
+            : "mb-4 font-mono-geist text-[11px] font-medium uppercase tracking-[0.18em] text-muted-2"
         )}
       >
         Product updates
@@ -78,10 +79,10 @@ export function FooterNewsletter({ inputId = "footer-newsletter-email", variant 
       <form
         onSubmit={handleSubmit}
         className={cn(
-          "flex items-center gap-2 rounded-xl border px-3 py-2",
+          "flex items-center gap-2 rounded-xl border",
           isEditorial
-            ? "border-neutral-400/70 bg-white"
-            : "border-border bg-surface"
+            ? "max-w-sm border-border bg-white px-2 py-1.5"
+            : "border-border bg-surface px-3 py-2"
         )}
       >
         <label htmlFor={inputId} className="sr-only">
@@ -93,12 +94,13 @@ export function FooterNewsletter({ inputId = "footer-newsletter-email", variant 
           type="email"
           autoComplete="email"
           required
-          placeholder="Enter your work email"
+          placeholder={isEditorial ? "Work email" : "Enter your work email"}
           value={email}
           disabled={isSubmitting}
           onChange={(e) => setEmail(e.target.value)}
           className={cn(
-            "min-w-0 flex-1 bg-transparent px-1 py-2 text-sm outline-none placeholder:font-normal placeholder:tracking-normal",
+            "min-w-0 flex-1 bg-transparent px-1 outline-none placeholder:font-normal placeholder:tracking-normal",
+            isEditorial ? "py-1.5 text-[13px]" : "py-2 text-sm",
             isEditorial
               ? "text-neutral-950 placeholder:text-neutral-500"
               : "text-foreground placeholder:text-muted-2"
@@ -108,10 +110,10 @@ export function FooterNewsletter({ inputId = "footer-newsletter-email", variant 
           type="submit"
           disabled={isSubmitting}
           className={cn(
-            "shrink-0 rounded-lg border px-4 py-2 text-sm font-medium transition-colors",
+            "shrink-0 rounded-lg border font-medium transition-colors",
             isEditorial
-              ? "border-neutral-400/80 bg-neutral-50 text-neutral-950 hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-60"
-              : "border-border bg-card text-foreground hover:bg-surface disabled:cursor-not-allowed disabled:opacity-60"
+              ? "border-border bg-neutral-50 px-3 py-1.5 text-[13px] text-neutral-950 hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-60"
+              : "border-border bg-card px-4 py-2 text-sm text-foreground hover:bg-surface disabled:cursor-not-allowed disabled:opacity-60"
           )}
         >
           {isSubmitting ? "Saving..." : "Get updates"}
@@ -119,7 +121,7 @@ export function FooterNewsletter({ inputId = "footer-newsletter-email", variant 
       </form>
       <p
         className={cn(
-          "mt-2.5 text-xs leading-relaxed",
+          isEditorial ? "mt-2 text-[12px] leading-relaxed" : "mt-2.5 text-xs leading-relaxed",
           status?.kind === "success"
             ? isEditorial
               ? "text-neutral-800"
@@ -127,11 +129,11 @@ export function FooterNewsletter({ inputId = "footer-newsletter-email", variant 
             : status?.kind === "error"
               ? "text-red"
               : isEditorial
-                ? "text-neutral-800"
+                ? "text-muted"
                 : "text-muted-2"
         )}
       >
-        {status?.message ?? "Product updates, release notes, and early-access invites. No spam."}
+        {status?.message ?? (isEditorial ? "Release notes and early-access invites. No spam." : "Product updates, release notes, and early-access invites. No spam.")}
       </p>
     </div>
   );

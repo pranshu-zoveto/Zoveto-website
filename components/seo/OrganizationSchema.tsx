@@ -14,6 +14,7 @@ export function OrganizationSchema() {
     "@id": `${base}/#organization`,
     name: "Zoveto",
     legalName: "Zoveto Technologies",
+    alternateName: "Zoveto Technologies",
     url: base,
     logo: {
       "@type": "ImageObject",

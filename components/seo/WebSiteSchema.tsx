@@ -6,6 +6,8 @@ export function WebSiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Zoveto",
+    // Company name people also search ("zoveto technologies": ~117 impressions, avg position 8.7, Sep-Dec 2026).
+    alternateName: ["Zoveto Technologies", "zoveto.com"],
     url: base,
     inLanguage: "en-IN",
   };

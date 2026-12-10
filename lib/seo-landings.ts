@@ -117,14 +117,15 @@ const landings: SeoLanding[] = [
   {
     path: "/whatsapp",
     breadcrumbName: "Zovi on WhatsApp",
-    metaTitle: "Zovi: your AI business buddy on WhatsApp | Zoveto",
+    eyebrow: "Zovi · AI business assistant on WhatsApp",
+    metaTitle: "Zovi: AI business assistant on WhatsApp | Zoveto",
     metaDescription:
-      "Zovi is Zoveto's AI on WhatsApp: it answers owners on cash, stock and orders from posted records, sends a Daily Hustle List, and asks before it acts.",
-    h1: "Meet Zovi, your AI business buddy on WhatsApp",
+      "Zovi is the AI assistant on WhatsApp for business owners: ask about cash, stock and orders, assign tasks to your team, and get a daily plan from your own books.",
+    h1: "Meet Zovi: the AI assistant that runs your business on WhatsApp",
     directAnswer:
-      "Zovi is Zoveto's AI on WhatsApp. It lets verified owners ask about cash, stock, orders, and tasks by text or voice note, and confirm actions before anything posts.\nEvery morning, Zovi sends a Daily Hustle List: a to-do plan built from posted records, with impact measured from the same records the next day.",
+      "Zovi is Zoveto's AI assistant on WhatsApp for business owners and managers. Ask about cash, stock, orders and dues by text or voice note, assign tasks to your team, and approve actions with one reply.\nEvery morning Zovi sends a Daily Hustle List: a to-do plan built from your posted records, with impact measured from the same records the next day.",
     intro:
-      "Most WhatsApp tools for Indian businesses log chats or send invoices. Zovi turns WhatsApp into a control surface for the people who already have authority in the company: owners, directors, and managers. AI understands the request, transcribes Hindi or English voice notes, and writes the explanation; the figures themselves come from the same posted ledgers, stock, and orders the rest of Zoveto uses, never from the model guessing.",
+      "Most WhatsApp tools for business log chats or send invoices. Zovi turns WhatsApp into a control surface for the people who run the company: owners, directors and managers, in India and around the world. It works like an ERP you can talk to: AI understands the request, transcribes English or Hindi voice notes and writes the explanation, while the figures come from the same posted ledgers, stock and orders the rest of Zoveto uses, never from the model guessing.",
     sections: [
       {
         h2: "Ask the company in chat, confirm before it acts",
@@ -137,6 +138,19 @@ const landings: SeoLanding[] = [
           "Reports as chat answers or shareable PDFs.",
           "Confirmation before any action that creates work or sends outreach.",
           "Same numbers as the web Command Center, because they read the same records.",
+        ],
+      },
+      {
+        h2: "Assign tasks to your team from WhatsApp",
+        paragraphs: [
+          "Type GIVE WORK, or just say what needs doing: \"Ask Rahul to dispatch order SO-1042 by 5 pm today.\" Zovi works out the person, the task and the due time, shows it back to you, and creates the task in Zoveto Tasks only after you reply YES.",
+          "The task lands on the same Tasks board your team uses on the web and counts towards each person's scorecard. Progress comes back to you in the daily team report on WhatsApp, so you follow up on work without calling around or opening a laptop.",
+        ],
+        bullets: [
+          "Create tasks in plain words, by text or voice note.",
+          "Assignee, task and due time confirmed with you before anything is created.",
+          "Tasks appear in Zoveto Tasks and on each person's scorecard.",
+          "A daily team report on WhatsApp: what got done and what is running late.",
         ],
       },
       {
@@ -164,6 +178,17 @@ const landings: SeoLanding[] = [
         paragraphs: [
           "Owners can send Hindi or English voice notes; they are transcribed and handled like typed commands where transcription is enabled on the workspace. When the WhatsApp session has gone cold, Zoveto sends an approved 'update ready' template with a button to open the plan, so the morning message still arrives within Meta's rules.",
           "Messages come from the customer's own WhatsApp Business number, so customer and company data stays on the company's own channel.",
+        ],
+      },
+      {
+        h2: "Built for businesses that already run on WhatsApp",
+        paragraphs: [
+          "Distributors, traders, wholesalers and manufacturers in India and around the world already agree orders, chase payments and brief their teams on WhatsApp. Zovi puts the company's real numbers and its task list into that same chat, so owners can run the business from their phone, whether they are at the plant, on the road or abroad.",
+        ],
+        bullets: [
+          "Owners and directors: cash, dues, sales pace and risks in one message.",
+          "Operations managers: stuck orders, dispatch and stock at risk.",
+          "Sales heads: quiet customers, cold leads and quote follow-ups.",
         ],
       },
       {
@@ -201,11 +226,31 @@ const landings: SeoLanding[] = [
         a: "Hindi and English voice notes are supported where transcription is enabled on the workspace. They are handled like typed commands.",
       },
       {
+        q: "Can I assign tasks to my team from WhatsApp?",
+        a: "Yes. Type GIVE WORK or describe the task in your own words, by text or voice note. Zovi shows the assignee, task and due time, and creates it in Zoveto Tasks after you reply YES. Status comes back in the daily team report on WhatsApp.",
+      },
+      {
+        q: "How is Zovi different from ChatGPT or a WhatsApp chatbot?",
+        a: "A general chatbot does not know your books, so it guesses. Zovi answers only from your company's posted records in Zoveto, limits each person to what their role may see, and asks before it sends a message or creates work.",
+      },
+      {
+        q: "Does Zovi work outside India?",
+        a: "Zovi runs on Meta's WhatsApp Business Cloud API from your own business number, so it can be used wherever that API is available. Replies are in English, and voice notes work in English and Hindi.",
+      },
+      {
         q: "Is the Daily Hustle List a forecast made up by AI?",
         a: "No. Its to-dos come from rules over posted company data such as receivables, open orders, and stock levels. AI writes the summary and ranks what to explain, and any summary that introduces a figure not in the records is rejected. Impact is re-measured from the same records the next day.",
       },
     ],
     deepLink: { href: "/command-center", label: "See the web Command Center" },
+    related: [
+      { href: "/command-center", label: "Command Center on the web" },
+      { href: "/ai-business-automation-india", label: "AI business automation" },
+      { href: "/company-operating-system-india", label: "Company operating system" },
+      { href: "/erp-software-distributors-india", label: "ERP for distributors" },
+      { href: "/pricing", label: "Pricing and plans" },
+      { href: "/implementation", label: "How setup works" },
+    ],
   },
   {
     path: "/warehouse-management-system-india",

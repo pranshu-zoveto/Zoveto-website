@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { DirectAnswerLead } from "@/components/aeo/DirectAnswerLead";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { FAQPageSchema } from "@/components/seo/FAQPageSchema";
@@ -11,9 +12,11 @@ import { canonicalUrl } from "@/lib/site";
 
 type Props = {
   landing: SeoLanding;
+  /** Optional custom hero (must render the page's single H1). Replaces the default eyebrow/H1/answer block. */
+  hero?: ReactNode;
 };
 
-export function SeoLandingLayout({ landing }: Props) {
+export function SeoLandingLayout({ landing, hero }: Props) {
   const crumbs = [
     { name: "Home", path: "/" },
     { name: landing.breadcrumbName, path: landing.path },
@@ -24,14 +27,19 @@ export function SeoLandingLayout({ landing }: Props) {
       <BreadcrumbSchema items={crumbs} />
       <FAQPageSchema faqs={landing.faqs} url={canonicalUrl(landing.path)} />
       <div className="container relative z-10 mx-auto max-w-content px-5 sm:px-6">
+        {hero}
         <article className="mx-auto max-w-3xl">
-          <Text variant="label-uppercase" className="mb-4 text-muted-2">
-            {landing.eyebrow ?? landing.breadcrumbName}
-          </Text>
-          <Text variant="display-2" as="h1" className="mb-6 text-balance text-foreground">
-            {landing.h1}
-          </Text>
-          <DirectAnswerLead text={landing.directAnswer} />
+          {hero ? null : (
+            <>
+              <Text variant="label-uppercase" className="mb-4 text-muted-2">
+                {landing.eyebrow ?? landing.breadcrumbName}
+              </Text>
+              <Text variant="display-2" as="h1" className="mb-6 text-balance text-foreground">
+                {landing.h1}
+              </Text>
+              <DirectAnswerLead text={landing.directAnswer} />
+            </>
+          )}
           <Text variant="body-lg" as="p" className="prose-justify mb-12 text-pretty text-muted">
             {landing.intro}
           </Text>

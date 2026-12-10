@@ -17,7 +17,7 @@ type Msg =
 
 const T = "9:02 AM";
 
-const MESSAGES: Msg[] = [
+const PLAN_MESSAGES: Msg[] = [
   { id: "hi", from: "me", text: "Hi", time: T },
   {
     id: "menu",
@@ -93,14 +93,14 @@ const MESSAGES: Msg[] = [
   },
 ];
 
-const TODO_SHEET = [
+const TODO_SHEET: readonly (readonly [string, string])[] = [
   ["Collect overdue", "₹3,72,992 from 3 customers"],
   ["Dispatch orders", "3 stuck orders worth ₹7,50,980"],
   ["Win back customers", "3 regulars stopped ordering"],
   ["Clear slow stock", "Turn ₹1 L of stuck stock into cash"],
   ["Grow next customers", "Top customer is 64% of sales"],
   ["Chase suppliers", "3 purchase orders are late"],
-] as const;
+];
 
 type Frame = {
   at: number;
@@ -113,7 +113,7 @@ type Frame = {
   pressYes?: boolean;
 };
 
-const TIMELINE: Frame[] = [
+const PLAN_TIMELINE: Frame[] = [
   { at: 0, shown: 0 },
   { at: 700, shown: 0, input: "H" },
   { at: 900, shown: 0, input: "Hi" },
@@ -140,10 +140,112 @@ const TIMELINE: Frame[] = [
   { at: 18200, shown: 8, typing: true },
   { at: 19100, shown: 9 },
 ];
-const LOOP_MS = 24000;
-const FINAL: Frame = { at: 0, shown: MESSAGES.length };
+export type ZoviScenario = {
+  id: string;
+  /** Tab label when several scenarios are shown. */
+  label: string;
+  messages: Msg[];
+  timeline: Frame[];
+  loopMs: number;
+  sheet?: { title: string; items: readonly (readonly [string, string])[] };
+  /** Screen-reader summary of the conversation. */
+  summary: string;
+};
 
-export function ZoviPhoneDemo({ className }: { className?: string }) {
+export const ZOVI_PLAN_SCENARIO: ZoviScenario = {
+  id: "plan",
+  label: "Morning plan",
+  messages: PLAN_MESSAGES,
+  timeline: PLAN_TIMELINE,
+  loopMs: 24000,
+  sheet: { title: "Open a to-do", items: TODO_SHEET },
+  summary:
+    "Sample conversation: the owner says Hi, Zovi lists what it can answer, the owner types Plan and gets today's to-dos ranked by impact, opens the first to-do, and Zovi drafts payment reminders that are sent only after the owner replies YES.",
+};
+
+const TASK_MESSAGES: Msg[] = [
+  { id: "give", from: "me", text: "Give work", time: "11:40 AM" },
+  {
+    id: "ask",
+    from: "zovi",
+    time: "11:40 AM",
+    body: <p>Who should do it, and what? Type it the way you&apos;d say it, or send a voice note.</p>,
+  },
+  { id: "task", from: "me", text: "Ask Rahul to dispatch order SO-1042 to Kaveri Motors by 5 pm today", time: "11:41 AM" },
+  {
+    id: "confirm",
+    from: "zovi",
+    time: "11:41 AM",
+    body: (
+      <>
+        <p className="font-semibold">New task</p>
+        <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5">
+          <dt className="text-[#667781]">To</dt>
+          <dd>Rahul Verma · Dispatch</dd>
+          <dt className="text-[#667781]">Task</dt>
+          <dd>Dispatch SO-1042 · Kaveri Motors</dd>
+          <dt className="text-[#667781]">Due</dt>
+          <dd>Today, 5:00 PM</dd>
+        </dl>
+        <p className="mt-1">Assign it?</p>
+      </>
+    ),
+    actions: ["YES", "NO"],
+  },
+  { id: "yes", from: "me", text: "YES", time: "11:41 AM" },
+  {
+    id: "done",
+    from: "zovi",
+    time: "11:41 AM",
+    body: (
+      <p>
+        ✅ Assigned to Rahul in Zoveto Tasks. You&apos;ll see its status in tonight&apos;s team report.
+      </p>
+    ),
+  },
+];
+
+const TASK_TIMELINE: Frame[] = [
+  { at: 0, shown: 0 },
+  { at: 600, shown: 0, input: "Give" },
+  { at: 900, shown: 0, input: "Give work" },
+  { at: 1500, shown: 1 },
+  { at: 1900, shown: 1, typing: true },
+  { at: 2900, shown: 2 },
+  { at: 4300, shown: 2, input: "Ask Rahul to dispatch" },
+  { at: 4800, shown: 2, input: "Ask Rahul to dispatch order SO-1042" },
+  { at: 5300, shown: 2, input: "…SO-1042 to Kaveri Motors by 5 pm today" },
+  { at: 6000, shown: 3 },
+  { at: 6400, shown: 3, typing: true },
+  { at: 7700, shown: 4 },
+  { at: 9600, shown: 4, pressYes: true },
+  { at: 10000, shown: 5 },
+  { at: 10400, shown: 5, typing: true },
+  { at: 11300, shown: 6 },
+];
+
+export const ZOVI_TASK_SCENARIO: ZoviScenario = {
+  id: "task",
+  label: "Assign a task",
+  messages: TASK_MESSAGES,
+  timeline: TASK_TIMELINE,
+  loopMs: 16000,
+  summary:
+    "Sample conversation: the owner types Give work, describes the task in plain words, Zovi shows the task with assignee and due time, and assigns it in Zoveto Tasks only after the owner replies YES.",
+};
+
+export function ZoviPhoneDemo({
+  className,
+  scenarios = [ZOVI_PLAN_SCENARIO],
+}: {
+  className?: string;
+  scenarios?: readonly ZoviScenario[];
+}) {
+  const [active, setActive] = useState(0);
+  const scenario = scenarios[active] ?? scenarios[0]!;
+  const { messages: MESSAGES, timeline: TIMELINE, loopMs: LOOP_MS } = scenario;
+  const FINAL: Frame = { at: 0, shown: MESSAGES.length };
+  const multi = scenarios.length > 1;
   const [frame, setFrame] = useState<Frame>(TIMELINE[0]!);
   const rootRef = useRef<HTMLDivElement>(null);
   const chatRef = useRef<HTMLDivElement>(null);
@@ -163,8 +265,10 @@ export function ZoviPhoneDemo({ className }: { className?: string }) {
     };
     const play = () => {
       clear();
+      setFrame(TIMELINE[0]!);
       for (const f of TIMELINE) timers.push(window.setTimeout(() => setFrame(f), f.at));
-      loop = window.setTimeout(play, LOOP_MS);
+      // One scenario: replay it. Several: move on to the next one.
+      loop = window.setTimeout(multi ? () => setActive((i) => (i + 1) % scenarios.length) : play, LOOP_MS);
     };
     const el = rootRef.current;
     if (!el || typeof IntersectionObserver === "undefined") {
@@ -189,7 +293,9 @@ export function ZoviPhoneDemo({ className }: { className?: string }) {
       io.disconnect();
       clear();
     };
-  }, []);
+    // Restart the timeline whenever the visible scenario changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active]);
 
   // Keep the newest message in view.
   useEffect(() => {
@@ -201,10 +307,27 @@ export function ZoviPhoneDemo({ className }: { className?: string }) {
 
   return (
     <div ref={rootRef} className={cn("relative mx-auto w-[300px] max-w-full", className)}>
-      <p className="sr-only">
-        Sample conversation: the owner says Hi, Zovi lists what it can answer, the owner types Plan and gets today&apos;s
-        to-dos ranked by impact, opens the first to-do, and Zovi drafts payment reminders that are sent only after the owner
-        replies YES.
+      {multi ? (
+        <div role="group" aria-label="Zovi examples" className="mb-4 flex justify-center gap-1.5">
+          {scenarios.map((sc, i) => (
+            <button
+              key={sc.id}
+              type="button"
+              aria-pressed={i === active}
+              onClick={() => setActive(i)}
+              className={cn(
+                "min-h-[36px] rounded-full px-3.5 text-[13px] font-semibold transition-colors",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue/40",
+                i === active ? "bg-foreground text-white" : "border border-border bg-white text-muted hover:text-foreground",
+              )}
+            >
+              {sc.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <p className="sr-only" aria-live="polite">
+        {scenario.summary}
       </p>
       {/* Phone frame */}
       <div
@@ -300,8 +423,8 @@ export function ZoviPhoneDemo({ className }: { className?: string }) {
           {/* Input bar */}
           <div className="flex shrink-0 items-center gap-2 bg-[#f7f5f2] px-2.5 py-2">
             <Plus size={20} className="text-[#007aff]" />
-            <div className="flex h-8 flex-1 items-center rounded-full border border-black/10 bg-white px-3 text-[12px] text-[#111b21]">
-              {frame.input ?? ""}
+            <div className="flex h-8 min-w-0 flex-1 items-center rounded-full border border-black/10 bg-white px-3 text-[12px] text-[#111b21]">
+              <span className="min-w-0 truncate">{frame.input ?? ""}</span>
               {frame.input !== undefined ? <span className="ml-[1px] h-3.5 w-px animate-pulse bg-[#25d366]" /> : null}
             </div>
             <span
@@ -322,9 +445,9 @@ export function ZoviPhoneDemo({ className }: { className?: string }) {
             )}
           >
             <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-black/15" />
-            <p className="mb-2 text-center text-[13px] font-semibold text-black">Open a to-do</p>
+            <p className="mb-2 text-center text-[13px] font-semibold text-black">{scenario.sheet?.title}</p>
             <ul className="divide-y divide-black/5">
-              {TODO_SHEET.map(([title, sub], i) => (
+              {(scenario.sheet?.items ?? []).map(([title, sub], i) => (
                 <li
                   key={title}
                   className={cn(

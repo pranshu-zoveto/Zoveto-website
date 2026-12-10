@@ -9,12 +9,22 @@ export const PRICING_PAGE_FAQ: PricingPageFaqItem[] = [
   {
     question: "Can I buy just one module?",
     answer:
-      "Yes. Every module — WMS, CRM, ERP, HRMS, and Intelligence — is independently purchasable. Pay only for what your team actually uses. If you need two or more, the Operations Suite or Business OS bundles give you a better effective rate than buying modules separately.",
+      "Yes. Every module — WMS, CRM, ERP, HRMS, and Intelligence — is independently purchasable. Pay only for what your team actually uses. If you need warehouse, inventory and sales together, the Operations Suite costs less than buying those three separately.",
   },
   {
     question: "What's the difference between Operations Suite and Business OS?",
     answer:
-      "Operations Suite bundles WMS, ERP, and CRM — the three modules most operations-led businesses need from day one. Business OS adds HRMS and Intelligence on top, giving you payroll, AI automations, and MIS dashboards. Both bundles cost less than buying the same modules individually.",
+      "Operations Suite bundles WMS, ERP, and CRM — the three modules most operations-led businesses need from day one. Business OS is everything in Zoveto: every module including HR & payroll and Intelligence, full Zovi on WhatsApp, and unlimited users, at ₹45,000 a month (launch price, list ₹50,000) or ₹4,50,000 a year.",
+  },
+  {
+    question: "Is there separate pricing for FMCG and cosmetics manufacturers?",
+    answer:
+      "Yes. FMCG and cosmetics manufacturers get one plan with everything included: formulas, samples and stability, artwork approval, packaging BOM, production, dispatch, GST invoicing, every other module, full Zovi and unlimited users. It is ₹45,000 a month (launch price, list ₹50,000) or ₹4,50,000 a year, excluding GST.",
+  },
+  {
+    question: "How does yearly billing work?",
+    answer:
+      "Business OS and the FMCG & Cosmetics plan can be paid yearly at ₹4,50,000, which is ten months' price for twelve months, so you save ₹90,000 against paying monthly. Single modules and the Operations Suite are billed monthly.",
   },
   {
     question: "Can I add more users or modules later?",

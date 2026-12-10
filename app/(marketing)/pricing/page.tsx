@@ -49,7 +49,7 @@ export default function PricingPage() {
             Buy what you need. <span className="text-blue">Scale when you&apos;re ready.</span>
           </Text>
           <Text variant="body-lg" className="max-w-[62ch] text-pretty text-muted">
-            Five independently purchasable modules. Bundle them for a better rate or go full stack with Business OS.
+            Modules and bundles for traders and distributors, one all-in plan for FMCG and cosmetics manufacturers. Pay monthly or yearly.
           </Text>
         </div>
 

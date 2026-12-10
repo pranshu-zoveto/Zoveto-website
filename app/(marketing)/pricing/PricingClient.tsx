@@ -7,6 +7,13 @@ import { PricingModuleGrid } from "@/components/pricing/PricingModuleGrid";
 import { PricingBundleStack } from "@/components/pricing/PricingSuiteBanner";
 import { PricingQuietOffers } from "@/components/pricing/PricingQuietOffers";
 import { CurrencyToggle, usePricingCurrency } from "@/components/pricing/CurrencyToggle";
+import {
+  BillingCycleToggle,
+  IndustryToggle,
+  useBillingCycle,
+  usePricingIndustry,
+} from "@/components/pricing/PricingControls";
+import { FmcgPlanCard } from "@/components/pricing/FmcgPlanCard";
 import { Text } from "@/components/ui/Text";
 import { PricingFeatureComparison } from "@/components/pricing/PricingFeatureComparison";
 import BackgroundComponents from "@/components/ui/background-components";
@@ -32,42 +39,72 @@ const COMPARE_LINKS = [
 
 export function PricingClient() {
   const [currency, setCurrency] = usePricingCurrency();
+  const [industry, setIndustry] = usePricingIndustry();
+  const [cycle, setCycle] = useBillingCycle();
   return (
     <>
       <MarketingPageView eventName="pricing_view" />
 
-      {/* ── 1. Bundles ────────────────────────────────────────────────────── */}
-      <section aria-labelledby="suite-heading" className="space-y-5 md:space-y-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      {/* ── 0. Industry, billing period, currency ─────────────────────────── */}
+      <div className="flex flex-col gap-3 border-b border-border pb-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="min-w-0">
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Your industry</p>
+          <IndustryToggle industry={industry} onChange={(i) => setIndustry(i, "pricing_page")} />
+        </div>
+        <div className="flex flex-wrap items-center gap-2 lg:self-end">
+          <BillingCycleToggle cycle={cycle} onChange={(c) => setCycle(c, "pricing_page")} />
+          <CurrencyToggle currency={currency} onChange={(c) => setCurrency(c, "pricing_page")} />
+        </div>
+      </div>
+      {currency === "usd" ? (
+        <p className="mt-4 text-sm text-muted">
+          International pricing in USD, excl. local taxes. Our team confirms billing for customers outside India.
+        </p>
+      ) : null}
+
+      {industry === "fmcg-cosmetics" ? (
+        <section aria-labelledby="fmcg-heading" className="mt-8 space-y-5 md:space-y-6">
           <div className="max-w-2xl">
-            <h2 id="suite-heading" className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-              Start with a bundle
+            <h2 id="fmcg-heading" className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+              One plan for FMCG and cosmetics manufacturers
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Operations Suite is WMS, ERP and CRM, priced below buying them separately. Business OS is everything in
-              Zoveto: every module, full Zovi on WhatsApp and unlimited users.
+              Formula to invoice, every module, full Zovi on WhatsApp and unlimited users. No tiers to choose between.
             </p>
           </div>
-          <CurrencyToggle currency={currency} onChange={(c) => setCurrency(c, "pricing_page")} className="shrink-0" />
-        </div>
-        {currency === "usd" ? (
-          <p className="text-sm text-muted">International pricing in USD per month, excl. local taxes. Our team confirms billing for customers outside India.</p>
-        ) : null}
-        <PricingBundleStack currency={currency} />
-      </section>
+          <FmcgPlanCard currency={currency} cycle={cycle} idPrefix="pricing" />
+        </section>
+      ) : (
+        <>
+          {/* ── 1. Bundles ────────────────────────────────────────────────── */}
+          <section aria-labelledby="suite-heading" className="mt-8 space-y-5 md:space-y-6">
+            <div className="max-w-2xl">
+              <h2 id="suite-heading" className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                Start with a bundle
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                Operations Suite is WMS, ERP and CRM, priced below buying them separately. Business OS is everything in
+                Zoveto: every module, full Zovi on WhatsApp and unlimited users.
+              </p>
+            </div>
+            <PricingBundleStack currency={currency} cycle={cycle} />
+          </section>
 
-      {/* ── 2. Individual modules ─────────────────────────────────────────── */}
-      <section aria-labelledby="modules-heading" className="mt-12 space-y-5 md:mt-16 md:space-y-6">
-        <div className="max-w-2xl">
-          <h2 id="modules-heading" className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-            Or buy a single module
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            Each module is independently purchasable. Mix and match if a bundle is more than you need.
-          </p>
-        </div>
-        <PricingModuleGrid currency={currency} />
-      </section>
+          {/* ── 2. Individual modules ─────────────────────────────────────── */}
+          <section aria-labelledby="modules-heading" className="mt-12 space-y-5 md:mt-16 md:space-y-6">
+            <div className="max-w-2xl">
+              <h2 id="modules-heading" className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                Or buy a single module
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                Each module is independently purchasable and billed monthly. Mix and match if a bundle is more than you
+                need.
+              </p>
+            </div>
+            <PricingModuleGrid currency={currency} />
+          </section>
+        </>
+      )}
 
       {/* ── 3. Enterprise ─────────────────────────────────────────────────── */}
       <section aria-labelledby="bundles-heading" className="mt-12 space-y-5 md:mt-16 md:space-y-6">
@@ -120,7 +157,7 @@ export function PricingClient() {
       <ZeroClientTrustSection context="pricing" className="mx-auto mt-10 max-w-5xl md:mt-12" />
 
       {/* ── 5. Feature comparison table (desktop only) ────────────────────── */}
-      <div className="hidden md:block">
+      <div className={industry === "fmcg-cosmetics" ? "hidden" : "hidden md:block"}>
         <PricingFeatureComparison />
       </div>
 

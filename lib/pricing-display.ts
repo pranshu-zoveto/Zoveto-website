@@ -51,12 +51,12 @@ export const PRICING_OPERATIONS_SUITE: PaidPlanPricing = {
   savingsPerYear: 0,
 };
 
-/** Business OS bundle: everything, unlimited users, at ₹45,000/mo flat. */
+/** Business OS bundle: everything, unlimited users. ₹45,000/mo, or ₹4,50,000/yr (2 months free). */
 export const PRICING_BUSINESS_OS: PaidPlanPricing = {
   listMonthly: 45000,
-  effectiveMonthlyAnnual: 45000,
-  annualTotal: 45000 * 12,
-  savingsPerYear: 0,
+  effectiveMonthlyAnnual: 37500,
+  annualTotal: 450000,
+  savingsPerYear: 45000 * 12 - 450000,
 };
 
 export const USD_RATE_INR = 85;

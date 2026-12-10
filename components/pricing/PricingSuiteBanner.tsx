@@ -2,7 +2,16 @@
 
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/Button";
-import { BUNDLES, MODULES, bundleSavings, formatListPrice, type PricingBundleId, type PricingCurrency } from "@/lib/pricing-modules";
+import {
+  BUNDLES,
+  MODULES,
+  bundleSavings,
+  formatListPrice,
+  type BillingCycle,
+  type PricingBundleId,
+  type PricingCurrency,
+} from "@/lib/pricing-modules";
+import { OfferPriceBlock } from "@/components/pricing/PricingControls";
 import { cn } from "@/lib/utils";
 
 type PricingSuiteBannerProps = {
@@ -11,6 +20,7 @@ type PricingSuiteBannerProps = {
   /** Featured = tinted recommended stack. Quiet = sibling bundle under it. */
   variant?: "featured" | "quiet";
   currency?: PricingCurrency;
+  cycle?: BillingCycle;
 };
 
 export function PricingSuiteBanner({
@@ -18,6 +28,7 @@ export function PricingSuiteBanner({
   bundleId = "operations-suite",
   variant,
   currency = "inr",
+  cycle = "monthly",
 }: PricingSuiteBannerProps) {
   const bundle = BUNDLES.find((b) => b.id === bundleId);
   if (!bundle) return null;
@@ -60,19 +71,26 @@ export function PricingSuiteBanner({
         <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-muted">{bundle.tagline}</p>
       </div>
 
+      {bundle.offer ? (
+        <div className="min-w-0">
+          <OfferPriceBlock offer={bundle.offer} cycle={cycle} currency={currency} align="right" size="lg" />
+          <p className="mt-2 text-sm font-medium text-blue lg:text-right">Unlimited users · Full Zovi</p>
+        </div>
+      ) : (
       <div className="lg:text-right">
         <p className="font-mono-geist text-4xl font-bold tabular-nums tracking-tight text-foreground sm:text-5xl">
           {formatListPrice(bundle.monthlyPrice, bundle.usdMonthlyPrice, currency)}
         </p>
-        <p className="mt-1 text-sm text-muted">/mo {currency === "usd" ? "excl. local taxes" : "excl. GST"}</p>
+        <p className="mt-1 text-sm text-muted">
+          /mo{cycle === "yearly" ? ", billed monthly," : ""} {currency === "usd" ? "excl. local taxes" : "excl. GST"}
+        </p>
         {savings > 0 ? (
           <p className="mt-2 text-sm font-medium text-blue">
             Save {formatListPrice(savings, savings, currency)}/mo vs separate modules
           </p>
-        ) : bundle.id === "business-os" ? (
-          <p className="mt-2 text-sm font-medium text-blue">Unlimited users · Full Zovi</p>
         ) : null}
       </div>
+      )}
 
       <div className="lg:justify-self-end">
         <Link
@@ -90,11 +108,19 @@ export function PricingSuiteBanner({
 }
 
 /** Operations Suite, then Business OS. Two SKUs, stacked. Not a subtitle on the first. */
-export function PricingBundleStack({ className, currency = "inr" }: { className?: string; currency?: PricingCurrency }) {
+export function PricingBundleStack({
+  className,
+  currency = "inr",
+  cycle = "monthly",
+}: {
+  className?: string;
+  currency?: PricingCurrency;
+  cycle?: BillingCycle;
+}) {
   return (
     <div className={cn("flex flex-col gap-4", className)}>
-      <PricingSuiteBanner bundleId="operations-suite" variant="featured" currency={currency} />
-      <PricingSuiteBanner bundleId="business-os" variant="quiet" currency={currency} />
+      <PricingSuiteBanner bundleId="operations-suite" variant="featured" currency={currency} cycle={cycle} />
+      <PricingSuiteBanner bundleId="business-os" variant="quiet" currency={currency} cycle={cycle} />
     </div>
   );
 }

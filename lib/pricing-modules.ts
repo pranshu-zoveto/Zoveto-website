@@ -1,3 +1,5 @@
+import type { BillingCycle } from "@/lib/pricing-display";
+
 /** Modular pricing data — 5 independently purchasable modules + 2 bundles. */
 
 export type PricingModuleId = "wms" | "crm" | "erp" | "hrms" | "intelligence";
@@ -13,6 +15,27 @@ export type PricingModule = {
   accentColor: "blue" | "teal";
 };
 
+/** Launch-offer terms for a plan: list price, discounted price, per month and per year (INR, excl. GST). */
+export type PlanOffer = {
+  listMonthly: number;
+  monthly: number;
+  listYearly: number;
+  yearly: number;
+  /** International (USD) prices, excl. local taxes. Yearly follows the INR rule: 10x monthly (2 months free). */
+  usdMonthly: number;
+  usdYearly: number;
+};
+
+/** Business OS and the FMCG & Cosmetics plan share these terms. */
+export const FLAGSHIP_OFFER: PlanOffer = {
+  listMonthly: 50000,
+  monthly: 45000,
+  listYearly: 500000,
+  yearly: 450000,
+  usdMonthly: 1199,
+  usdYearly: 11990,
+};
+
 export type PricingBundleId = "operations-suite" | "business-os";
 
 export type PricingBundle = {
@@ -26,6 +49,8 @@ export type PricingBundle = {
   /** Short "what you get" lines shown on bundle cards. */
   highlights: readonly string[];
   savingsVsSeparate: number;
+  /** Optional discount and yearly terms (shown as "list price struck through, then the price you pay"). */
+  offer?: PlanOffer;
   popular: boolean;
   ctaHref: string;
   ctaLabel: string;
@@ -142,6 +167,7 @@ export const BUNDLES: readonly PricingBundle[] = [
     moduleIds: ["wms", "erp", "crm", "hrms", "intelligence"],
     highlights: ["All modules, including HR & payroll and Intelligence", "Full Zovi on WhatsApp: Daily Hustle List, leak alerts, answers", "Unlimited users, no per-seat charges"],
     savingsVsSeparate: 0,
+    offer: FLAGSHIP_OFFER,
     popular: false,
     ctaHref: "/signup",
     ctaLabel: "Request early access",
@@ -171,4 +197,63 @@ export function bundleSavings(bundle: PricingBundle, currency: PricingCurrency):
   }, 0);
   const price = currency === "usd" ? bundle.usdMonthlyPrice : bundle.monthlyPrice;
   return Math.max(0, sum - price);
+}
+
+export type { BillingCycle };
+export type PricingIndustry = "traders" | "fmcg-cosmetics";
+
+export const PRICING_INDUSTRIES: readonly { id: PricingIndustry; label: string; short: string }[] = [
+  { id: "traders", label: "Traders & distributors", short: "Traders" },
+  { id: "fmcg-cosmetics", label: "FMCG & Cosmetics", short: "FMCG & Cosmetics" },
+];
+
+/** The single plan for FMCG and cosmetics manufacturers: everything included, one price. */
+export const FMCG_COSMETICS_PLAN = {
+  id: "fmcg-cosmetics",
+  name: "FMCG & Cosmetics",
+  tagline: "One plan with everything a cosmetics or FMCG plant runs on, from brand brief to GST invoice.",
+  offer: FLAGSHIP_OFFER,
+  highlights: [
+    "Approved formula and ingredient master with cost and density",
+    "Samples, NPD and stability studies linked to the formula",
+    "Artwork with maker-checker approval before every run",
+    "Packaging BOM, planning shortages to purchase requests",
+    "Production, finished goods, dispatch and GST invoice",
+    "Inventory, warehouse, CRM, finance, HR & payroll",
+    "Full Zovi on WhatsApp for owners and managers",
+    "Unlimited users, no per-seat charges",
+  ],
+  ctaHref: "/signup",
+} as const;
+
+export type OfferPrice = {
+  /** Amount charged for the chosen cycle. */
+  amount: number;
+  /** List price before discount for the same cycle (null when there is no discount, e.g. USD). */
+  list: number | null;
+  /** Monthly equivalent when billed yearly. */
+  perMonthEquivalent: number | null;
+  /** Saving vs paying monthly for 12 months (yearly only). */
+  yearlySaving: number;
+};
+
+/** Resolve the price shown for an offer, billing cycle and currency. */
+export function offerPrice(offer: PlanOffer, cycle: BillingCycle, currency: PricingCurrency): OfferPrice {
+  const usd = currency === "usd";
+  const monthly = usd ? offer.usdMonthly : offer.monthly;
+  if (cycle === "monthly") {
+    return { amount: monthly, list: usd ? null : offer.listMonthly, perMonthEquivalent: null, yearlySaving: 0 };
+  }
+  const yearly = usd ? offer.usdYearly : offer.yearly;
+  return {
+    amount: yearly,
+    list: usd ? null : offer.listYearly,
+    perMonthEquivalent: Math.round(yearly / 12),
+    yearlySaving: Math.max(0, monthly * 12 - yearly),
+  };
+}
+
+/** Format an amount already in the chosen currency. */
+export function formatAmount(amount: number, currency: PricingCurrency): string {
+  return formatListPrice(amount, amount, currency);
 }

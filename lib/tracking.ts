@@ -46,7 +46,9 @@ export type MarketingEventName =
   | "trial_started"
   | "404_error"
   | "contact_intent_view"
-  | "pricing_currency_toggle";
+  | "pricing_currency_toggle"
+  | "pricing_industry_toggle"
+  | "pricing_cycle_toggle";
 
 declare global {
   interface Window {

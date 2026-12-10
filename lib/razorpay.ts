@@ -31,5 +31,5 @@ export function getRazorpayPlanId(planKey: string): string {
 
 export const PLAN_DISPLAY: Record<string, { name: string; amountInr: number }> = {
   "operations-suite": { name: "Operations Suite", amountInr: 14999 },
-  "business-os": { name: "Business OS", amountInr: 24999 },
+  "business-os": { name: "Business OS", amountInr: 45000 },
 };

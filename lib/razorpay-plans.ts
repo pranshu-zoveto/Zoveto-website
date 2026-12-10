@@ -13,7 +13,7 @@ export const RAZORPAY_PLAN_SPECS = {
     envKey: "RAZORPAY_PLAN_BUSINESS_OS_MONTHLY",
     itemName: "zoveto-business-os-monthly",
     name: "Business OS",
-    amountPaise: 2499900,
+    amountPaise: 4500000,
   },
 } as const;
 

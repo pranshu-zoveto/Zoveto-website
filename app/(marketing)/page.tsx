@@ -9,7 +9,7 @@ import { WebSiteSchema } from "@/components/seo/WebSiteSchema";
 import { FluidMarketingSection, MarketingHeroFeather } from "@/components/layout/FluidMarketingSection";
 import { HomeProductHero } from "@/components/sections/home/HomeProductHero";
 import { HomeSystem } from "@/components/sections/home/HomeSystem";
-import { HomeHowToStart } from "@/components/sections/home/HomeHowToStart";
+import { HomePricing } from "@/components/sections/home/HomePricing";
 import { HomeOwnersAndIndustries } from "@/components/sections/home/HomeOwnersAndIndustries";
 
 const ProductTourInteractive = dynamic(() => import("@/components/sections/home/ProductTourInteractive"), {
@@ -69,8 +69,8 @@ export default function Home() {
       <FluidMarketingSection band={bandIndexForSection(4)} overlapTop stackBase>
         <HomeOwnersAndIndustries />
       </FluidMarketingSection>
-      <FluidMarketingSection band={bandIndexForSection(7)} overlapTop stackBase>
-        <HomeHowToStart />
+      <FluidMarketingSection band={bandIndexForSection(9)} overlapTop stackBase>
+        <HomePricing />
       </FluidMarketingSection>
       <FluidMarketingSection band={bandIndexForSection(10)} overlapTop stackBase>
         <LandingFAQSection />

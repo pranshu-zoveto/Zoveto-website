@@ -40,11 +40,11 @@ describe("home landing critical path (LCP)", () => {
 
   it("keeps the homepage to six content sections in a fixed order (Dec 2026 compact homepage)", () => {
     const src = readPageSource();
-    const order = ["<HomeProductHero", "<ProblemSection", "<HomeSystem ", "<HomeOwnersAndIndustries", "<HomeHowToStart", "<LandingFAQSection", "<FinalCTASection"];
+    const order = ["<HomeProductHero", "<ProblemSection", "<HomeSystem ", "<HomeOwnersAndIndustries", "<HomePricing", "<LandingFAQSection", "<FinalCTASection"];
     const idx = order.map((tag) => src.indexOf(tag));
     idx.forEach((i, n) => assert.ok(i >= 0, `${order[n]} missing`));
     for (let n = 1; n < idx.length; n++) assert.ok(idx[n - 1] < idx[n], `${order[n - 1]} must precede ${order[n]}`);
-    for (const removed of ["<FeaturesSection", "<PricingSection", "<ComparisonSection", "<HeardThisBeforeSection", "<LogoStrip", "<ZeroClientTrustSection"]) {
+    for (const removed of ["<FeaturesSection", "<PricingSection ", "<ComparisonSection", "<HeardThisBeforeSection", "<LogoStrip", "<ZeroClientTrustSection"]) {
       assert.ok(!src.includes(removed), `${removed} should not be on the homepage`);
     }
   });

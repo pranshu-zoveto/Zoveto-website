@@ -114,7 +114,7 @@ export function ProblemSection() {
     <motion.section
       ref={sectionRef}
       id="problem"
-      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-white to-[#f7f9fc] py-section-mobile md:py-20"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-white to-[#f7f9fc] py-section-mobile md:py-16"
       onMouseEnter={() => setIsSectionHovering(true)}
       onMouseLeave={() => setIsSectionHovering(false)}
     >

@@ -15,7 +15,7 @@ const MODULES = [
 /** Homepage "what's inside": one-record flow + six module cards (replaces intro, connects and static grid). */
 export function HomeSystem() {
   return (
-    <section id="the-system" aria-labelledby="system-heading" className="relative py-14 md:py-20">
+    <section id="the-system" aria-labelledby="system-heading" className="relative py-14 md:py-16">
       <div className={HOME_CONTAINER}>
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">The system</p>
         <div className="flex flex-col gap-6">

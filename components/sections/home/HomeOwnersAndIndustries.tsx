@@ -31,7 +31,7 @@ const OWNER_POINTS = [
 export function HomeOwnersAndIndustries() {
   const industries = getPublicIndustries();
   return (
-    <section aria-labelledby="owners-whatsapp-heading" className="py-14 md:py-20">
+    <section aria-labelledby="owners-whatsapp-heading" className="py-14 md:py-16">
       <div className={HOME_CONTAINER}>
         <div className="max-w-2xl">
           <h2
@@ -55,7 +55,7 @@ export function HomeOwnersAndIndustries() {
           ))}
         </ul>
 
-        <p className="mt-6 text-sm">
+        <p className="mt-4 text-sm">
           <Link
             href="/whatsapp"
             className="inline-flex min-h-11 items-center font-semibold text-blue underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue/40"
@@ -64,9 +64,9 @@ export function HomeOwnersAndIndustries() {
           </Link>
         </p>
 
-        <div className="mt-12 border-t border-border pt-10">
-          <h2 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">Built for these operations</h2>
-          <ul className="mt-5 flex flex-wrap gap-2.5">
+        <div className="mt-8 flex flex-col gap-4 border-t border-border pt-8">
+          <h2 className="shrink-0 text-lg font-semibold tracking-tight text-foreground sm:text-xl">Built for these operations</h2>
+          <ul className="flex flex-wrap gap-2.5">
             {industries.map((ind) => (
               <li key={ind.slug}>
                 <Link

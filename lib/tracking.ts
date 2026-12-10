@@ -45,7 +45,8 @@ export type MarketingEventName =
   | "signup_completed"
   | "trial_started"
   | "404_error"
-  | "contact_intent_view";
+  | "contact_intent_view"
+  | "pricing_currency_toggle";
 
 declare global {
   interface Window {

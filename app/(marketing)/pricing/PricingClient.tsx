@@ -6,6 +6,7 @@ import { ChevronRight, Factory, Scale } from "lucide-react";
 import { PricingModuleGrid } from "@/components/pricing/PricingModuleGrid";
 import { PricingBundleStack } from "@/components/pricing/PricingSuiteBanner";
 import { PricingQuietOffers } from "@/components/pricing/PricingQuietOffers";
+import { CurrencyToggle, usePricingCurrency } from "@/components/pricing/CurrencyToggle";
 import { Text } from "@/components/ui/Text";
 import { PricingFeatureComparison } from "@/components/pricing/PricingFeatureComparison";
 import BackgroundComponents from "@/components/ui/background-components";
@@ -30,21 +31,29 @@ const COMPARE_LINKS = [
 // ─── Main export ──────────────────────────────────────────────────────────────
 
 export function PricingClient() {
+  const [currency, setCurrency] = usePricingCurrency();
   return (
     <>
       <MarketingPageView eventName="pricing_view" />
 
       {/* ── 1. Bundles ────────────────────────────────────────────────────── */}
       <section aria-labelledby="suite-heading" className="space-y-5 md:space-y-6">
-        <div className="max-w-2xl">
-          <h2 id="suite-heading" className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-            Start with a bundle
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            Operations Suite is WMS, ERP, and CRM. Business OS is all five modules. Both are priced below buying the same modules separately.
-          </p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <h2 id="suite-heading" className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+              Start with a bundle
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Operations Suite is WMS, ERP and CRM, priced below buying them separately. Business OS is everything in
+              Zoveto: every module, full Zovi on WhatsApp and unlimited users.
+            </p>
+          </div>
+          <CurrencyToggle currency={currency} onChange={(c) => setCurrency(c, "pricing_page")} className="shrink-0" />
         </div>
-        <PricingBundleStack />
+        {currency === "usd" ? (
+          <p className="text-sm text-muted">International pricing in USD per month, excl. local taxes. Our team confirms billing for customers outside India.</p>
+        ) : null}
+        <PricingBundleStack currency={currency} />
       </section>
 
       {/* ── 2. Individual modules ─────────────────────────────────────────── */}
@@ -57,7 +66,7 @@ export function PricingClient() {
             Each module is independently purchasable. Mix and match if a bundle is more than you need.
           </p>
         </div>
-        <PricingModuleGrid />
+        <PricingModuleGrid currency={currency} />
       </section>
 
       {/* ── 3. Enterprise ─────────────────────────────────────────────────── */}

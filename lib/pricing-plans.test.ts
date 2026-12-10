@@ -56,7 +56,7 @@ describe("MARKETING_PRICING_PLANS", () => {
     assert.ok(opsSuite?.pricing);
     assert.ok(businessOs?.pricing);
     assert.equal(opsSuite!.pricing!.listMonthly, 14999);
-    assert.equal(businessOs!.pricing!.listMonthly, 24999);
+    assert.equal(businessOs!.pricing!.listMonthly, 45000);
   });
 
   it("defaults billing to yearly", () => {

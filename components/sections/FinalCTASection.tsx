@@ -8,7 +8,7 @@ export function FinalCTASection() {
   return (
     <section
       id="cta"
-      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-white to-[#f7f9fc] py-section-mobile text-center md:py-20"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-white to-[#f7f9fc] py-section-mobile text-center md:py-16"
     >
       <div className="container relative z-10 mx-auto max-w-content space-y-8 px-4 sm:px-6">
         <div>
@@ -43,21 +43,6 @@ export function FinalCTASection() {
           · Mon–Fri, 10 AM–7 PM IST
         </p>
 
-        {/* Trust micro-copy — visible on sm+ only, too cluttered on tiny screens */}
-        <div className="hidden flex-wrap items-center justify-center gap-8 pt-2 sm:flex md:gap-12">
-          {[
-            { label: "Access", val: "Reviewed" },
-            { label: "Onboarding", val: "Manual" },
-            { label: "Fit check", val: "Required" },
-          ].map((f) => (
-            <div key={f.label} className="flex flex-col gap-1 text-xs font-medium uppercase tracking-wide text-muted-2">
-              <span>{f.label}</span>
-              <span className="font-semibold normal-case tracking-normal text-foreground">{f.val}</span>
-            </div>
-          ))}
-        </div>
-        {/* Mobile-only: single-line trust signal */}
-        <p className="text-xs text-muted-2 sm:hidden">Reviewed access · Manual onboarding · Fit check required</p>
       </div>
 
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" aria-hidden />

@@ -153,7 +153,7 @@ export function Footer() {
               "pointer-events-none select-none flex items-baseline justify-center gap-[0.12em]",
               "text-center font-bold uppercase leading-[0.8] tracking-[-0.05em]",
             )}
-            style={{ fontSize: "clamp(2.2rem, 13.5vw, 10.25rem)" }}
+            style={{ fontSize: "clamp(2.2rem, 11vw, 7.5rem)" }}
             aria-hidden
           >
             <span className="text-[#000000]">ZOVETO</span>

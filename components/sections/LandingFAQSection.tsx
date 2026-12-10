@@ -30,7 +30,7 @@ const FAQ_CATEGORIES: FAQCategory[] = [
       {
         question: "How do we get started, and what does it cost?",
         answer:
-          "Book a founder-led walkthrough (about 20 minutes). Qualified teams get a 15-day free trial on the plan they choose and go live one workflow at a time. Pricing is modular per month, excluding GST; see the pricing page for plans and bundles.",
+          "Book a founder-led walkthrough (about 20 minutes). Qualified teams get a 15-day free trial on the plan they choose and go live one workflow at a time. Pricing is monthly: single modules from ₹5,999, Operations Suite at ₹14,999, and Business OS at ₹45,000 with every module, full Zovi and unlimited users (excluding GST).",
       },
       {
         question: "Is our business data secure?",
@@ -62,7 +62,7 @@ export function LandingFAQSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative scroll-mt-24 bg-transparent py-section-mobile md:py-20"
+      className="relative scroll-mt-24 bg-transparent py-section-mobile md:py-16"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <div className="container mx-auto max-w-content px-4 sm:px-6">

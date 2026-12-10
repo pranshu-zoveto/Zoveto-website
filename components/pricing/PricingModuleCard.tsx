@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { buttonVariants } from "@/components/ui/Button";
-import { formatInr } from "@/lib/pricing-display";
-import type { PricingModule } from "@/lib/pricing-modules";
+import { formatListPrice, type PricingCurrency, type PricingModule } from "@/lib/pricing-modules";
 import { cn } from "@/lib/utils";
 
 type PricingModuleCardProps = {
   mod: PricingModule;
+  currency?: PricingCurrency;
   className?: string;
 };
 
-export function PricingModuleCard({ mod, className }: PricingModuleCardProps) {
+export function PricingModuleCard({ mod, currency = "inr", className }: PricingModuleCardProps) {
   const features = mod.features.slice(0, 3);
 
   return (
@@ -33,17 +33,17 @@ export function PricingModuleCard({ mod, className }: PricingModuleCardProps) {
 
       <div className="mt-5">
         <p className="whitespace-nowrap font-mono-geist text-3xl font-bold tabular-nums tracking-tight text-foreground">
-          {formatInr(mod.monthlyPrice)}
+          {formatListPrice(mod.monthlyPrice, mod.usdMonthlyPrice, currency)}
           <span className="ml-1 text-sm font-semibold text-muted">/mo</span>
         </p>
-        <p className="mt-0.5 text-xs text-muted">excl. GST</p>
+        <p className="mt-0.5 text-xs text-muted">{currency === "usd" ? "excl. local taxes" : "excl. GST"}</p>
       </div>
 
       <Link
-        href={`/signup?module=${mod.id.toUpperCase()}`}
+        href={currency === "usd" ? `/contact?intent=usd-pricing&slug=${mod.id}` : `/signup?module=${mod.id.toUpperCase()}`}
         className={cn(buttonVariants({ variant: "blue-outline", size: "md" }), "mt-5 h-11 w-full")}
       >
-        Start 15-day free trial
+        {currency === "usd" ? "Talk to sales" : "Start 15-day free trial"}
       </Link>
 
       <ul className="mt-5 flex flex-col gap-2">

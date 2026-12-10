@@ -91,7 +91,7 @@ export function FAQSections({
           {activeCategory?.items.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
-              <div key={faq.question} className="border-b border-border py-5">
+              <div key={faq.question} className="border-b border-border py-4">
                 <button
                   type="button"
                   onClick={() => toggleItem(activeCategory.id, index)}

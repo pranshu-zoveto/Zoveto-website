@@ -36,6 +36,11 @@ export const BLOG_POSTS: BlogPost[] = [
       "cosmetic batch costing",
       "cosmetics manufacturing",
     ],
+    coverImage: "/blog/covers/cosmetic-formulation-management.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A formula card for a vitamin C face serum, version 4 approved, listing ingredients with percentage, unit, density and cost, over a retired version 3",
   },
   {
     slug: "cosmetics-fmcg-manufacturing-software-2026",
@@ -54,6 +59,11 @@ export const BLOG_POSTS: BlogPost[] = [
       "batch traceability",
       "contract manufacturing",
     ],
+    coverImage: "/blog/covers/cosmetics-fmcg-manufacturing-software-2026.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A batch card for 12,000 units of niacinamide toner showing raw material testing, bulk batches, filling, labels and certificate of analysis status",
   },
   {
     slug: "cost-of-disconnected-software-india-smb",

@@ -31,6 +31,9 @@ import CosmeticFormulationManagement from "@/app/(marketing)/blog/_posts/cosmeti
 import prisma from "@/lib/db";
 import { marked } from "marked";
 import { cmsPostSeo, faqsFromCmsHtml } from "@/lib/blog-seo";
+import { RelatedGuides } from "@/components/seo/RelatedGuides";
+import { guidesForArticle } from "@/lib/seo-internal-links";
+import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 /** Maps slug → the corresponding content component. Add every new post here. */
 const POST_CONTENT_MAP: Record<string, ComponentType> = {
@@ -312,6 +315,10 @@ export default async function BlogPostPage({
   } : staticPost!;
 
   const related = BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, 3);
+  const guides = guidesForArticle(
+    post.title,
+    [post.excerpt ?? "", post.tags.join(" "), dbPost ? dbPost.content : ""].join(" "),
+  );
   const cmsFaqs = dbPost ? faqsFromCmsHtml(parsedContent) : [];
 
   return (
@@ -413,14 +420,16 @@ export default async function BlogPostPage({
               </div>
             )}
 
-            <div className="mt-14 rounded-2xl border border-border bg-card px-7 py-8 text-center">
+            <RelatedGuides title="Guides for this topic" links={guides} className="mt-12" />
+
+            <div className="mt-10 rounded-2xl border border-border bg-card px-7 py-8 text-center">
               <p className="mb-1 font-mono-geist text-[11px] font-medium uppercase tracking-[0.2em] text-muted-2">
                 Ready to see it live?
               </p>
               <h2 className="mb-3 text-xl font-bold tracking-tight text-foreground">Request early access for your business.</h2>
               <p className="mb-6 text-sm text-muted">15-day trial. Your industry context. Reviewed before workspace opens.</p>
               <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-                <Link href="/signup">
+                <Link href={EARLY_ACCESS_CTA_HREF}>
                   <Button
                     variant="primary"
                     size="sm"

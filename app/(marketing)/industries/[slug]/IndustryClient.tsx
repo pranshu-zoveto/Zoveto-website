@@ -14,6 +14,7 @@ import { InventoryLedgerPreview } from "@/components/industry/InventoryLedgerPre
 import { SparePartsPhase1Sections } from "@/components/industry/SparePartsPhase1Sections";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { IconCard } from "@/components/ui/IconCard";
+import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 export function IndustryClient({ slug }: { slug: string }) {
   const data = getIndustryBySlug(slug);
@@ -35,7 +36,7 @@ export function IndustryClient({ slug }: { slug: string }) {
           {data.heroSub}
         </Text>
           <div className="flex flex-wrap gap-3">
-            <Link href="/signup">
+            <Link href={EARLY_ACCESS_CTA_HREF}>
               <Button variant="primary" size="lg" className="min-h-[48px] w-full sm:w-auto px-5">
                 Request early access
               </Button>
@@ -250,7 +251,7 @@ export function IndustryClient({ slug }: { slug: string }) {
           an afterthought.
         </Text>
         <div className="flex flex-wrap gap-3">
-          <Link href="/signup">
+          <Link href={EARLY_ACCESS_CTA_HREF}>
             <Button variant="primary" size="lg" className="min-h-[48px] px-8">
               Request early access
             </Button>

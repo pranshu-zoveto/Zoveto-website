@@ -7,6 +7,7 @@ import { getAllUnifiedBlogPosts } from "@/lib/blog-data";
 import { canonicalUrl } from "@/lib/site";
 import { Text } from "@/components/ui/Text";
 import { Button } from "@/components/ui/Button";
+import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 export const revalidate = 3600;
 
@@ -93,7 +94,7 @@ export default async function BlogIndexPage({ searchParams }: { searchParams: { 
             Request early access and start a 15-day trial tailored to distributors, manufacturers, or spare parts dealers.
           </Text>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/signup">
+            <Link href={EARLY_ACCESS_CTA_HREF}>
               <Button
                 variant="primary"
                 size="lg"

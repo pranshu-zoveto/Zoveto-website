@@ -13,6 +13,7 @@ import {
 import { trackMarketingEvent } from "@/lib/tracking";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 type DimensionKey =
   | "pricing"
@@ -547,7 +548,7 @@ export function OwnerDependencyScoreClient() {
             </div>
             <div className="mt-6">
               <Link
-                href="/signup"
+                href={EARLY_ACCESS_CTA_HREF}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-blue px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-hover"
                 onClick={() =>
                   trackMarketingEvent("cta_button_click", {

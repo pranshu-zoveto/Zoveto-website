@@ -10,6 +10,9 @@ import { modules, type ModuleWithIcon } from "@/lib/modules";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { canonicalUrl } from "@/lib/site";
 import { resolveSlugParams } from "@/lib/resolve-slug-params";
+import { RelatedGuides } from "@/components/seo/RelatedGuides";
+import { MODULE_GUIDES } from "@/lib/seo-internal-links";
+import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 function getModuleBySlug(slug: string): ModuleWithIcon {
   const m = modules.find((x) => x.slug === slug);
@@ -156,12 +159,20 @@ export default async function ModuleDetailPage({
 
         <ModuleClient slug={slug} />
 
+        {MODULE_GUIDES[slug] ? (
+          <RelatedGuides
+            title={`Guides related to ${data.name}`}
+            links={MODULE_GUIDES[slug]}
+            className="mt-16 md:mt-20"
+          />
+        ) : null}
+
         <section className="py-20 md:py-28 flex flex-col items-center text-center">
           <div className="text-2xl sm:text-3xl font-bold mb-10 max-w-2xl text-foreground leading-snug">
             Integrate {data.name} into your <span className="text-blue">Company OS</span> today.
           </div>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Link href="/signup">
+            <Link href={EARLY_ACCESS_CTA_HREF}>
               <Button variant="primary" size="lg" className="px-10 gap-2 min-h-[52px]">
                 Request early access <ArrowRight size={18} />
               </Button>

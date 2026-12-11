@@ -9,6 +9,7 @@ import { FluidMarketingSection } from "@/components/layout/FluidMarketingSection
 import { bandIndexForSection } from "@/lib/marketing-bands";
 import { cn } from "@/lib/utils";
 import { FAQ_HUB_CATEGORIES, filterFaqHubByQuery, getAllFaqHubItems, type FaqHubCategory } from "@/lib/faq-hub";
+import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 function TocBrowseColumn({ categories }: { categories: readonly FaqHubCategory[] }) {
   return (
@@ -238,7 +239,7 @@ export function FaqHubClient() {
               Request early access when your branches and SKUs are ready for a fit review, or compare plans once you know the operating fit.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Link href="/signup">
+              <Link href={EARLY_ACCESS_CTA_HREF}>
                 <Button variant="primary" size="lg" className="w-full min-h-12 min-w-[11rem] sm:w-auto">
                   Request early access
                 </Button>

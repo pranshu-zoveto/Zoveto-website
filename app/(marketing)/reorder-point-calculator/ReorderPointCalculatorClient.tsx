@@ -6,6 +6,7 @@ import { Calculator, Download, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { trackMarketingEvent } from "@/lib/tracking";
+import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 function parseNumber(value: string): number {
   const n = Number(value);
@@ -133,7 +134,7 @@ export function ReorderPointCalculatorClient() {
             <RotateCcw className="h-4 w-4" aria-hidden />
             Reset
           </Button>
-          <Link href="/signup" onClick={handleExportIntent}>
+          <Link href={EARLY_ACCESS_CTA_HREF} onClick={handleExportIntent}>
             <Button type="button" variant="primary" size="lg" className="w-full gap-2 sm:w-auto">
               <Download className="h-4 w-4" aria-hidden />
               Review this SKU plan

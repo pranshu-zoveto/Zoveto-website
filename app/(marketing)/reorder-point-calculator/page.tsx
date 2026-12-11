@@ -7,6 +7,7 @@ import { Text } from "@/components/ui/Text";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { canonicalUrl } from "@/lib/site";
 import { ReorderPointCalculatorClient } from "./ReorderPointCalculatorClient";
+import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 const PATH = "/reorder-point-calculator";
 
@@ -90,7 +91,7 @@ export default function ReorderPointCalculatorPage() {
               Zoveto Inventory
             </Link>{" "}
             or{" "}
-            <Link href="/signup" className="font-medium text-blue underline-offset-4 hover:underline">
+            <Link href={EARLY_ACCESS_CTA_HREF} className="font-medium text-blue underline-offset-4 hover:underline">
               request early access
             </Link>
             .

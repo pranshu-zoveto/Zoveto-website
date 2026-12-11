@@ -6,6 +6,7 @@ import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { Text } from "@/components/ui/Text";
 import { canonicalUrl } from "@/lib/site";
 import { OwnerDependencyScoreClient } from "./OwnerDependencyScoreClient";
+import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 const PATH = "/owner-dependency-score";
 
@@ -100,7 +101,7 @@ export default function OwnerDependencyScorePage() {
           <FaqAccordion items={faqs} idPrefix="owner-dependency-score" />
           <p className="text-sm text-muted">
             Want to connect this score to your live operating data?{" "}
-            <Link href="/signup" className="font-medium text-blue underline-offset-4 hover:underline">
+            <Link href={EARLY_ACCESS_CTA_HREF} className="font-medium text-blue underline-offset-4 hover:underline">
               request early access
             </Link>
             .

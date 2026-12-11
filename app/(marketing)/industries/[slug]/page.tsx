@@ -8,6 +8,8 @@ import { canonicalUrl } from "@/lib/site";
 import { resolveSlugParams } from "@/lib/resolve-slug-params";
 import { getIndustryBySlug, isPublicIndustrySlug, PUBLIC_INDUSTRY_SLUGS } from "@/lib/industries";
 import { IndustryClient } from "./IndustryClient";
+import { RelatedGuides } from "@/components/seo/RelatedGuides";
+import { INDUSTRY_GUIDES } from "@/lib/seo-internal-links";
 
 export const dynamic = "force-static";
 
@@ -68,6 +70,13 @@ export default async function IndustryDetailPage({ params }: { params: Promise<{
       <div className="absolute top-0 left-1/2 h-[28rem] w-[min(100vw,75rem)] -translate-x-1/2 rounded-full bg-blue-light/35 blur-3xl -z-0" />
       <div className="container relative z-10 mx-auto max-w-content px-4 sm:px-6">
         <IndustryClient slug={slug} />
+        {INDUSTRY_GUIDES[slug] ? (
+          <RelatedGuides
+            title={`Guides for ${data.name}`}
+            links={INDUSTRY_GUIDES[slug]}
+            className="mb-20 md:mb-28"
+          />
+        ) : null}
       </div>
     </main>
   );

@@ -20,6 +20,7 @@ import {
 import { getTeamMember, TEAM_MEMBERS, TEAM_SECTION_INTRO } from "@/lib/team";
 import { TeamCard } from "@/components/team/TeamCard";
 import { TeamModal } from "@/components/team/TeamModal";
+import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 const STORY_CARDS = [
   {
@@ -401,7 +402,7 @@ export default function AboutNarrativeClient() {
           </p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
             <Link
-              href="/signup"
+              href={EARLY_ACCESS_CTA_HREF}
               className="inline-flex min-h-[52px] items-center justify-center rounded-xl bg-blue px-8 text-sm font-semibold text-white shadow-[0_14px_36px_rgba(0,113,227,0.34)] transition-colors hover:bg-blue-hover"
             >
               Request Early Access

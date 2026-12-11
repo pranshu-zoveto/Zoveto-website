@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { ZOVETO_ORGANIZATION_DESCRIPTION, ZOVETO_SITE_DEFAULT_TITLE } from "@/lib/brand-entity";
 import { BRAND_LOGO_ICON } from "@/lib/branding";
@@ -8,25 +9,11 @@ import { OG_IMAGE_ALT, OG_IMAGE_PATH } from "@/lib/og-image";
 import { TWITTER_HANDLE } from "@/lib/social";
 import { siteUrl } from "@/lib/site";
 
-const geistSans = Geist({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-  preload: true,
-  weight: ["400", "500", "600", "700"],
-  adjustFontFallback: true,
-  fallback: ["-apple-system", "BlinkMacSystemFont", "Roboto", "sans-serif"],
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono-geist",
-  display: "swap",
-  preload: false,
-  weight: ["400", "500", "600", "700"],
-  adjustFontFallback: true,
-  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
-});
+// Self-hosted via `geist` (next/font/local). Avoids next/font/google flake on Vercel where
+// Google sometimes returns extensionless /l/font?kit= URLs and the loader crashes with
+// TypeError: Cannot read properties of null (reading '1') — vercel/next.js#99114.
+const geistSans = GeistSans;
+const geistMono = GeistMono;
 
 export const viewport: Viewport = {
   width: "device-width",

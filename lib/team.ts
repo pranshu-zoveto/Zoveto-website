@@ -1,7 +1,7 @@
 /**
  * About page - founders / leadership team.
  *
- * Headshots are served from Cloudinary (`res.cloudinary.com`); tune crops via `imageObjectClass` per portrait.
+ * Headshots are served from Cloudinary (`res.cloudinary.com`) or `/public/team`; tune crops via `imageObjectClass` per portrait.
  *
  * **LinkedIn (smart redirect):** set `linkedinUrl` to the full profile URL, e.g.
  * `https://www.linkedin.com/in/your-handle`. The site CTA links to `/go/linkedin/{id}` which validates
@@ -63,9 +63,8 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
     id: "gourvansh-raina",
     name: "Gourvansh Raina",
     role: "Co-founder, Zoveto",
-    image:
-      "https://res.cloudinary.com/dnldtmbg5/image/upload/gourvansh_biywq8.jpg",
-    imageObjectClass: "object-[50%_26%]",
+    image: "/team/gourvansh-raina.jpg",
+    imageObjectClass: "object-[50%_20%]",
     cardTagline: "Engineers reliable customer-facing systems.",
     bio: [
       "Gourvansh co-founded Zoveto. He studied software engineering at MIT Manipal and ships web and data systems tied to operator needs.",

@@ -23,18 +23,15 @@ describe("team data", () => {
 
   it("requires image URLs and 2–3 bio paragraphs", () => {
     for (const m of TEAM_MEMBERS) {
-      assert.ok(m.image.startsWith("https://res.cloudinary.com/"));
+      assert.ok(m.image.startsWith("https://res.cloudinary.com/") || m.image.startsWith("/team/"));
       assert.ok(m.image.endsWith(".jpg"));
       assert.ok(m.bio.length >= 2 && m.bio.length <= 3);
       assert.ok(m.cardTagline.length > 10);
     }
   });
 
-  it("maps cofounder headshots to Cloudinary URLs with tuned crops", () => {
-    assert.equal(
-      TEAM_MEMBERS[0]!.image,
-      "https://res.cloudinary.com/dnldtmbg5/image/upload/gourvansh_biywq8.jpg",
-    );
+  it("maps cofounder headshots to their image files with tuned crops", () => {
+    assert.equal(TEAM_MEMBERS[0]!.image, "/team/gourvansh-raina.jpg");
     assert.equal(
       TEAM_MEMBERS[1]!.image,
       "https://res.cloudinary.com/dnldtmbg5/image/upload/pranshu_u8xknw.jpg",

@@ -27,12 +27,14 @@ import ZohoOneVsZovetoArchitecture from "@/app/(marketing)/blog/_posts/zoho-one-
 import GstErpSoftwareIndia2026 from "@/app/(marketing)/blog/_posts/gst-erp-software-india-2026";
 import CostOfDisconnectedSoftwareIndiaSmb from "@/app/(marketing)/blog/_posts/cost-of-disconnected-software-india-smb";
 import CosmeticsFmcgManufacturingSoftware2026 from "@/app/(marketing)/blog/_posts/cosmetics-fmcg-manufacturing-software-2026";
+import CosmeticFormulationManagement from "@/app/(marketing)/blog/_posts/cosmetic-formulation-management";
 import prisma from "@/lib/db";
 import { marked } from "marked";
 import { cmsPostSeo, faqsFromCmsHtml } from "@/lib/blog-seo";
 
 /** Maps slug → the corresponding content component. Add every new post here. */
 const POST_CONTENT_MAP: Record<string, ComponentType> = {
+  "cosmetic-formulation-management": CosmeticFormulationManagement,
   "cosmetics-fmcg-manufacturing-software-2026": CosmeticsFmcgManufacturingSoftware2026,
   "cost-of-disconnected-software-india-smb": CostOfDisconnectedSoftwareIndiaSmb,
   "gst-erp-software-india-2026": GstErpSoftwareIndia2026,
@@ -42,6 +44,23 @@ const POST_CONTENT_MAP: Record<string, ComponentType> = {
 };
 
 const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
+  "cosmetic-formulation-management": [
+    {
+      question: "What is cosmetic formulation software?",
+      answer:
+        "Software that stores formulas as structured records (ingredients, quantities, units, costs and versions) instead of separate spreadsheets, so production and costing use the approved version.",
+    },
+    {
+      question: "Why does density matter in cosmetic costing?",
+      answer:
+        "Many liquids are bought by volume but formulas are written by weight. Density converts one to the other; without it, quantities and costs are wrong.",
+    },
+    {
+      question: "Should every formula change create a new version?",
+      answer:
+        "Yes. Even small changes can affect stability and labelling, so each change should be approved and traceable.",
+    },
+  ],
   "cosmetics-fmcg-manufacturing-software-2026": [
     {
       question: "What does Zoveto's FMCG & Cosmetics module actually include today?",

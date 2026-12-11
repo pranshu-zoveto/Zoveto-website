@@ -21,6 +21,23 @@ export interface BlogPost {
 /** All published blog posts. Add new entries at the TOP of this array (newest first). */
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "cosmetic-formulation-management",
+    title: "Cosmetic Formulation Management: Approved Versions, Cost and Density",
+    seoTitle: "Cosmetic Formulation Management: Versions & Cost",
+    subtitle: "Keep one approved formula, cost the batch before you quote, and stop production using the wrong trial.",
+    excerpt:
+      "How cosmetic manufacturers keep one approved formula, cost a batch before quoting, and stop production using the wrong trial. A practical guide.",
+    date: "2026-12-11",
+    readingTime: "6 min read",
+    category: "Industry",
+    tags: [
+      "cosmetic formulation software",
+      "formula management",
+      "cosmetic batch costing",
+      "cosmetics manufacturing",
+    ],
+  },
+  {
     slug: "cosmetics-fmcg-manufacturing-software-2026",
     title: "Cosmetics Manufacturing Software: 8 Operational Gaps Costing You Margin in 2026",
     seoTitle: "Cosmetics Manufacturing Software: 8 Gaps (2026)",

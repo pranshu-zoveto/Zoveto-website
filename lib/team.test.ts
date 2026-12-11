@@ -32,10 +32,7 @@ describe("team data", () => {
 
   it("maps cofounder headshots to their image files with tuned crops", () => {
     assert.equal(TEAM_MEMBERS[0]!.image, "/team/gourvansh-raina.jpg");
-    assert.equal(
-      TEAM_MEMBERS[1]!.image,
-      "https://res.cloudinary.com/dnldtmbg5/image/upload/pranshu_u8xknw.jpg",
-    );
+    assert.equal(TEAM_MEMBERS[1]!.image, "/team/pranshu-gupta.jpg");
     assert.match(TEAM_MEMBERS[0]!.imageObjectClass ?? "", /^object-\[/);
     assert.match(TEAM_MEMBERS[1]!.imageObjectClass ?? "", /^object-\[/);
   });

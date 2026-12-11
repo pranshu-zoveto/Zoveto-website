@@ -76,9 +76,8 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
     id: "pranshu-gupta",
     name: "Pranshu Gupta",
     role: "Founder, Zoveto",
-    image:
-      "https://res.cloudinary.com/dnldtmbg5/image/upload/pranshu_u8xknw.jpg",
-    imageObjectClass: "object-[50%_15%]",
+    image: "/team/pranshu-gupta.jpg",
+    imageObjectClass: "object-[50%_20%]",
     cardTagline: "Runs product and keeps workflows close to the floor.",
     bio: [
       "Pranshu founded Zoveto and leads product. He turns messy ops into clear workflows for inventory, finance, and sales.",

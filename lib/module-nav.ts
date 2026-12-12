@@ -15,6 +15,8 @@ export const MODULE_NAV_SLUGS = [
   "export",
   "import",
   "mro",
+  "service",
+  "marketing",
 ] as const;
 
 export type ModuleNavSlug = (typeof MODULE_NAV_SLUGS)[number];

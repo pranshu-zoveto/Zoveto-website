@@ -34,6 +34,8 @@ export const GUIDE_LINKS = {
   indSpareParts: { href: "/industries/spare-parts-trading", label: "Zoveto for auto and spare parts traders" },
   indStone: { href: "/industries/stone-marble-tiles", label: "Zoveto for stone, marble and tile traders" },
   indCosmetics: { href: "/industries/cosmetics-fmcg", label: "Zoveto for cosmetics and FMCG makers" },
+  biometric: { href: "/product/biometric-attendance", label: "Biometric attendance with payroll" },
+  whatsapp: { href: "/whatsapp", label: "Zovi: run the business from WhatsApp" },
 } as const satisfies Record<string, GuideLink>;
 
 const G = GUIDE_LINKS;
@@ -44,7 +46,7 @@ export const MODULE_GUIDES: Record<string, GuideLink[]> = {
   wms: [G.warehouse, G.indWarehousing, G.inventory, G.reorder],
   crm: [G.crm, G.distributors, G.indSpareParts, G.ai],
   finance: [G.gst, G.tallyAlt, G.migrateTally, G.smallBusiness],
-  hrms: [G.hr, G.smallBusiness, G.companyOs],
+  hrms: [G.biometric, G.hr, G.smallBusiness, G.companyOs],
   helpdesk: [G.crm, G.ai, G.commandCenter],
   analytics: [G.commandCenter, G.companyOs, G.system, G.ai],
   procurement: [G.ppic, G.indManufacturing, G.inventory, G.smallBusiness],
@@ -52,6 +54,8 @@ export const MODULE_GUIDES: Record<string, GuideLink[]> = {
   import: [G.distributors, G.indDistribution, G.inventory],
   mro: [G.indManufacturing, G.ppic, G.commandCenter],
   pos: [G.gst, G.inventory, G.indStone, G.smallBusiness],
+  service: [G.inventory, G.gst, G.indManufacturing, G.commandCenter],
+  marketing: [G.crm, G.whatsapp, G.ai],
 };
 
 /** Guides shown on /industries/[slug]: the software and industry pages a buyer in that industry reads next. */

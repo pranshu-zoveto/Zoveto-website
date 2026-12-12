@@ -253,6 +253,87 @@ const landings: SeoLanding[] = [
     ],
   },
   {
+    path: "/product/biometric-attendance",
+    breadcrumbName: "Biometric attendance",
+    eyebrow: "People · Biometric attendance and payroll",
+    metaTitle: "Biometric Attendance Software with Payroll | Zoveto",
+    metaDescription:
+      "Zoveto links biometric punches to people, applies your attendance rules and shifts, and pays from the same attendance day, with a review queue for bad punches.",
+    h1: "Biometric attendance that payroll can trust",
+    directAnswer:
+      "Zoveto takes punches from biometric devices into an attendance desk that shows who is in, who has left and who has not punched, applies your company's hours, late and overtime rules, and pays salary from the same attendance day.\nBad or missing punches go to a review queue instead of silently changing pay.",
+    intro:
+      "Factories, warehouses and offices in India still copy punches from a device export into a spreadsheet, then argue at month end about late marks, half days and overtime. Zoveto keeps the punch, the rule and the payroll day on one record, so HR fixes exceptions during the month and payroll pays from what was approved.",
+    sections: [
+      {
+        h2: "A day view of who is in",
+        paragraphs: [
+          "The biometric desk shows today at a glance: who is in, who has left, who has not punched, and days with no leaving punch. HR works from that list instead of scrolling a raw punch log.",
+          "Each device ID is linked to a person once, after someone confirms the match, so a punch is never guessed onto the wrong employee.",
+        ],
+      },
+      {
+        h2: "Your company's rules, not a default",
+        paragraphs: [
+          "Set your working hours, late marks, weekly off, full, half and short days, lunch break and when overtime starts. Overtime start is a policy (8 hours by default), and overtime approval uses the same attendance day payroll pays from.",
+          "The shift assigned to a person drives their late and early marks, and personal timings can be set where someone works a different pattern.",
+        ],
+        bullets: [
+          "Hours, late, weekly off and full, half or short day",
+          "Lunch and overtime start as company policy",
+          "Shift per person drives late and early",
+        ],
+      },
+      {
+        h2: "Safeguards against bad punches",
+        paragraphs: [
+          "Old punches that arrive late do not rewrite hand-entered attendance older than a week. A clock that goes silent during working hours raises a review, and an unregistered device on a shared network stays isolated until someone links it.",
+        ],
+      },
+      {
+        h2: "From attendance to payroll",
+        paragraphs: [
+          "Payroll reads the approved attendance month, calculates salary with PF, ESI and TDS from the payroll run, and produces payslips. Staff who do not have a Zoveto login can still be paid once a salary structure exists for them.",
+        ],
+      },
+      {
+        h2: "Devices and setup",
+        paragraphs: [
+          "Zoveto works with devices that push punches to a cloud server, such as eSSL-style devices using the ADMS push method. Setup on your premises comes first, and we confirm your device model in the demo. Not every biometric vendor is supported out of the box.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which biometric devices does Zoveto work with?",
+        a: "Devices that can push punches to a cloud server, such as eSSL-style devices using ADMS. Bring your device model to the demo; not every vendor is supported out of the box.",
+      },
+      {
+        q: "What happens when an employee forgets to punch out?",
+        a: "The day shows up in the list of days with no leaving punch, so HR can fix it during the month instead of finding it at payroll.",
+      },
+      {
+        q: "Can each company set its own late and overtime rules?",
+        a: "Yes. Hours, late marks, weekly off, full, half and short days, lunch and overtime start are company settings, and each person's shift drives their late and early marks.",
+      },
+      {
+        q: "Will a late device sync change attendance we already corrected?",
+        a: "No. Old punches do not rewrite hand-entered attendance older than a week, and a silent clock during working hours raises a review.",
+      },
+      {
+        q: "Do staff need a Zoveto login to be paid?",
+        a: "No. Staff without a login can be paid once a salary structure exists for them. Payroll calculates PF, ESI and TDS in the run you approve; it does not file them on government portals for you.",
+      },
+    ],
+    deepLink: { href: "/modules/hrms", label: "See HRMS, people and payroll" },
+    related: [
+      { href: "/modules/hrms", label: "HRMS module" },
+      { href: "/hr-payroll-software-india", label: "HR and payroll software" },
+      { href: "/industries/manufacturing", label: "Manufacturing" },
+      { href: "/pricing", label: "Pricing and plans" },
+    ],
+  },
+  {
     path: "/ppic-software",
     breadcrumbName: "PPIC software",
     eyebrow: "PPIC · Production planning and inventory control",

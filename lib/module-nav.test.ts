@@ -17,12 +17,14 @@ describe("module nav", () => {
       "export",
       "import",
       "mro",
+      "service",
+      "marketing",
     ]);
   });
 
   it("maps slugs to hrefs and HRMS label", () => {
     const links = getModuleNavLinks();
-    assert.equal(links.length, 12);
+    assert.equal(links.length, 14);
     assert.deepEqual(
       links.map((l) => l.slug),
       [...MODULE_NAV_SLUGS]
@@ -42,6 +44,8 @@ describe("module nav", () => {
         "/modules/export",
         "/modules/import",
         "/modules/mro",
+        "/modules/service",
+        "/modules/marketing",
       ]
     );
     const hrms = links.find((l) => l.slug === "hrms");

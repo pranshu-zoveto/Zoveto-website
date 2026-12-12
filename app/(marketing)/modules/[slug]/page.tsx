@@ -76,6 +76,16 @@ const MODULE_PAGE_INTROS: Record<string, { chip: string; intro: string }> = {
     intro:
       "Maintenance requests, spare consumption, and downtime stay on one job so repeat failures are visible before the line stops again.",
   },
+  service: {
+    chip: "Add-on · Service and repairs",
+    intro:
+      "Repair jobs, technician dispatch, AMC and preventive visits, warranty claims and spare parts stay on one job record, invoiced from the same ledger. Service is an add-on to the core modules.",
+  },
+  marketing: {
+    chip: "Add-on · Marketing studio",
+    intro:
+      "A content planner, social and ad connections and an approval desk. Drafts are proposed and a person approves before anything is published. Marketing Studio is an add-on to the core modules.",
+  },
 };
 
 export function generateStaticParams() {

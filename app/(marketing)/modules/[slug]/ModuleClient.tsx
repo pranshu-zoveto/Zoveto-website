@@ -53,6 +53,88 @@ type ModuleShowcase = {
 };
 
 const moduleShowcases: Record<string, ModuleShowcase> = {
+  service: {
+    chip: "Service add-on",
+    headline: "Service work, without phone-and-WhatsApp follow-up.",
+    flowHeadline: "From the customer's call to the invoice.",
+    flowCopy:
+      "A job carries the customer, the machine, the technician, the parts and the invoice, so nobody rebuilds the visit from chats.",
+    architectureLabel: "Job-to-invoice architecture",
+    connectionCopy: "Service stops being a side business when parts come from the same stock and invoices post to the same ledger.",
+    controlHeadline: "The service screen should show which customer is waiting.",
+    controlCopy:
+      "Open jobs, due AMC visits and parts waiting for issue sit in one queue for the service manager.",
+    controlPoints: [
+      "Every job has a technician, a due time and the machine it is for",
+      "AMC and preventive visits come from the PM calendar, not memory",
+      "Parts are issued from the store against the job, so stock and finance see them",
+    ],
+    pulse: [
+      { label: "Open jobs", value: "23", icon: ClipboardCheck },
+      { label: "AMC visits due", value: "9 this week", icon: Radar },
+      { label: "Parts to issue", value: "6 jobs", icon: ScanLine },
+    ],
+    surface: {
+      label: "Service desk",
+      sublabel: "Jobs, AMC and parts",
+      status: "Running",
+      primaryTitle: "Service pulse",
+      secondaryTitle: "Job queue",
+      assuranceTitle: "On the job record",
+      assuranceCopy: "Every visit keeps the technician, the parts issued and the invoice on the same job.",
+      metrics: [
+        { label: "Jobs due today", value: "11", progress: "48%" },
+        { label: "AMC renewals this month", value: "7", progress: "30%" },
+        { label: "Warranty claims open", value: "3", progress: "14%" },
+      ],
+      rows: [
+        { code: "JOB-2207", item: "Compressor not starting", context: "Technician on site", status: "In progress", tone: "blue" },
+        { code: "AMC-0418", item: "Quarterly PM visit", context: "Due Thursday", status: "Scheduled", tone: "amber" },
+        { code: "WC-0091", item: "Warranty claim", context: "Motor replaced", status: "Raised", tone: "green" },
+      ],
+    },
+  },
+  marketing: {
+    chip: "Marketing add-on",
+    headline: "Campaigns and posts, with a person approving every one.",
+    flowHeadline: "From plan to approved post to lead.",
+    flowCopy:
+      "Plans, drafts, approvals and results sit on one desk, and the leads ads bring in land in the same CRM sales works from.",
+    architectureLabel: "Plan-to-pipeline architecture",
+    connectionCopy: "Marketing stops guessing when ad leads reach the pipeline and growth views read real orders.",
+    controlHeadline: "Nothing goes live without a person saying yes.",
+    controlCopy:
+      "Assist drafts save time, but the approval desk is the gate. Drafts wait there until someone approves, edits or rejects them.",
+    controlPoints: [
+      "Every post, message and campaign is approved by a person before it goes out",
+      "The creative studio takes evidence in; it does not generate images",
+      "Growth figures come from connected ad accounts and Zoveto orders",
+    ],
+    pulse: [
+      { label: "Drafts to approve", value: "5", icon: ClipboardCheck },
+      { label: "Posts scheduled", value: "12", icon: Radar },
+      { label: "Ad leads this week", value: "18", icon: ScanLine },
+    ],
+    surface: {
+      label: "Marketing studio",
+      sublabel: "Planner and approvals",
+      status: "Approval needed",
+      primaryTitle: "Campaign pulse",
+      secondaryTitle: "Approval desk",
+      assuranceTitle: "Person-approved",
+      assuranceCopy: "Every draft records who approved it and when, before anything is published.",
+      metrics: [
+        { label: "Planned this month", value: "24 posts", progress: "60%" },
+        { label: "Awaiting approval", value: "5", progress: "20%" },
+        { label: "Leads sent to CRM", value: "18", progress: "45%" },
+      ],
+      rows: [
+        { code: "DR-0312", item: "Product launch post", context: "Instagram, LinkedIn", status: "Needs approval", tone: "amber" },
+        { code: "CMP-044", item: "Dealer outreach", context: "WhatsApp template", status: "Approved", tone: "green" },
+        { code: "AD-0107", item: "Search campaign", context: "Google Ads", status: "Running", tone: "blue" },
+      ],
+    },
+  },
   inventory: {
     chip: "Inventory command layer",
     headline: "Stock truth, without the daily chase.",

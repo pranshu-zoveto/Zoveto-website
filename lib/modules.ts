@@ -1,6 +1,6 @@
 // lib/modules.ts
 import { Module } from "@/types";
-import { Package, Users, Warehouse, Calculator, Fingerprint, PieChart, ShoppingCart, Globe, Wrench, Ship, Store, LifeBuoy, LucideIcon } from "lucide-react";
+import { Package, Users, Warehouse, Calculator, Fingerprint, PieChart, ShoppingCart, Globe, Wrench, Ship, Store, LifeBuoy, Hammer, Megaphone, LucideIcon } from "lucide-react";
 
 export interface ModuleWithIcon extends Module {
   icon: LucideIcon;
@@ -396,5 +396,67 @@ export const modules: ModuleWithIcon[] = [
       { label: "Card tender", value: "Manual reference" },
     ],
     targetRoles: ["Counter Staff", "Store Manager", "Owner"],
+  },
+  {
+    slug: "service",
+    name: "Service & AMC",
+    icon: Hammer,
+    tagline: "Repair jobs, AMC and preventive maintenance, with parts issued from your own stock.",
+    metaTitle: "Service & AMC Software: Repairs, Jobs & Parts | Zoveto",
+    metaDescription:
+      "Zoveto Service, an add-on module: repair jobs, technician dispatch, AMC and preventive maintenance, warranty claims and parts issued from the warehouse, invoiced on one record.",
+    problem:
+      "Service calls come in by phone, technicians report on WhatsApp, AMC renewals live in one person's memory, and spares leave the store without a job number.",
+    howItWorks: [
+      { step: "Book", description: "Open a job with the customer, the machine or device, and the fault reported." },
+      { step: "Dispatch", description: "Assign a technician from the dispatch board; they work from technician mobile or the bay kiosk." },
+      { step: "Fix", description: "Issue parts from the warehouse against the job, and close installation checklists on the record." },
+      { step: "Bill", description: "Raise the tax invoice from the job, with AMC and warranty applied where they cover it." },
+    ],
+    keyFeatures: [
+      { title: "Jobs and dispatch", description: "Job cards, a dispatch board and fleet map, technician mobile and a bay kiosk for walk-in repairs." },
+      { title: "AMC and preventive maintenance", description: "Contracts, packages, a PM calendar and reminders so visits are planned before the customer calls." },
+      { title: "Machines and devices", description: "The installed base per customer, installation checklists and failure analytics on repeat faults." },
+      { title: "Warranty claims", description: "Claims raised and tracked against the machine and the job that found the fault." },
+      { title: "Parts from your stock", description: "Spares and consumables issued from a store against the job, visible to finance, not a separate stores book." },
+    ],
+    integrations: ["inventory", "crm", "finance"],
+    metrics: [
+      { label: "Jobs", value: "With an owner" },
+      { label: "AMC visits", value: "Calendar-led" },
+      { label: "Parts", value: "From stock" },
+    ],
+    targetRoles: ["Service Manager", "Owner", "Accounts"],
+  },
+  {
+    slug: "marketing",
+    name: "Marketing Studio",
+    icon: Megaphone,
+    tagline: "Content calendar, social and ad connections, and an approval desk before anything goes out.",
+    metaTitle: "Marketing Studio: Content, Ads & Approvals | Zoveto",
+    metaDescription:
+      "Zoveto Marketing Studio, an add-on module: a content planner, social and ad account connections, outreach campaigns and an approval desk. Drafts are proposed; a person approves.",
+    problem:
+      "Posts, ads and campaigns run from separate apps. Nobody signs off before something goes live, and leads from ads never reach the sales pipeline.",
+    howItWorks: [
+      { step: "Plan", description: "Mission control and the content planner keep campaigns, posts and dates in one calendar." },
+      { step: "Draft", description: "Assisted drafts start from your brand memory and research. The creative studio takes evidence in; it is not an image generator." },
+      { step: "Approve", description: "A person approves every post, message and campaign before it is published or sent." },
+      { step: "Measure", description: "Growth views read the connected ad accounts and Zoveto orders, not a model's guess." },
+    ],
+    keyFeatures: [
+      { title: "Content planner", description: "Mission control, a content calendar and brand memory for the team that posts." },
+      { title: "Social and ad connections", description: "Connect the social and ad accounts you already use, including Google Ads campaigns." },
+      { title: "Approval desk", description: "Drafts are proposed. Nothing publishes or sends until a person approves it." },
+      { title: "Ad leads into sales", description: "Leads from connected ad campaigns land in the CRM pipeline with their source." },
+      { title: "Research, SEO and experiments", description: "A research hub, SEO workspace and experiments beside the campaigns they inform." },
+    ],
+    integrations: ["crm", "analytics"],
+    metrics: [
+      { label: "Publishing", value: "Person-approved" },
+      { label: "Numbers", value: "From your accounts" },
+      { label: "Ad leads", value: "Into the CRM" },
+    ],
+    targetRoles: ["Marketing Lead", "Owner", "Sales Head"],
   },
 ];

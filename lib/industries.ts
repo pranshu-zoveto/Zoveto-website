@@ -63,7 +63,7 @@ export const industries: IndustryWithIcon[] = [
     icon: Factory,
     headline: "Shop orders, BOM, and stock on one posted record",
     heroSub:
-      "When purchase, production, QC, warehouse, and finance each live in a different file, you get production delays from disconnected systems, no trustworthy real-time inventory picture, and dispatch coordination that still runs on calls. Zoveto is built so a shop-floor event, a stock move, and a finance voucher trace back to the same transaction, not three versions of the truth.",
+      "When purchase, production, QC, warehouse, and finance each live in a different file, you get production delays from disconnected systems, no trustworthy real-time inventory picture, and dispatch coordination that still runs on calls. Zoveto is built so a shop-floor event, a stock move, and a finance voucher trace back to the same transaction, not three versions of the truth. On the floor that means part recipes and BOMs, production orders, a daily plan, a machine board and operator screen, job-work, and quality loops with SOPs and kaizen.",
     metaTitle: "Manufacturing ERP Software | Zoveto",
     metaDescription:
       "Run your entire manufacturing operations on one system. Inventory, orders, dispatch, and finance in one platform.",
@@ -103,8 +103,18 @@ export const industries: IndustryWithIcon[] = [
         description:
           "Orders, priorities, and dock capacity are not one list. Teams improvise who ships first, and exceptions hide until a customer escalates.",
       },
+      {
+        title: "SOPs and improvement ideas live in binders",
+        description:
+          "The right way to run a machine sits in a file nobody opens, 5S audits are paper, and good kaizen ideas from the floor are forgotten by the next shift.",
+      },
     ],
     workflow: [
+      {
+        stage: "Daily plan and machines",
+        before: "The day's production plan is a whiteboard photo; machine status is a walk around the shop.",
+        after: "A daily plan, a machine board and an operator screen show what each line runs today, with OEE from the same records.",
+      },
       {
         stage: "PO and raw material",
         before: "Manual entry and delayed stock checks before someone releases material.",
@@ -124,6 +134,16 @@ export const industries: IndustryWithIcon[] = [
         stage: "Finished goods and dispatch",
         before: "FG exists in someone’s head until paperwork catches up tomorrow.",
         after: "FG posts when pallets close, and pick and dispatch tasks are issued from posted availability.",
+      },
+      {
+        stage: "Job-work",
+        before: "Material sent to a job-worker is tracked in a register, and what came back is a guess at month end.",
+        after: "Job-work is recorded against the production order, so material out and finished parts back are on the same record.",
+      },
+      {
+        stage: "Quality and kaizen",
+        before: "SOPs in binders, training on the job, and 5S audits on paper.",
+        after: "An SOP engine, training records, gate compliance, 5S audits and kaizen ideas sit next to the production they apply to.",
       },
       {
         stage: "Invoicing and compliance",
@@ -205,9 +225,10 @@ export const industries: IndustryWithIcon[] = [
       "Better visibility across teams when planning, plant, warehouse, and accounts share one spine",
     ],
     proofPoints: [
-      "Not a concept. A working system architecture built for operating reality, GST, multi-site, and high-touch dispatch.",
+      "A plant workspace in the product today: part recipes, production orders, machines, daily plan, machine board, operator screen, OEE, job-work and analytics.",
+      "Quality loops beside production: SOP engine, training, gate compliance, quality memory, 5S audits and kaizen ideas.",
       "Real workflows across ERP, WMS, and CRM, not a dashboard that decorates spreadsheets still living underneath.",
-      "Modular by design so you can tighten one execution layer without re-buying the whole stack.",
+      "Formula-led plants (cosmetics, personal care, FMCG) get the formula and PPIC variant on the cosmetics page.",
     ],
     homepageFeatures: [
       "BOM and shop-floor alignment",
@@ -233,6 +254,18 @@ export const industries: IndustryWithIcon[] = [
       {
         q: "When is Zoveto not the right fit for a plant?",
         a: "When you need deep global MRP, PLM, or multi-country consolidation on day one beyond Zoveto’s current SMB-focused footprint, be honest about template depth versus team size.",
+      },
+      {
+        q: "What does Zoveto run on the shop floor?",
+        a: "Part recipes and BOMs, production orders, machines, a daily plan, a machine board, an operator screen, OEE and job-work. It is a production and quality workspace on the same record as stock and finance, not a certified MES.",
+      },
+      {
+        q: "Does Zoveto include quality management and kaizen?",
+        a: "Yes, as quality records and checklists: an SOP engine, training, gate compliance, quality memory, 5S audits and kaizen ideas. Zoveto is not FDA or WHO-GMP certified software, and it does not replace your certification body.",
+      },
+      {
+        q: "We make cosmetics or FMCG products. Which page fits?",
+        a: "The cosmetics and FMCG page covers the formula-led variant: approved formulas, samples, artwork approval, packaging BOM and the nine-stage PPIC tracker from planning to dispatch.",
       },
       {
         q: "How do we onboard without stopping the line?",
@@ -725,7 +758,7 @@ export const industries: IndustryWithIcon[] = [
     icon: BrickWall,
     headline: "Follow-ups, dues, and stock without WhatsApp as the ledger",
     heroSub:
-      "Dimension-stone dealers, tile distributors, and quarry-to-retail traders share the same operating gap: the contractor or dealer conversation lives on WhatsApp, the overdue rupee lives on a salesperson’s phone, and Tally only sees the bill after someone retypes it. Zoveto is a WhatsApp-first sales and collections layer on top of Tally, Busy, or Marg. You see every lead follow-up and overdue rupee the team already promised, plus the inventory picture sales quoted from, without replacing the books you already run.",
+      "Dimension-stone dealers, tile distributors, and quarry-to-retail traders share the same operating gap: the contractor or dealer conversation lives on WhatsApp, the overdue rupee lives on a salesperson’s phone, and Tally only sees the bill after someone retypes it. Zoveto gives you a stone sales desk: My Day for today’s calls, lead pools, accounts, opportunities with open and overdue counts per salesperson, a lot catalogue to sell from, campaigns and collections, all with WhatsApp. Tally, Busy, or Marg can stay the books, and optional call logging connects your telephony.",
     metaTitle: "Stone Trading ERP Software | Zoveto",
     metaDescription:
       "Run your entire stone, marble, granite, and tiles trading operations on one system. Inventory, orders, dispatch, and finance in one platform.",
@@ -761,6 +794,11 @@ export const industries: IndustryWithIcon[] = [
           "Sales wants to release the next load. Finance has a different aging picture. Holds happen too late, or they block a good account because nobody shares one view.",
       },
       {
+        title: "Leads go cold in one salesperson’s list",
+        description:
+          "Architect and contractor leads sit with whoever took the call. When that person is busy or leaves, nobody else can see which leads are waiting.",
+      },
+      {
         title: "Godown and showroom are two different businesses",
         description:
           "Transfers are phone calls. One location starves while another sits on slow stock, because there is no posted move the next salesperson can trust.",
@@ -771,6 +809,11 @@ export const industries: IndustryWithIcon[] = [
         stage: "Enquiry and follow-up",
         before: "WhatsApp-only threads with no durable history tied to the customer or the items they asked for.",
         after: "CRM captures the enquiry and the next follow-up so the promise is visible next to the account, not only on one phone.",
+      },
+      {
+        stage: "Today’s calls",
+        before: "Each salesperson keeps their own list; the owner asks in the group who called whom.",
+        after: "My Day lists today’s calls and follow-ups, lead pools hold unassigned leads, and managers see open and overdue opportunities per salesperson.",
       },
       {
         stage: "Quote against available stock",
@@ -866,6 +909,8 @@ export const industries: IndustryWithIcon[] = [
       "Less owner dependency when promises, stock, and dues are visible without sitting in every group chat",
     ],
     proofPoints: [
+      "A stone sales desk in the product: My Day, leads, lead pools, accounts, opportunities, lot catalogue, campaigns, insights and reports.",
+      "A stone-only company gets the desk it needs, without unrelated modules such as export or POS crowding the menu.",
       "The same CRM, collections, and inventory spine other Zoveto industry pages describe, written for stone, marble, granite, and tiles traders rather than as a new vertical product.",
       "Tally, Busy, or Marg stay the books. Zoveto is the follow-up and overdue-rupee layer those books never see in time.",
       "No fabricated trader counts or rupee savings. Fit is judged on whether daily posting of enquiries, stock, dispatch, and dues actually happens.",
@@ -894,6 +939,14 @@ export const industries: IndustryWithIcon[] = [
       {
         q: "How does collections work if the team already chased the party on WhatsApp?",
         a: "Aging-driven tasks sit on the customer, so “we followed up” is a system cadence you can see, not a claim on one phone. The rupee still posts in your books. The gap Zoveto closes is visibility and ownership of the chase.",
+      },
+      {
+        q: "What is on the stone sales desk?",
+        a: "My Day for today’s calls, leads and lead pools, accounts, opportunities with open and overdue counts per salesperson, a lot catalogue to sell from, campaigns, insights and reports. The lot catalogue is a sales catalogue, not slab-by-slab warehouse tracking.",
+      },
+      {
+        q: "Can calls be logged automatically?",
+        a: "Optionally. Zoveto can connect Acefone for call logging against the lead or account. Other dialers are not claimed; ask about yours in the demo.",
       },
       {
         q: "How should a stone trader evaluate fit?",

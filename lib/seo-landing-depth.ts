@@ -82,53 +82,19 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
   "/inventory-management-software-india": {
     metaTitle: "Inventory Management Software India | Zoveto",
     metaDescription:
-      "Inventory software for Indian SMEs: stock by location, batch and expiry, barcode scanning, reorder alerts and GST-ready billing in one system. Book a demo.",
-    h1: "Inventory management software for Indian businesses",
+      "Inventory software for Indian traders and manufacturers: stock by godown, reserved vs available, batch and expiry, reorder points and GST-ready valuation.",
+    h1: "Inventory management software for Indian traders and manufacturers",
     eyebrow: "Inventory management",
-    sections: [
-      {
-        h2: "What inventory control looks like in Zoveto",
-        paragraphs: [
-          "Most stock problems are timing problems: goods arrive before the GRN is entered, a transfer is noted in a register, a return is promised but never booked. Zoveto posts each movement when it happens, so on-hand, reserved and available stock stay current across every location.",
-        ],
-        bullets: [
-          "Stock by warehouse, branch and bin, with transfers and in-transit quantities.",
-          "Purchase receipts (GRN) matched to the purchase order and supplier invoice (3-way match).",
-          "Lot and batch tracking with FIFO or FEFO for goods with expiry.",
-          "Barcode and QR scanning for receiving, picking and stock counts.",
-          "Reorder points that raise purchase requests automatically, plus low-stock alerts.",
-        ],
-      },
-      {
-        h2: "Why inventory needs to sit with sales and finance",
-        paragraphs: [
-          "Stock software on its own tells you what is on the shelf. A growing business also needs to know what has already been promised to customers and what the books say it is worth. In Zoveto, sales orders reserve stock, dispatch reduces it, and each movement posts to finance, so inventory valuation and GST returns come from the same numbers the warehouse sees.",
-        ],
-      },
-      {
-        h2: "Where to start",
-        paragraphs: [
-          "Teams usually start with one warehouse or one product line, load clean item masters and opening stock, and run receiving, picking and dispatch in Zoveto for a few weeks. Once counts match, the remaining sites and the purchase flow follow.",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        q: "Can Zoveto handle multiple warehouses and branches?",
-        a: "Yes. Multi-site inventory is built in, with stock by location, inter-branch transfers and in-transit visibility.",
-      },
-      {
-        q: "Does it support barcode scanning on mobile?",
-        a: "Yes. Barcode and QR scanning for receiving, picking and counts is mobile-ready.",
-      },
-      COMMON_FAQ_TRIAL,
-    ],
+    sections: [],
+    faqs: [],
     related: [
       { href: "/warehouse-management-system-india", label: "Warehouse management system" },
       { href: "/modules/inventory", label: "Inventory module details" },
-      { href: "/erp-software-distributors-india", label: "ERP for distributors" },
-      { href: "/industries/manufacturing", label: "Inventory for manufacturers" },
+      { href: "/blog/inventory-software-small-business-buyers-guide", label: "Inventory software buyer's guide" },
       { href: "/reorder-point-calculator", label: "Free reorder point calculator" },
+      { href: "/modules/procurement", label: "Procurement and reorders" },
+      { href: "/industries/manufacturing", label: "Inventory for manufacturers" },
+      { href: "/migrate-from-tally", label: "Migrate from Tally" },
       { href: "/migrate-from-excel", label: "Move stock off Excel" },
     ],
   },
@@ -136,43 +102,19 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
   "/warehouse-management-system-india": {
     metaTitle: "Warehouse Management System (WMS) India | Zoveto",
     metaDescription:
-      "WMS for Indian SMEs: bin-level stock, GRN and putaway, pick-pack-dispatch with barcode scanning, returns, and GST invoices from what shipped. Book a demo.",
-    h1: "Warehouse management system for Indian SMEs",
+      "WMS for Indian distributors and manufacturers: GRN and QC, bin put away, scan-backed picking, a cost and HSN dispatch check, cycle counts and transfers.",
+    h1: "Warehouse management system for Indian distributors and manufacturers",
     eyebrow: "Warehouse management (WMS)",
-    sections: [
-      {
-        h2: "The warehouse flow inside Zoveto",
-        paragraphs: [
-          "Zoveto's WMS covers the physical path of goods end to end and keeps each step tied to the order and the invoice.",
-        ],
-        bullets: [
-          "Receiving: GRN against the purchase order, with QC and putaway to bins.",
-          "Storage: stock by location and bin, lot tracking, FIFO or FEFO rules.",
-          "Picking: pick lists generated from reserved sales orders, confirmed by scan.",
-          "Packing and dispatch: dispatch documents, then GST invoice, e-invoice and e-way bill from the shipped quantity.",
-          "Returns: goods come back against the original dispatch with a reason, and stock reopens correctly.",
-        ],
-      },
-      {
-        h2: "Why a WMS connected to ERP matters",
-        paragraphs: [
-          "A standalone WMS keeps the shelf accurate but leaves sales and accounts working from exports. Because Zoveto's warehouse, inventory, sales and finance share one record, a pick updates available stock for sales immediately and a dispatch posts to the ledger without re-entry. That is what removes the daily argument between the godown and the office about what is really in stock.",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        q: "Is Zoveto WMS suitable for a small warehouse team?",
-        a: "Yes. It is designed for SMEs, including teams of a few pickers, and scales to multiple warehouses as you add sites.",
-      },
-      COMMON_FAQ_TRIAL,
-    ],
+    sections: [],
+    faqs: [],
     related: [
       { href: "/modules/wms", label: "WMS module details" },
       { href: "/inventory-management-software-india", label: "Inventory management software" },
       { href: "/industries/warehousing", label: "Warehousing industry page" },
+      { href: "/industries/distribution", label: "Zoveto for distributors" },
       { href: "/erp-software-distributors-india", label: "ERP for distributors" },
-      { href: "/vision", label: "Zoveto Vision for warehouses" },
+      { href: "/gst-billing-software-india", label: "GST billing with e-way bill" },
+      { href: "/vision", label: "Zoveto Vision for warehouses (early access)" },
     ],
   },
 

@@ -68,7 +68,9 @@ export default function InventorySoftwareSmallBusinessBuyersGuide() {
         a problem when sales, purchase and accounts each keep their own figures and someone reconciles them every week.
         An inventory module inside an ERP takes longer to set up but keeps stock, orders and invoices on one record. A
         useful test: count how many times a week someone exports stock to a spreadsheet to answer a question. If
-        it&apos;s more than a few, the app is too separate.
+        it&apos;s more than a few, the app is too separate. If the harder problem is the physical work of receiving,
+        picking and dispatch, read about{" "}
+        <Link href="/warehouse-management-system-india">warehouse management systems</Link> as well.
       </p>
 
       <h2>Getting accuracy first</h2>

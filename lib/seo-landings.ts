@@ -429,64 +429,91 @@ const landings: SeoLanding[] = [
     breadcrumbName: "Warehouse management",
     metaTitle: "Warehouse management system | Zoveto WMS",
     metaDescription:
-      "Evaluate warehouse management software for SMEs: bin tracking, GST-ready flows, multi-site stock, and scan-first ops. Book a demo with Zoveto.",
+      "Warehouse management for Indian distributors and manufacturers: GRN, QC, bins, scan-backed picking, a cost and HSN dispatch check, and godown transfers.",
     h1: "Warehouse management system",
     directAnswer:
-      "For SMEs, warehouse success means bin-level stock truth, dispatch speed, and GST-aligned documents tied to the same ledger, not spreadsheets.\nZoveto is a Company Operating System that runs warehouse execution together with inventory and finance.",
+      "A warehouse management system (WMS) for an Indian SME should record every physical move (receiving, put away, picking, packing, dispatch and counts) against the same stock record that sales and accounts use.\nZoveto's WMS does this inside one operating system, so a pick changes available stock for sales and a dispatch carries the cost and HSN the GST invoice needs.",
     intro:
-      "For Indian SMB warehouse teams, a warehouse management system needs bin-level accuracy, fast dispatch, and numbers that finance and operations agree on, without spreadsheets as the source of truth.",
+      "Most Indian distributors and manufacturers do not have a warehouse problem on paper. They have one at six in the evening, when a truck is waiting, the picker cannot find the bin, and accounts is asking which invoice goes with which carton. This page explains how warehouse work runs in Zoveto, which teams in India it suits, and where it is not the right tool.",
     sections: [
       {
-        h2: "Who this page is for",
+        h2: "What a WMS has to handle in an Indian godown",
         paragraphs: [
-          "Distribution, manufacturing, and trading teams that pick, pack, and ship daily, and feel pain when bins, returns, or gate entry are tracked in chats and Excel.",
+          "A typical godown here holds cartons and loose units of the same item, batches with different expiry dates, goods waiting for QC, and stock that has been sold but not yet picked. It is staffed partly by contract labour, often runs more than one location, and every dispatch above the threshold needs an e-way bill before the transporter will move. A WMS earns its keep when the floor record and the books agree without someone reconciling them at night.",
         ],
       },
       {
-        h2: "What to evaluate in a WMS",
+        h2: "Receiving, QC and put away",
         paragraphs: [
-          "Shortlist tools against outcomes you can audit: fewer mis-picks, faster trucks out, traceability from GRN to invoice, and role-based access for contract staff.",
+          "Goods are received against the purchase order. Short, excess or damaged quantities are recorded as receiving exceptions at the dock instead of being noted on the delivery challan and forgotten. Stock that needs inspection sits on QC hold and cannot be promised to a customer until it is cleared.",
+          "Cleared stock is put away to a rack and bin, and the location updates with every move. The GRN is matched to the purchase order and the supplier bill (a 3-way match) so purchase and accounts are not chasing the godown for proof. Barcode labels print from the same stock record that the quotation and tax invoice read, so a scanned carton is always the item the invoice says it is.",
+        ],
+      },
+      {
+        h2: "Picking, packing and the dispatch gate",
+        paragraphs: [
+          "When a sales order is confirmed it reserves stock at the right warehouse. The floor team works from screens rather than printed sheets: my work, pending tasks, inward, QC, put away, pick, pack and dispatch. Pick lists come from the reserved orders and each pick is confirmed by scan, which is what stops the wrong SKU or the wrong batch going into the box. For goods with expiry, lot tracking with FIFO or FEFO decides which batch is picked first.",
+          "Before anything ships, the dispatch gate checks each line. A line without a cost or an HSN code is held, because that is the line that would have produced a wrong GST invoice later. From the shipped quantity, Zoveto prepares the tax invoice, and the e-invoice and e-way bill where a GSP is configured. Goods that come back are received against the original dispatch with a reason, so stock reopens correctly and the customer's history shows what happened.",
+        ],
+      },
+      {
+        h2: "Cycle counts, discrepancies and more than one warehouse",
+        paragraphs: [
+          "Annual wall-to-wall counts find problems months late. Zoveto runs count sessions on a section or a set of SKUs at a time, records damage separately, and shows a system versus ledger view so a variance is investigated rather than quietly adjusted. Planning desks never change stock silently: an adjustment is a recorded event with a person against it.",
+          "For businesses with several godowns, branches or a plant store and a finished-goods store, stock is scoped to each site, with transfers, in-transit quantities and ageing per location. When one site runs low, replenishment can raise a transfer from another site or a purchase request, so a branch does not buy what the next godown already holds. In finance, an inter-branch transfer can be invoiced for GST compliance without being booked as revenue.",
+        ],
+      },
+      {
+        h2: "How the WMS connects to the rest of Zoveto",
+        paragraphs: [
+          "A standalone WMS keeps the shelf accurate but leaves sales and accounts working from exports. In Zoveto the warehouse is one surface of the same record:",
         ],
         bullets: [
-          "Putaway and bin moves reflected in real time, not end-of-day uploads.",
-          "Wave or batch picking that fits your layout, not a generic template.",
-          "Returns (RTO) reopening stock with reason codes tied to customer history.",
-          "Integration with inventory and billing so dispatch does not outrun finance.",
+          "Sales & CRM: quotes and orders check live free stock, so sales stops promising units the godown cannot ship.",
+          "Inventory: on-hand, reserved and available quantities by location and batch update with each scan.",
+          "Procurement: low-stock rules raise purchase requests, and GRNs close against the purchase order.",
+          "Finance: dispatch posts to the ledger, and GSTR packs are prepared from the same posted invoices.",
+          "Command Center and Zovi on WhatsApp: held dispatches and count variances surface as exceptions, and owners can ask for today's stock or pending dispatches on WhatsApp.",
         ],
       },
       {
-        h2: "Regional operating context",
+        h2: "Who it is for, and who it isn't",
         paragraphs: [
-          "GST-compliant invoices and credit notes should flow from the same stock truth your warehouse uses. Multi-site businesses need a single ledger with clear ownership per location, especially when HO, branches, and 3PL hubs all move stock.",
+          "Zoveto's WMS fits distributors, stockists, trading companies and manufacturers whose floor runs on people, scanners and pick lists: a few pickers to several warehouses, hundreds or thousands of SKUs, and dispatches that must match a GST invoice exactly. It suits teams that have outgrown a stock register in Tally or Excel and a WhatsApp group for dispatch updates.",
+          "It is not the right tool if you run a single counter with a handful of items (a billing app will do), or if you need software to drive conveyors, sorters or robots, which is the job of a dedicated enterprise WMS or warehouse control system.",
         ],
       },
       {
-        h2: "How Zoveto fits",
+        h2: "Start with one warehouse",
         paragraphs: [
-          "Zoveto combines warehouse execution with inventory and finance on one OS so dispatch, stock, and billing stay aligned. See capability detail on the WMS module page, then talk to us about your sites, SKUs, and rollout timeline.",
+          "Rollouts go best when they start small. Pick one godown, clean the item masters (units, HSN codes and cost), agree opening stock by bin, and run receive-to-dispatch in Zoveto for a few weeks. Once counts match and the dispatch gate stops holding lines, extend the same standards to the next site. Bring your floor layout and a day's dispatch list to the demo and we will walk through it on screen.",
         ],
       },
     ],
     faqs: [
       {
-        q: "Do we need a separate WMS if we already use ERP inventory?",
-        a: "Many teams outgrow basic stock modules when bin accuracy, wave picking, and gate workflows matter. The right choice depends on pick volume, error cost, and how often stock truth disagrees with finance.",
+        q: "Is Zoveto WMS a separate product from the ERP?",
+        a: "No. The warehouse module runs on the same record as inventory, sales, procurement and finance, so there is no sync job between a WMS and an ERP and no second stock figure to reconcile.",
       },
       {
-        q: "How long does a typical rollout take?",
-        a: "Scope varies by sites, integrations, and data cleanliness. We scope honestly on a discovery call and align milestones to your peak seasons, not a generic template.",
+        q: "Does it work with barcode scanners and mobile phones?",
+        a: "Yes. Barcode and QR scanning for receiving, picking, packing and counts is mobile-ready, and labels print from the same stock record the invoice uses.",
       },
       {
-        q: "Can we start with one warehouse?",
-        a: "Yes. Many customers prove value at a hub first, then extend putaway and picking standards to branches once the playbook is stable.",
+        q: "Can it manage batches and expiry dates?",
+        a: "Yes. Lot tracking with FIFO or FEFO picking is built in, which matters for FMCG, cosmetics, food and other dated goods where near-expiry stock should move first.",
       },
       {
-        q: "What should a WMS prove in the first 90 days?",
-        a: "Fewer mis-picks, faster gate-to-invoice time, and one on-hand number that purchasing and finance both accept. If those three do not move, the implementation focus is wrong.",
+        q: "Does Zoveto create the e-way bill at dispatch?",
+        a: "Where a GSP is configured, the GST invoice, e-invoice and e-way bill are prepared from the quantity that actually shipped. Zoveto prepares the documents and the GSTR packs; it does not file returns on the GST portal for you.",
       },
       {
-        q: "How does Zoveto handle RTO and returns without stock drift?",
-        a: "Returns should reopen stock with reason codes tied to the customer and original dispatch. Zoveto keeps that inside the same OS as forward fulfilment so finance does not chase parallel sheets.",
+        q: "Can we run several godowns or branches?",
+        a: "Yes. Stock is scoped per site, with transfers, in-transit quantities and ageing per location, and replenishment can raise a transfer or a purchase request.",
+      },
+      {
+        q: "How can we try it on our own warehouse?",
+        a: "Book a founder-led walkthrough with one real day of receiving and dispatch from your godown. Qualified teams get a 15-day free trial on the plan they choose; there is no free tier.",
       },
     ],
     deepLink: { href: "/modules/wms", label: "Explore WMS capabilities" },
@@ -555,56 +582,88 @@ const landings: SeoLanding[] = [
     breadcrumbName: "Inventory software",
     metaTitle: "Inventory management software | Zoveto",
     metaDescription:
-      "Inventory management software for businesses: multi-location stock, GRN, expiry, and finance-aligned ledgers. Compare plans and book a Zoveto demo.",
+      "Inventory software for Indian traders and manufacturers: stock by godown, reserved vs available, batch and expiry, reorder points and GST-ready valuation.",
     h1: "Inventory management software",
     directAnswer:
-      "firms lose margin when branches disagree on stock, finance posts adjustments late, and dispatch runs ahead of the ledger.\nZoveto is a Company Operating System that keeps inventory, orders, and finance on one posted record.",
+      "Inventory management software for an Indian business should tell you, for every item and every godown, what is on hand, what is already promised, what is in transit and what it is worth in the books.\nZoveto keeps those numbers on one posted record shared by sales, purchase, the warehouse and finance, so they do not drift apart between month-ends.",
     intro:
-      "For Indian SMB teams, inventory management software should give one truthful view of stock across branches, in-transit, and returns, before margin leaks into expedite shipping and write-offs.",
+      "In most growing Indian businesses the stock figure exists three times: in Tally, in a godown register or Excel sheet, and in the salesperson's head. They agree after a physical count and drift apart the next morning. This page covers how Zoveto handles inventory for traders, distributors and manufacturers in India, and where a simpler tool would serve you better.",
     sections: [
       {
-        h2: "Signals you have outgrown spreadsheets",
+        h2: "The stock numbers that matter: on hand, reserved, available",
         paragraphs: [
-          "When branches disagree on on-hand, finance posts adjustments weekly, or you discover dead stock only during physical counts, the cost is already in motion. Software should make variance visible early, not at audit time.",
+          "On-hand stock is what is physically in a location. It is not what you can sell. A confirmed sales order reserves units at a specific warehouse, a dispatch reduces on-hand, and goods moving between branches sit in transit until the receiving site confirms them. Zoveto tracks each of these states separately and posts every movement when it happens, so available stock is honest for whoever is quoting.",
+          "That is what stops two salespeople promising the same 50 cartons, and it is why quotes in Zoveto can check live free stock before the customer is told a delivery date.",
         ],
       },
       {
-        h2: "Capabilities that matter on the ground",
-        paragraphs: ["Prioritize features your ops team will run daily:"],
-        bullets: [
-          "Multi-location sync with in-transit visibility.",
-          "GRN tied to POs and approvals, not orphan receipts.",
-          "Batch and expiry (FEFO) when you move dated goods.",
-          "Aging and slow-mover views finance can trust.",
+        h2: "Batches, expiry and dated goods",
+        paragraphs: [
+          "For FMCG, cosmetics, food, chemicals and other dated goods, a quantity without a batch is only half the truth. Zoveto tracks lots and batches with FIFO or FEFO rules, so the warehouse picks the right batch, near-expiry stock moves first, and a customer complaint can be traced back to the batch and the supplier receipt it came from.",
         ],
       },
       {
-        h2: "Connect inventory to the rest of the business",
+        h2: "Reorder points and purchasing",
         paragraphs: [
-          "Inventory should feed CRM commitments, dispatch, and GST invoices from the same numbers. Zoveto treats stock as a core OS surface, not an add-on module floating beside everything else.",
+          "Low-stock rules are set from past demand rather than gut feel. When an item crosses its reorder point, Zoveto raises a purchase request, or a transfer from another site that has spare stock. Purchase orders go through approval, receipts are recorded as GRNs against the PO, and the supplier bill is matched to both before payment (a 3-way match). If you want to work out a reorder point by hand first, the free reorder point calculator shows the formula.",
+        ],
+      },
+      {
+        h2: "Stock value, GST and the books",
+        paragraphs: [
+          "Every receipt, issue, transfer and dispatch posts to the ledger, so inventory valuation in the balance sheet comes from the same movements the warehouse recorded. HSN codes live on the item master, and the dispatch gate holds any line without a cost or HSN before it can produce a wrong invoice. GSTR-1 and GSTR-3B packs are prepared from posted invoices, purchases and credit notes for your CA to file.",
+          "Branch transfers can be invoiced for compliance without being counted as revenue. For importers, duty and landed cost recorded on the import shipment flow into inventory valuation rather than staying in a spreadsheet. If your CA still works in Tally, a one-way XML export lets them open the books there.",
+        ],
+      },
+      {
+        h2: "Dead stock and ageing",
+        paragraphs: [
+          "Slow movers rarely announce themselves. Ageing views by item and site flag stock that has not moved, before it ties up more working capital, and give purchase a reason to stop reordering it. For multi-branch businesses the same view shows whether slow stock at one godown could fill demand at another.",
+        ],
+      },
+      {
+        h2: "For manufacturers: raw material to finished goods",
+        paragraphs: [
+          "In a plant, inventory is written by production events: GRN of raw material, issue to a work order, return from production, finished-goods receipt and dispatch. The BOM pulls raw material usage straight from stock, so purchasing sees what the shop floor actually consumed rather than a number from last Sunday's count.",
+        ],
+      },
+      {
+        h2: "Who it fits, and who it doesn't",
+        paragraphs: [
+          "Zoveto fits traders, distributors, stockists and manufacturers with more than one location, many SKUs, or several people touching each order, where stock has to agree with sales commitments and the books every day. If you have one shop, a few dozen items and only need to print GST bills, a simple billing app will be cheaper and faster to start, and we will say so on the first call.",
+        ],
+      },
+      {
+        h2: "Moving your stock off Tally or Excel",
+        paragraphs: [
+          "Start with clean item masters (units, HSN codes, batches where relevant), agree opening stock by location with your CA, and run receiving and dispatch in Zoveto at one site for a few weeks. When counts match, add the other locations and the purchase flow. Our migration guides for Tally and Excel cover the export steps in more detail.",
         ],
       },
     ],
     faqs: [
       {
-        q: "How do we improve accuracy first?",
-        a: "Start with disciplined GRN, cycle count cadence, and low-stock rules based on demand, not gut feel. We help you sequence the habits alongside the software.",
+        q: "What is the difference between inventory management and a WMS?",
+        a: "Inventory management answers how much stock you have, where, in which batch and at what value. A warehouse management system runs the physical work inside the godown: receiving, put away, picking, packing, dispatch and counts. In Zoveto both sit on the same record.",
       },
       {
-        q: "Does Zoveto support multiple GST registrations?",
-        a: "Multi-entity setups are common in groups. Bring your structure to the demo and we map how ledgers, branches, and tax profiles should align.",
+        q: "Can Zoveto show stock across godowns and branches?",
+        a: "Yes. Stock is scoped per site, with inter-branch transfers, in-transit quantities and ageing by location.",
       },
       {
-        q: "Where can I see pricing?",
-        a: "Public plans and GST notes are on the pricing page. Enterprise volumes are scoped with sales.",
+        q: "Does Zoveto keep HSN codes and GST on items?",
+        a: "Yes. HSN codes are held on the item master, and a dispatch line without a cost or HSN is held before it ships. Tax invoices, and e-invoices and e-way bills where a GSP is configured, come from the posted dispatch.",
       },
       {
-        q: "Can inventory software fix a broken branch process?",
-        a: "Software exposes bad discipline faster, it does not replace ownership. We pair rollout with clear rules for who owns masters, counts, and exceptions so accuracy sticks.",
+        q: "Our CA works in Tally. Can we still use Zoveto for inventory?",
+        a: "Yes. Zoveto offers a one-way XML export so your CA can open the books in Tally. Day-to-day stock, orders and invoices run in Zoveto.",
       },
       {
-        q: "How is in-transit stock represented for multi-branch teams?",
-        a: "Transfers should show expected receipt dates and quantities so sales and purchasing stop guessing. Zoveto models those states so available-to-promise stays honest between sites.",
+        q: "Does it handle landed cost for imported goods?",
+        a: "Yes, through the import module: duty and landed cost recorded on the import shipment flow into inventory valuation and finance.",
+      },
+      {
+        q: "How do we start?",
+        a: "Book a founder-led walkthrough with your item list and one week of stock movements. Qualified teams get a 15-day free trial on the plan they choose; there is no free tier.",
       },
     ],
     deepLink: { href: "/modules/inventory", label: "Explore inventory capabilities" },

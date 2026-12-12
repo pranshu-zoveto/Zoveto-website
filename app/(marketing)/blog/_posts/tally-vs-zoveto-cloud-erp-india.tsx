@@ -86,7 +86,9 @@ export default function TallyVsZovetoCloudErpIndia() {
         Tally tracks stock quantity. It does not manage warehouse bins, pick-and-pack workflows,
         FIFO/FEFO rotation, barcode scanning, multi-rack storage, or cross-docking. For businesses
         with even a moderately complex warehouse (multiple SKUs, expiry tracking, multi-location),
-        Tally&apos;s inventory is a ledger, not a warehouse management system.
+        Tally&apos;s inventory is a ledger, not a warehouse management system. Here is what a{" "}
+        <a href="/warehouse-management-system-india">warehouse management system for Indian distributors</a>{" "}
+        covers on the floor.
       </p>
 
       <h3>3. Tally Is Not Multi-User or Multi-Location by Design</h3>

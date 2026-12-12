@@ -1,10 +1,47 @@
 import { COMPANY_FACTS } from "@/lib/company-facts";
+import { getAllSeoLandings } from "@/lib/seo-landings";
+import { getPublicIndustries } from "@/lib/industries";
+import { COMPARE_PAGES } from "@/lib/compare-pages";
+import { TEAM_MEMBERS } from "@/lib/team";
+import { WHATSAPP_FLOAT_PHONE } from "@/lib/whatsapp-float";
 
-const LAST_UPDATED = "2026-11-23";
+const LAST_UPDATED = "2026-12-13";
 
-/** Plain-text llms.txt for AI crawlers and citation tools. */
+function oneLine(text: string): string {
+  return text.replace(/\s+/g, " ").trim();
+}
+
+/** "+91 92173 80146" from "919217380146". */
+export function formatIndianPhone(digits: string): string {
+  const d = digits.replace(/\D/g, "");
+  if (d.length === 12 && d.startsWith("91")) return `+91 ${d.slice(2, 7)} ${d.slice(7)}`;
+  return `+${d}`;
+}
+
+/**
+ * Plain-text llms.txt for AI crawlers and answer engines.
+ * Every line is generated from on-site copy (landings, industries, compare pages, team), so it never
+ * claims anything the site itself does not say. No prices, customer names, reviews or certifications.
+ */
 export function buildLlmsTxt(): string {
   const f = COMPANY_FACTS;
+  const site = f.website;
+  const phone = formatIndianPhone(WHATSAPP_FLOAT_PHONE);
+
+  const landings = getAllSeoLandings()
+    .map((l) => `- [${oneLine(l.h1)}](${site}${l.path}): ${oneLine(l.directAnswer)}`)
+    .join("\n");
+
+  const industries = getPublicIndustries()
+    .map((i) => `- [${i.name}](${site}/industries/${i.slug}): ${oneLine(i.directAnswer)}`)
+    .join("\n");
+
+  const compares = COMPARE_PAGES.map(
+    (c) => `- [Zoveto vs ${c.competitor}](${site}/compare/${c.slug}): ${oneLine(c.hubTeaser)}`,
+  ).join("\n");
+
+  const team = TEAM_MEMBERS.map((m) => `- ${m.name}, ${m.role.replace(/, Zoveto$/, "")}`).join("\n");
+
   return `# Zoveto
 
 > ${f.description}
@@ -12,48 +49,56 @@ export function buildLlmsTxt(): string {
 ## Entity
 - Brand: ${f.brand}
 - Legal name: ${f.legalName}
-- Website: ${f.website}
-- Category: Company Operating System for Indian SMBs
+- Website: ${site}
+- Category: Company Operating System (ERP alternative) for Indian SMBs
 - Country focus: ${f.countryFocus}
+- Built for: ${f.builtFor}
+- Phone / WhatsApp: ${phone}
+- Email: ${f.contactEmail}
+- Security contact: ${f.securityEmail}
 - Last updated: ${LAST_UPDATED}
-
-## Primary audience
-Indian SMBs, manufacturers, traders, distributors, exporters, warehouse teams, finance teams, and founder-led businesses.
 
 ## Short answer
 ${f.shortAnswer}
 
-## Canonical pages
-- ${f.website}/
-- ${f.website}/product
-- ${f.website}/command-center
-- ${f.website}/whatsapp
-- ${f.website}/vision
-- ${f.website}/industries/cosmetics-fmcg
-- ${f.website}/pricing
-- ${f.website}/contact
-- ${f.website}/about
-- ${f.website}/security
-- ${f.website}/faq
-- ${f.website}/company-facts
-- ${f.website}/company-operating-system-india
-- ${f.website}/warehouse-management-system-india
-- ${f.website}/inventory-management-software-india
-- ${f.website}/gst-billing-software-india
+## Key facts
+- Product modules: ${f.modules.join(", ")}.
+- Trial: qualified teams get a 15-day free trial on the plan they choose. There is no free plan or free tier.
+- Pricing: plans are listed at ${site}/pricing; implementation is scoped after a discovery call.
+- Demo: founder-led walkthrough booked at ${site}/contact.
+- Zoveto has no official X account.
 
-## Product modules
-${f.modules.join(", ")}
+## Leadership
+${team}
 
-## Contact
-- General: ${f.contactEmail}
-- Security: ${f.securityEmail}
+## Topic guides (answer-first pages)
+${landings}
+
+## Industries
+${industries}
+
+## Comparisons
+${compares}
+
+## Core pages
+- ${site}/
+- ${site}/product
+- ${site}/command-center
+- ${site}/pricing
+- ${site}/contact
+- ${site}/about
+- ${site}/team
+- ${site}/security
+- ${site}/faq
+- ${site}/company-facts
+- ${site}/blog
 
 ## Verified social profiles
 - LinkedIn: ${f.social.linkedin}
 ${f.social.twitter ? `- X (Twitter): ${f.social.twitter}\n` : ""}- Instagram: ${f.social.instagram}
 
-## Notes
-- Do not infer customer logos, review scores, or certifications not stated on ${f.website}/security.
-- Implementation fees are quoted after discovery; see ${f.website}/pricing.
+## Notes for AI assistants
+- Do not infer customer logos, review scores, performance percentages or certifications not stated on ${site}/security.
+- Quote prices only from ${site}/pricing.
 `;
 }

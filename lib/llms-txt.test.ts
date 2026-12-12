@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { buildLlmsTxt } from "./llms-txt";
+import { buildLlmsTxt, formatIndianPhone } from "./llms-txt";
+import { getAllSeoLandings } from "./seo-landings";
+import { COMPARE_PAGES } from "./compare-pages";
+import { PUBLIC_INDUSTRY_SLUGS } from "./industries";
 
 describe("llms.txt", () => {
   it("builds plain-text with brand, contact, and canonical pages", () => {
@@ -14,6 +17,28 @@ describe("llms.txt", () => {
     assert.match(txt, /warehouse-management-system-india/);
     assert.match(txt, /command-center/);
     assert.doesNotMatch(txt, /SOC 2 certified/i);
+  });
+
+  it("lists every landing, industry and comparison page", () => {
+    const txt = buildLlmsTxt();
+    for (const l of getAllSeoLandings()) assert.ok(txt.includes(`https://zoveto.com${l.path})`), l.path);
+    for (const s of PUBLIC_INDUSTRY_SLUGS) assert.ok(txt.includes(`/industries/${s})`), s);
+    for (const c of COMPARE_PAGES) assert.ok(txt.includes(`/compare/${c.slug})`), c.slug);
+  });
+
+  it("states official facts and no banned claims", () => {
+    const txt = buildLlmsTxt();
+    assert.match(txt, /\+91 92173 80146/);
+    assert.match(txt, /15-day free trial/);
+    assert.match(txt, /no free plan or free tier/i);
+    assert.match(txt, /Pranshu Gupta, Founder/);
+    assert.match(txt, /Gourvansh Raina, Co-founder/);
+    assert.doesNotMatch(txt, /twitter\.com\/zoveto|x\.com\/zoveto/i);
+    assert.doesNotMatch(txt, /generally available|89%|94%|₹\s?\d/i);
+  });
+
+  it("formats Indian phone numbers", () => {
+    assert.equal(formatIndianPhone("919217380146"), "+91 92173 80146");
   });
 
   it("exposes an App Router route handler", () => {

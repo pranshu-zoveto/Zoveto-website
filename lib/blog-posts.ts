@@ -21,6 +21,45 @@ export interface BlogPost {
 /** All published blog posts. Add new entries at the TOP of this array (newest first). */
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "inventory-software-small-business-buyers-guide",
+    title: "Inventory Management Software for Small Business: 2027 Buyer's Guide",
+    seoTitle: "Inventory Software for Small Business: Buyer's Guide",
+    subtitle: "What to check before you buy: multi-location stock, GRN, batch and expiry, reorder rules, barcodes and cost.",
+    excerpt:
+      "What small businesses should check before buying inventory software: multi-location stock, GRN, batch and expiry, reorder rules, barcodes and cost.",
+    date: "2026-12-13",
+    readingTime: "6 min read",
+    category: "Inventory",
+    tags: [
+      "inventory management software for small business",
+      "stock management software",
+      "inventory software India",
+      "buyer's guide",
+    ],
+    coverImage: "/blog/covers/inventory-software-small-business-buyers-guide.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A stock-by-location card for a 500 ml hand wash showing on-hand, reserved and free stock in the main godown, a branch and in transit, below its reorder point with a purchase request raised",
+  },
+  {
+    slug: "erp-implementation-90-day-plan",
+    title: "ERP Implementation: A 90-Day Plan for Small and Mid-Size Companies",
+    seoTitle: "ERP Implementation: A 90-Day Plan for SMEs",
+    subtitle: "Pick one operating loop, clean your data, train by role and go live in phases instead of all at once.",
+    excerpt:
+      "A week-by-week ERP implementation plan for SMEs: pick one workflow, clean your data, train by role and go live in phases instead of all at once.",
+    date: "2026-12-12",
+    readingTime: "6 min read",
+    category: "ERP Guide",
+    tags: ["erp implementation", "erp implementation plan", "erp go-live", "erp for small business"],
+    coverImage: "/blog/covers/erp-implementation-90-day-plan.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A rollout plan for a first operating loop, order to dispatch to invoice, with three phases over 90 days: map and clean data, configure and pilot, go live and stabilise",
+  },
+  {
     slug: "cosmetic-formulation-management",
     title: "Cosmetic Formulation Management: Approved Versions, Cost and Density",
     seoTitle: "Cosmetic Formulation Management: Versions & Cost",

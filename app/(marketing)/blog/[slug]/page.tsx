@@ -28,6 +28,8 @@ import GstErpSoftwareIndia2026 from "@/app/(marketing)/blog/_posts/gst-erp-softw
 import CostOfDisconnectedSoftwareIndiaSmb from "@/app/(marketing)/blog/_posts/cost-of-disconnected-software-india-smb";
 import CosmeticsFmcgManufacturingSoftware2026 from "@/app/(marketing)/blog/_posts/cosmetics-fmcg-manufacturing-software-2026";
 import CosmeticFormulationManagement from "@/app/(marketing)/blog/_posts/cosmetic-formulation-management";
+import ErpImplementation90DayPlan from "@/app/(marketing)/blog/_posts/erp-implementation-90-day-plan";
+import InventorySoftwareSmallBusinessBuyersGuide from "@/app/(marketing)/blog/_posts/inventory-software-small-business-buyers-guide";
 import prisma from "@/lib/db";
 import { marked } from "marked";
 import { cmsPostSeo, faqsFromCmsHtml } from "@/lib/blog-seo";
@@ -38,6 +40,8 @@ import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 /** Maps slug → the corresponding content component. Add every new post here. */
 const POST_CONTENT_MAP: Record<string, ComponentType> = {
   "cosmetic-formulation-management": CosmeticFormulationManagement,
+  "erp-implementation-90-day-plan": ErpImplementation90DayPlan,
+  "inventory-software-small-business-buyers-guide": InventorySoftwareSmallBusinessBuyersGuide,
   "cosmetics-fmcg-manufacturing-software-2026": CosmeticsFmcgManufacturingSoftware2026,
   "cost-of-disconnected-software-india-smb": CostOfDisconnectedSoftwareIndiaSmb,
   "gst-erp-software-india-2026": GstErpSoftwareIndia2026,
@@ -47,6 +51,38 @@ const POST_CONTENT_MAP: Record<string, ComponentType> = {
 };
 
 const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
+  "erp-implementation-90-day-plan": [
+    {
+      question: "How long does ERP implementation take for a small business?",
+      answer:
+        "It depends on the number of workflows, locations and the state of your data. Planning one loop in about 90 days is a sensible frame; adding loops one at a time keeps risk low.",
+    },
+    {
+      question: "Should we run the old and new systems in parallel?",
+      answer:
+        "Yes, for a short pilot of a few weeks on a small team. Long parallel runs double the work and delay the switch.",
+    },
+    {
+      question: "What data should we migrate first?",
+      answer: "Only the masters and opening balances the first loop needs, cleaned before import.",
+    },
+  ],
+  "inventory-software-small-business-buyers-guide": [
+    {
+      question: "What is the best inventory software for a small business?",
+      answer:
+        "The one that fits your number of locations, your goods (batches, expiry, serial numbers) and how closely stock must connect to invoicing.",
+    },
+    {
+      question: "Do I need barcodes?",
+      answer: "Not on day one. They help most once you have more than a few hundred items or several people picking.",
+    },
+    {
+      question: "Can inventory software work with Tally?",
+      answer:
+        "Many teams keep Tally for books and run operations in another system. Ask how stock and invoices reach your accounts and how often.",
+    },
+  ],
   "cosmetic-formulation-management": [
     {
       question: "What is cosmetic formulation software?",

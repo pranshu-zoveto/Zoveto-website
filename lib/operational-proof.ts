@@ -6,9 +6,9 @@ export const operationalProofs: OperationalProof[] = [
     industryTag: "Inventory",
     title: "From Inventory Chaos to Structured Warehouse Execution",
     before: ["No SKU tracking", "Manual counting", "Dispatch errors", "Stock mismatch"],
-    after: ["Barcode-based tracking", "Zone-level inventory", "Posted movement updates", "Zero mismatch"],
+    after: ["Barcode-based tracking", "Zone-level inventory", "Posted movement updates", "Variances routed to a queue"],
     systemActions: ["SKU mapping", "Zone allocation", "Scan validation", "Dispatch workflow"],
-    outcomeMetrics: ["0 stock mismatch", "2x faster dispatch", "80% fewer errors"],
+    outcomeMetrics: ["Scan-checked pick and dispatch", "Stock on one ledger", "Mismatches routed to a queue"],
     ctaLabel: "View system flow",
     problemSummary:
       "Stock truth lives in spreadsheets and memory. Dispatch runs on verbal handoffs, so mismatches surface only when customers complain.",
@@ -34,9 +34,9 @@ export const operationalProofs: OperationalProof[] = [
       { module: "ERP", note: "Stock valuation and postings tied to movements" },
     ],
     impactMetrics: [
-      { metric: "0 stock mismatch", context: "After scan gates at pick and dispatch vs prior spreadsheet truth" },
-      { metric: "2x faster dispatch", context: "Measured cycle from pick release to gate pass in comparable SKU mix" },
-      { metric: "80% fewer errors", context: "Wrong SKU and short ship tickets vs prior quarter baseline" },
+      { metric: "Stock mismatches", context: "Count system vs physical variances before and after scan gates at pick and dispatch" },
+      { metric: "Dispatch cycle time", context: "Time from pick release to gate pass, on your own SKU mix" },
+      { metric: "Dispatch errors", context: "Wrong SKU and short-ship tickets, compared with the quarter before go-live" },
     ],
   },
   {
@@ -51,7 +51,7 @@ export const operationalProofs: OperationalProof[] = [
       "Warehouse sync on stage change",
       "Invoicing when dispatch-ready",
     ],
-    outcomeMetrics: ["65% faster processing", "90% fewer errors"],
+    outcomeMetrics: ["One order record from entry to dispatch", "Errors caught before dispatch"],
     ctaLabel: "View system flow",
     problemSummary:
       "Orders arrive on calls and chats, get retyped into sheets, and lose linkage to stock and billing, so revenue recognition lags and mistakes multiply.",
@@ -78,8 +78,8 @@ export const operationalProofs: OperationalProof[] = [
       { module: "ERP", note: "Billing and revenue alignment to fulfilment" },
     ],
     impactMetrics: [
-      { metric: "65% faster processing", context: "Order entry to dispatch-ready vs prior median for same order types" },
-      { metric: "90% fewer errors", context: "Wrong item, duplicate line, and missed dispatch incidents vs baseline" },
+      { metric: "Order processing time", context: "Order entry to dispatch-ready, against your own prior median for the same order types" },
+      { metric: "Order errors", context: "Wrong item, duplicate line and missed dispatch incidents, against your own baseline" },
     ],
   },
   {
@@ -89,7 +89,7 @@ export const operationalProofs: OperationalProof[] = [
     before: ["Split systems", "Manual reconciliation", "No visibility"],
     after: ["Connected teams", "Live financial ops", "Cross-functional visibility"],
     systemActions: ["Master data sync", "Role workflows", "Live postings", "Exception routing"],
-    outcomeMetrics: ["50% faster reconciliation", "Single dashboard truth"],
+    outcomeMetrics: ["Reconciliation from one ledger", "Single dashboard truth"],
     ctaLabel: "View system flow",
     problemSummary:
       "Sales and ops live in Excel while finance lives in Tally, so nobody sees the same numbers until week-end merges and arguments.",
@@ -115,7 +115,7 @@ export const operationalProofs: OperationalProof[] = [
       { module: "HRMS", note: "People cost and attendance in the same review cycle" },
     ],
     impactMetrics: [
-      { metric: "50% faster reconciliation", context: "Sheet-to-Tally merge time vs single-system close steps" },
+      { metric: "Reconciliation time", context: "Sheet-to-Tally merge time today, against close steps on a single ledger" },
       { metric: "Single dashboard truth", context: "One view for owner and HODs instead of three file versions" },
     ],
   },

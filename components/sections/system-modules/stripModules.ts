@@ -82,7 +82,7 @@ export const STRIP_MODULES: readonly SystemStripModule[] = [
     id: "finance",
     index: "04",
     title: "Finance",
-    tagline: "Live books and compliance, always accurate.",
+    tagline: "Books, tax compliance and month close on one ledger.",
     icon: "Calculator",
     palette: {
       heading: "#1D1D1F",

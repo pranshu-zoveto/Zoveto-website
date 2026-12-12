@@ -7,9 +7,9 @@ const CREDIBILITY_HEADING_ID = "onboarding-credibility-heading";
 
 const TRUST_POINTS = [
   "Built on real operations",
-  "Compliance-ready finance",
+  "Filing-ready GST packs",
   "Unified multi-module system",
-  "Production-ready architecture",
+  "Role-based access and approvals",
 ] as const;
 
 export function LogoStrip() {

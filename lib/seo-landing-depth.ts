@@ -61,7 +61,7 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
     faqs: [
       {
         q: "Does Zoveto generate e-invoices and e-way bills?",
-        a: "Yes. GST invoices, e-invoices and e-way bills are part of the sales and dispatch flow, generated from the goods that actually shipped.",
+        a: "Yes, where a GSP is configured. GST invoices, e-invoices and e-way bills are part of the sales and dispatch flow, generated from the goods that actually shipped. Zoveto prepares the documents; it does not file returns on the GST portal for you.",
       },
       {
         q: "Can we track batches and expiry for FMCG or pharma distribution?",
@@ -206,7 +206,7 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
     faqs: [
       {
         q: "Does Zoveto prepare GSTR-1 and GSTR-3B?",
-        a: "Zoveto prepares GSTR-1 and GSTR-3B data from posted invoices, purchases and credit notes, and supports e-invoice reconciliation.",
+        a: "Zoveto prepares filing-ready GSTR-1 and GSTR-3B packs from posted invoices, purchases and credit notes, reconciles GSTR-2B against your books, and checks HSN totals against the tax total. You or your CA file on the portal.",
       },
       COMMON_FAQ_TRIAL,
     ],

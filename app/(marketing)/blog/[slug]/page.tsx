@@ -176,7 +176,7 @@ const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
     {
       question: "Will my CA be able to use Zoveto for GST filing?",
       answer:
-        "Zoveto generates all GST reports in standard formats (GSTR-1, GSTR-3B, GSTR-9, e-invoice, e-way bill). Your CA can file using these exports without needing to learn new software.",
+        "Zoveto prepares filing-ready GSTR-1 and GSTR-3B packs from posted invoices, and generates e-invoices and e-way bills where a GSP is configured. Your CA files on the GST portal using these, and a one-way XML export can open the books in Tally.",
     },
     {
       question: "Is Zoveto more expensive than Tally?",

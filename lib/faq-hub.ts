@@ -105,7 +105,7 @@ export const FAQ_HUB_CATEGORIES: readonly FaqHubCategory[] = [
       {
         question: "Can Zoveto model multi-branch and in-transit stock?",
         answer:
-          "Yes for the footprint Zoveto targets, walk your transfer and RTO patterns on a demo so in-transit states match how your team actually moves goods.",
+          "Yes: more than one warehouse, with transfers, in-transit stock and site-scoped stock and ageing. Walk your transfer and RTO patterns on a demo so in-transit states match how your team actually moves goods.",
       },
       {
         question: "What warehouse capabilities should I validate in a demo?",

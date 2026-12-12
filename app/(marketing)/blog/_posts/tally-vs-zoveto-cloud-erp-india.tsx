@@ -261,9 +261,9 @@ export default function TallyVsZovetoCloudErpIndia() {
         <strong>your CA doesn&apos;t need to change anything</strong>.
       </p>
       <p>
-        Zoveto exports GST-compliant reports in the formats required for filing: GSTR-1, GSTR-3B,
-        GSTR-9, Balance Sheet, P&amp;L. Your CA can file using the reports Zoveto generates, just
-        as they would with Tally&apos;s exports. Many businesses run a parallel period (1 to 2
+        Zoveto prepares filing-ready GSTR-1 and GSTR-3B packs, and P&amp;L, balance sheet and
+        cash flow from the ledger. Your CA files on the GST portal using these, and a one-way XML
+        export can open the books in Tally if they prefer to work there. Many businesses run a parallel period (1 to 2
         months) to validate data before fully switching.
       </p>
 
@@ -314,9 +314,9 @@ export default function TallyVsZovetoCloudErpIndia() {
             Will my CA be able to use Zoveto for GST filing?
           </summary>
           <p className="blog-faq__answer">
-            Zoveto generates all GST reports in standard formats (GSTR-1, GSTR-3B, GSTR-9,
-            e-invoice, e-way bill). Your CA can file using these exports without needing to learn
-            new software.
+            Zoveto prepares filing-ready GSTR-1 and GSTR-3B packs from posted invoices, and
+            generates e-invoices and e-way bills where a GSP is configured. Your CA files on the GST
+            portal using these, and a one-way XML export can open the books in Tally.
           </p>
         </details>
         <details className="blog-faq__item">

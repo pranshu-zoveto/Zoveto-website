@@ -80,10 +80,10 @@ const moduleShowcases: Record<string, ModuleShowcase> = {
       status: "Synced",
       primaryTitle: "Stock pulse",
       secondaryTitle: "Exceptions queue",
-      assuranceTitle: "Audit ready",
+      assuranceTitle: "Traceable",
       assuranceCopy: "Every stock move keeps user, time, and source document.",
       metrics: [
-        { label: "On hand accuracy", value: "99.2%", progress: "72%" },
+        { label: "Reorder alerts", value: "9 SKUs", progress: "38%" },
         { label: "Aging exposure", value: "Rs 8.4L", progress: "46%" },
         { label: "Open cycle count", value: "18 bins", progress: "58%" },
       ],
@@ -124,9 +124,9 @@ const moduleShowcases: Record<string, ModuleShowcase> = {
       assuranceTitle: "No orphan leads",
       assuranceCopy: "Every opportunity keeps owner, stage, activity age, and conversion path.",
       metrics: [
-        { label: "Quote cycle", value: "60% faster", progress: "76%" },
-        { label: "Pipeline coverage", value: "100%", progress: "100%" },
-        { label: "Conversion lift", value: "28%", progress: "64%" },
+        { label: "Quotes due today", value: "9", progress: "45%" },
+        { label: "Follow-ups due", value: "14", progress: "62%" },
+        { label: "Won this week", value: "6", progress: "30%" },
       ],
       rows: [
         { code: "LD-7712", item: "Distributor quote", context: "North region", status: "Price approved", tone: "green" },
@@ -165,8 +165,8 @@ const moduleShowcases: Record<string, ModuleShowcase> = {
       assuranceTitle: "Scan validated",
       assuranceCopy: "Every pick, pack, and dispatch event carries SKU, bin, user, and timestamp.",
       metrics: [
-        { label: "Dispatch velocity", value: "45% faster", progress: "74%" },
-        { label: "Bin accuracy", value: "99.9%", progress: "98%" },
+        { label: "Dispatches today", value: "38", progress: "74%" },
+        { label: "Scan mismatches", value: "2", progress: "8%" },
         { label: "Open returns", value: "7 RTO", progress: "34%" },
       ],
       rows: [
@@ -190,7 +190,7 @@ const moduleShowcases: Record<string, ModuleShowcase> = {
     controlPoints: [
       "Operational events create finance-ready postings without waiting for manual exports",
       "Receivables, payables, bank matching, and GST work from the same source trail",
-      "Daily P&L pulse and cash visibility replace week-end spreadsheet merges",
+      "P&L, balance sheet and cash flow drill back to the ledgers behind each line",
     ],
     pulse: [
       { label: "P&L freshness", value: "Today", icon: ClipboardCheck },
@@ -206,9 +206,9 @@ const moduleShowcases: Record<string, ModuleShowcase> = {
       assuranceTitle: "Audit trail",
       assuranceCopy: "Every posting keeps the source order, stock movement, receipt, or payout that created it.",
       metrics: [
-        { label: "Month-end close", value: "80% faster", progress: "80%" },
+        { label: "Unmatched bank lines", value: "12", progress: "24%" },
         { label: "Ledger freshness", value: "Daily", progress: "92%" },
-        { label: "Compliance posture", value: "Audit ready", progress: "88%" },
+        { label: "GSTR-1 pack", value: "Prepared", progress: "88%" },
       ],
       rows: [
         { code: "AR-3308", item: "Overdue receivable", context: "Distributor ledger", status: "Escalate", tone: "amber" },
@@ -229,9 +229,9 @@ const moduleShowcases: Record<string, ModuleShowcase> = {
     controlCopy:
       "Zoveto turns punches, leave, deductions, statutory rules, and payslips into a controlled run instead of a monthly scramble.",
     controlPoints: [
-      "Attendance syncs from device, face, or geo check-in into payroll-ready records",
+      "Biometric punches land on the attendance desk, with a review queue for bad punches",
       "PF, ESI, TDS, leave, and deductions calculate with a traceable rule path",
-      "Payslips, bank files, and finance postings come from one approved payroll run",
+      "Payslips and finance postings come from one approved payroll run",
     ],
     pulse: [
       { label: "Attendance sync", value: "Live", icon: ClipboardCheck },
@@ -247,9 +247,9 @@ const moduleShowcases: Record<string, ModuleShowcase> = {
       assuranceTitle: "Rule checked",
       assuranceCopy: "Every salary line keeps attendance, leave, deduction, and approval context.",
       metrics: [
-        { label: "Payroll errors", value: "Zero target", progress: "86%" },
-        { label: "Employees on portal", value: "200+", progress: "72%" },
-        { label: "Compliance load", value: "Automated", progress: "82%" },
+        { label: "Missing punches", value: "5", progress: "18%" },
+        { label: "Leave to approve", value: "4", progress: "22%" },
+        { label: "Overtime to approve", value: "3", progress: "16%" },
       ],
       rows: [
         { code: "ATT-1801", item: "Late punch cluster", context: "Factory shift B", status: "Review", tone: "amber" },
@@ -329,7 +329,7 @@ const moduleShowcases: Record<string, ModuleShowcase> = {
       assuranceTitle: "PO-tied",
       assuranceCopy: "Every receipt and bill keeps the PO line, vendor, quantity, and receiver.",
       metrics: [
-        { label: "Approval visibility", value: "100%", progress: "100%" },
+        { label: "POs to approve", value: "5", progress: "30%" },
         { label: "Purchase leakage", value: "Caught earlier", progress: "72%" },
         { label: "Vendor follow-up", value: "On record", progress: "84%" },
       ],
@@ -506,7 +506,7 @@ export function ModuleClient({ slug }: { slug: string }) {
               <div className="grid gap-3 sm:grid-cols-3">
                 {data.metrics.map((m) => (
                   <div key={m.label} className="rounded-2xl border border-border bg-white/75 p-4 shadow-sm">
-                    <div className="text-2xl font-semibold tracking-[-0.03em] text-foreground tabular-nums">{m.value}</div>
+                    <div className="text-lg font-semibold leading-snug tracking-[-0.02em] text-foreground tabular-nums">{m.value}</div>
                     <div className="mt-1 text-[11px] font-semibold uppercase tracking-cap text-muted-2">{m.label}</div>
                   </div>
                 ))}

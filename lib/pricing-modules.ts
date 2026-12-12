@@ -121,7 +121,7 @@ export const MODULES: readonly PricingModule[] = [
   {
     id: "intelligence",
     name: "Intelligence",
-    tagline: "AI Agents & Automation",
+    tagline: "Owner WhatsApp & exception queues",
     monthlyPrice: 5999,
     usdMonthlyPrice: 149,
     accentColor: "teal",

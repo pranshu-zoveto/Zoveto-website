@@ -246,9 +246,9 @@ export function SystemFlowPage({ proof }: { proof: OperationalProof }) {
           <div className="rounded-[1.75rem] border border-border bg-card p-7 shadow-elevated md:p-10">
             <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-2">Measured impact</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-2">What to measure</p>
                 <h2 id="impact-heading" className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-foreground md:text-4xl">
-                  What changes after the flow is controlled.
+                  What to measure before and after go-live.
                 </h2>
               </div>
               <ShieldCheck className="hidden text-blue sm:block" size={28} />

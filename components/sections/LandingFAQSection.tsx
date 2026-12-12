@@ -20,12 +20,12 @@ const FAQ_CATEGORIES: FAQCategory[] = [
       {
         question: "Does Zoveto replace Tally?",
         answer:
-          "Zoveto runs your operations and keeps double-entry books, P&L, GSTR-1/3B data and bank reconciliation, with export for your CA. It is not a like-for-like copy of Tally for voucher-only accounting; many teams keep past years in Tally as an archive and run operations in Zoveto.",
+          "Zoveto runs your operations and keeps double-entry books: P&L, balance sheet and cash flow from the ledger, GSTR-1/3B packs and bank reconciliation. A one-way XML export lets your CA open the books in Tally. It is not a like-for-like copy of Tally for voucher-only accounting; many teams keep past years in Tally as an archive and run operations in Zoveto.",
       },
       {
         question: "Does it handle GST, e-invoices and e-way bills?",
         answer:
-          "Yes. GST invoices, e-invoices and e-way bills are generated from what actually shipped, credit notes link to returns, and GSTR-1 and GSTR-3B data come from the posted records.",
+          "Yes. GST invoices come from what actually shipped, and e-invoices and e-way bills are generated from them where a GSP is configured. Credit notes link to returns, and GSTR-1 and GSTR-3B packs are prepared from the posted records for you or your CA to file on the GST portal.",
       },
       {
         question: "How do we get started, and what does it cost?",

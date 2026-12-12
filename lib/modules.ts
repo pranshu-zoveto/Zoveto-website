@@ -45,21 +45,21 @@ export const modules: ModuleWithIcon[] = [
     tagline: "Leads, quotes, and orders on one timeline.",
     metaTitle: "Sales CRM Module: Lead to Order to Invoice | Zoveto",
     metaDescription:
-      "Zoveto's CRM module: capture leads from WhatsApp and email, run the pipeline, turn quotes into sales orders and invoices, and follow up on payments.",
+      "Zoveto's sales CRM: inquiries and RFQs, a sales control tower, pricing with rate lists and stale-quote checks, quotes that read live free stock, and orders that invoice only what shipped.",
     problem:
-      "Leads live in chats and sheets. Follow-ups slip. Quotes take days because stock and price checks are manual.",
+      "Leads live in chats and sheets. Follow-ups slip. Quotes take days because stock and price checks are manual, and partial dispatches get invoiced in full.",
     howItWorks: [
-      { step: "Capture", description: "Web, phone, and partner leads land in one queue." },
-      { step: "Prioritize", description: "Rank by value and age so reps call the right name first." },
-      { step: "Automate", description: "Approved price lists build PDF quotes in one click." },
-      { step: "Convert", description: "Wins post orders to stock and billing automatically." },
+      { step: "Capture", description: "Inquiries, RFQs, WhatsApp and email land in one pipeline and work queue." },
+      { step: "Follow up", description: "Tasks, calls and meetings sit on the account timeline, due dates included." },
+      { step: "Quote", description: "Rates come from the price master, and free stock is the quantity the warehouse shows." },
+      { step: "Convert", description: "Quote to order to delivery to invoice to collection, on the same customer record." },
     ],
     keyFeatures: [
-      { title: "Pipeline view", description: "Stage every deal from first touch to invoice." },
-      { title: "WhatsApp logging", description: "File customer replies next to the deal record." },
-      { title: "Price lists", description: "Tier and volume rules stop rogue discounts." },
-      { title: "Field sales", description: "Geo check-ins and routes for reps on the road." },
-      { title: "Direct invoicing", description: "Turn a signed quote into a GST invoice in seconds." },
+      { title: "Sales control tower", description: "The manager's home for the sales book: pipeline, targets, territories and team performance by reporting line." },
+      { title: "Quote to order", description: "Free stock on a quotation reads the same available quantity the warehouse shows. Converting reuses the linked customer instead of creating a duplicate." },
+      { title: "Pricing OS", description: "Price master, rate lists, stale quotes, bulk revision, profitability, win rate and quote losses." },
+      { title: "Invoice what shipped", description: "When dispatch is required, the tax invoice defaults to the quantity delivered and not yet invoiced, so a partial dispatch does not invoice the whole order." },
+      { title: "Field sales for distributors", description: "Beat plans, My Day, field visits and van day close, for distribution businesses." },
     ],
     integrations: ["inventory", "finance", "analytics"],
     metrics: [
@@ -76,21 +76,21 @@ export const modules: ModuleWithIcon[] = [
     tagline: "Scan-first picking and packing you can audit.",
     metaTitle: "WMS Module: Bins, Picking & Dispatch | Zoveto",
     metaDescription:
-      "Zoveto's warehouse module: GRN and putaway, bin tracking, wave picking, gate entry, dispatch and returns, tied to inventory and GST invoicing.",
+      "Zoveto's warehouse module: receive, QC, put away, pick, pack, dispatch and count, with a cost and HSN check before dispatch and barcode labels from the same stock record the invoice uses.",
     problem:
       "Bins move without system updates. Pickers guess. Dispatch lags and finance learns stock truth too late.",
     howItWorks: [
-      { step: "Binning", description: "Putaway tasks assign a home bin per SKU." },
-      { step: "Picking", description: "Waves batch orders so pickers walk shorter paths." },
-      { step: "Packing", description: "Scan checks cut wrong SKU in the box." },
-      { step: "Shipping", description: "Carrier events flow back to the customer record." },
+      { step: "Receive", description: "Inward, receiving exceptions and QC hold before stock is put away." },
+      { step: "Put away", description: "Rack and bin locations update with every move." },
+      { step: "Pick and pack", description: "Pick lists and scans on the floor screens, not a printed sheet." },
+      { step: "Dispatch", description: "A dispatch line carries cost and HSN before it ships." },
     ],
     keyFeatures: [
-      { title: "Bin tracking", description: "Shelf and bin IDs stay current after each move." },
-      { title: "Wave picking", description: "Group picks to lift units per hour." },
-      { title: "Gate entry", description: "Truck logs tie to GRN before stock is released." },
-      { title: "Returns", description: "RTO lines reopen stock with reason codes." },
-      { title: "Labor view", description: "Picker and packer throughput by shift." },
+      { title: "Floor execution", description: "My work, pending tasks, inward, QC, put away, pick, pack and dispatch screens for the physical day." },
+      { title: "Dispatch gate", description: "A line without cost or HSN is held before it ships, so the invoice is not wrong later." },
+      { title: "Barcode labels", description: "Labels print from the same stock record the quotation and tax invoice read." },
+      { title: "Cycle counts and discrepancies", description: "Count sessions, damage records and a system vs ledger view. Planning desks never change stock silently." },
+      { title: "More than one warehouse", description: "Transfers, in-transit stock and site-scoped stock and ageing. Replenishment can raise a transfer or a purchase request." },
     ],
     integrations: ["inventory", "logistics", "analytics"],
     metrics: [
@@ -201,7 +201,6 @@ export const modules: ModuleWithIcon[] = [
       },
     ],
     integrations: ["hrms"],
-    // TODO: replace capability labels with measured results when available
     metrics: [
       { label: "Ticket ownership", value: "Assigned" },
       { label: "Queue visibility", value: "Central" },
@@ -282,17 +281,17 @@ export const modules: ModuleWithIcon[] = [
     problem:
       "Commercial invoice, packing list, and shipping bill live in email. Packing happens from a spreadsheet. The buyer asks for status and nobody can say if the container left.",
     howItWorks: [
-      { step: "Capture", description: "Log the export order with buyer, SKU, destination, and promised date in one row." },
-      { step: "Prepare", description: "Assign packing list, invoice, and certificate tasks so a missing COO blocks dispatch on purpose." },
-      { step: "Dispatch", description: "Packing, gate out, and carrier handover stay visible on that same order." },
-      { step: "Close", description: "Receivables open from posted dispatch evidence, not a forwarded email." },
+      { step: "Sell", description: "The export sales desk takes the buyer's order on the same customer and order record as domestic sales." },
+      { step: "Document", description: "Commercial invoice, packing list, proforma and related packs are prepared per shipment." },
+      { step: "Execute", description: "The execution queue and exceptions list show what is blocking each shipment." },
+      { step: "Settle", description: "Freight, cost and remittance stay on the shipment that finance posts from." },
     ],
     keyFeatures: [
-      { title: "Export order tracker", description: "One row per consignment with live stage, not a color-coded Excel tab." },
-      { title: "Documentation checklist", description: "Close invoice, packing list, and certificate tasks per shipment before the truck is called." },
-      { title: "Dispatch milestone tracking", description: "See packed, gated, and handed to carrier without asking the yard." },
-      { title: "Customer communication", description: "Log the buyer update against the order so the next shift does not repeat the call." },
-      { title: "Finance handoff", description: "AR follows posted dispatch, so collections are not waiting on a packing photo." },
+      { title: "Export control tower", description: "Every shipment's stage in one view, with an exceptions list for what is stuck." },
+      { title: "Documents", description: "Commercial invoice, packing list, proforma and related export packs from the order." },
+      { title: "Corridor guides", description: "Notes for each destination lane your team ships to, kept beside the shipment." },
+      { title: "Cost and remittance", description: "Freight rates, shipment cost and remittance against the export invoice." },
+      { title: "Partners", description: "Forwarders, CHAs and other partners on record. Zoveto does not replace your customs agent." },
     ],
     integrations: ["crm", "inventory", "finance"],
     metrics: [
@@ -321,9 +320,9 @@ export const modules: ModuleWithIcon[] = [
     keyFeatures: [
       { title: "Import shipment tracker", description: "One row per inbound shipment on the control tower, not a color-coded Excel tab." },
       { title: "Customs and BOE workspace", description: "Record bill of entry and duty breakdown, then confirm payment on the shipment." },
-      { title: "CHA and supplier portal", description: "Keep the CHA registry and a token portal next to the shipment, not a WhatsApp group." },
+      { title: "CHA registry", description: "Your CHAs on record beside each shipment, not in a WhatsApp group. Zoveto does not replace your customs agent." },
       { title: "License tracker", description: "Attach advance licenses and related permits before clearance, not after the hold." },
-      { title: "Finance handoff", description: "Duty confirmation and landed cost stay on the record finance posts from." },
+      { title: "Finance cockpit", description: "Duty confirmation and landed cost stay on the record finance posts from, with corridor guides and analytics per lane." },
     ],
     integrations: ["procurement", "inventory", "finance"],
     // TODO: replace capability labels with measured results when available
@@ -387,6 +386,8 @@ export const modules: ModuleWithIcon[] = [
       { title: "Offline queue", description: "If the connection drops, the sale is queued locally and posts when the register is back online." },
       { title: "Returns with a supervisor", description: "Cashiers cannot process returns. A supervisor looks up a finalized bill and returns selected quantities with a reason." },
       { title: "Register bound to stock", description: "Each register is tied to a warehouse. Insufficient on-hand stock blocks the line instead of selling ghost inventory." },
+      { title: "Place of supply", description: "CGST and SGST or IGST is chosen from your GSTIN and the customer's GSTIN or billing state, not hard-coded as intra-state." },
+      { title: "Customer advance as a tender", description: "Apply an existing advance balance at the till instead of booking it as fresh income." },
     ],
     integrations: ["inventory", "finance", "crm"],
     metrics: [

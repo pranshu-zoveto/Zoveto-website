@@ -145,14 +145,14 @@ const moduleShowcases: Record<string, ModuleShowcase> = {
     connectionCopy: "Warehouse execution stops leaking time when orders, stock, gates, and reports read the same scan trail.",
     controlHeadline: "The warehouse screen should show work in motion, not idle stock.",
     controlCopy:
-      "Zoveto turns bins, waves, pickers, packing, returns, and gate movement into one controlled execution board.",
+      "Zoveto turns receiving, QC, bins, picking, packing, returns and dispatch into one controlled execution board.",
     controlPoints: [
       "Putaway rules assign SKUs to zones and bins before stock disappears into the warehouse",
-      "Wave picks group work by route, priority, and order readiness",
-      "Packing and gate scans prevent wrong SKU, short ship, and unposted dispatch",
+      "Pick lists and floor screens show each person their own work, oldest first",
+      "Packing scans and the cost and HSN dispatch gate stop wrong SKUs and unpriced lines before they ship",
     ],
     pulse: [
-      { label: "Pick waves", value: "8 active", icon: ClipboardCheck },
+      { label: "Pick lists", value: "8 open", icon: ClipboardCheck },
       { label: "Mis-pick risk", value: "Low", icon: Radar },
       { label: "Gate queue", value: "11 orders", icon: ScanLine },
     ],
@@ -170,7 +170,7 @@ const moduleShowcases: Record<string, ModuleShowcase> = {
         { label: "Open returns", value: "7 RTO", progress: "34%" },
       ],
       rows: [
-        { code: "WV-1204", item: "North zone wave", context: "42 lines", status: "Picking", tone: "blue" },
+        { code: "PL-1204", item: "North zone pick list", context: "42 lines", status: "Picking", tone: "blue" },
         { code: "PK-8810", item: "Priority dispatch", context: "Gate 02", status: "Pack check", tone: "amber" },
         { code: "RT-3391", item: "Return intake", context: "Reason pending", status: "Hold", tone: "red" },
       ],

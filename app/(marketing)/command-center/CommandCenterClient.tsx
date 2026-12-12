@@ -35,6 +35,7 @@ const CHANNEL_CARDS = [
       "Zovi sends a Daily Hustle List: a ranked daily plan from receivables, stuck orders, quiet customers, and stock risk.",
       "Reply DONE or SKIP; impact is re-measured from the same records the next day.",
       "Leak alerts for below-cost sales, large discounts, and credit to overdue accounts.",
+      "Needs the WhatsApp Business Cloud API; messages outside the 24-hour window use approved Meta templates.",
     ],
   },
   {

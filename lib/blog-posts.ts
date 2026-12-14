@@ -21,6 +21,23 @@ export interface BlogPost {
 /** All published blog posts. Add new entries at the TOP of this array (newest first). */
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "fmcg-erp-software-2027",
+    title: "FMCG ERP Software: What Manufacturers and Distributors Need in 2027",
+    seoTitle: "FMCG ERP Software: What to Check in 2027",
+    subtitle: "Batches and expiry, multi-depot stock, credit control, production planning and GST: the features that matter for fast-moving goods.",
+    excerpt:
+      "The features FMCG manufacturers and distributors should check in an ERP: batches and expiry, multi-depot stock, credit control, production planning and GST.",
+    date: "2026-12-14",
+    readingTime: "6 min read",
+    category: "Industry",
+    tags: ["fmcg erp software", "fmcg software", "fmcg manufacturing software", "fmcg distribution software"],
+    coverImage: "/blog/covers/fmcg-erp-software-2027.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A depot stock card for mango drink cases listing three batches by expiry date with the earliest marked to pick first, beside a credit check card showing a dealer order on hold",
+  },
+  {
     slug: "inventory-software-small-business-buyers-guide",
     title: "Inventory Management Software for Small Business: 2027 Buyer's Guide",
     seoTitle: "Inventory Software for Small Business: Buyer's Guide",

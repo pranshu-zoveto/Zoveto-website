@@ -28,6 +28,7 @@ import GstErpSoftwareIndia2026 from "@/app/(marketing)/blog/_posts/gst-erp-softw
 import CostOfDisconnectedSoftwareIndiaSmb from "@/app/(marketing)/blog/_posts/cost-of-disconnected-software-india-smb";
 import CosmeticsFmcgManufacturingSoftware2026 from "@/app/(marketing)/blog/_posts/cosmetics-fmcg-manufacturing-software-2026";
 import CosmeticFormulationManagement from "@/app/(marketing)/blog/_posts/cosmetic-formulation-management";
+import FmcgErpSoftware2027 from "@/app/(marketing)/blog/_posts/fmcg-erp-software-2027";
 import ErpImplementation90DayPlan from "@/app/(marketing)/blog/_posts/erp-implementation-90-day-plan";
 import InventorySoftwareSmallBusinessBuyersGuide from "@/app/(marketing)/blog/_posts/inventory-software-small-business-buyers-guide";
 import prisma from "@/lib/db";
@@ -40,6 +41,7 @@ import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 /** Maps slug → the corresponding content component. Add every new post here. */
 const POST_CONTENT_MAP: Record<string, ComponentType> = {
   "cosmetic-formulation-management": CosmeticFormulationManagement,
+  "fmcg-erp-software-2027": FmcgErpSoftware2027,
   "erp-implementation-90-day-plan": ErpImplementation90DayPlan,
   "inventory-software-small-business-buyers-guide": InventorySoftwareSmallBusinessBuyersGuide,
   "cosmetics-fmcg-manufacturing-software-2026": CosmeticsFmcgManufacturingSoftware2026,
@@ -51,6 +53,23 @@ const POST_CONTENT_MAP: Record<string, ComponentType> = {
 };
 
 const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
+  "fmcg-erp-software-2027": [
+    {
+      question: "What is FMCG ERP software?",
+      answer:
+        "An ERP built around fast-moving goods: batches and expiry, multi-location stock, credit control, high-volume dispatch and, for manufacturers, production planning.",
+    },
+    {
+      question: "Do FMCG distributors need a separate distributor management system?",
+      answer:
+        "A DMS focuses on secondary sales and field teams. If you also need stock, purchase, dispatch and accounts on one record, an ERP covers more of the chain. Many businesses need both views from the same data.",
+    },
+    {
+      question: "Can one ERP handle both manufacturing and distribution?",
+      answer:
+        "Yes, if it covers production planning and multi-depot stock on the same record. Ask the vendor to show both flows in one demo.",
+    },
+  ],
   "erp-implementation-90-day-plan": [
     {
       question: "How long does ERP implementation take for a small business?",

@@ -49,7 +49,7 @@ export const MODULE_GUIDES: Record<string, GuideLink[]> = {
   hrms: [G.biometric, G.hr, G.smallBusiness, G.companyOs],
   helpdesk: [G.crm, G.ai, G.commandCenter],
   analytics: [G.commandCenter, G.companyOs, G.system, G.ai],
-  procurement: [G.ppic, G.indManufacturing, G.inventory, G.smallBusiness],
+  procurement: [G.ppic, G.reorder, G.indManufacturing, G.inventory, G.smallBusiness],
   export: [G.distributors, G.indDistribution, G.gst],
   import: [G.distributors, G.indDistribution, G.inventory],
   mro: [G.indManufacturing, G.ppic, G.commandCenter],
@@ -61,7 +61,7 @@ export const MODULE_GUIDES: Record<string, GuideLink[]> = {
 /** Guides shown on /industries/[slug]: the software and industry pages a buyer in that industry reads next. */
 export const INDUSTRY_GUIDES: Record<string, GuideLink[]> = {
   manufacturing: [G.ppic, G.inventory, G.indCosmetics, G.smallBusiness, G.hr],
-  distribution: [G.distributors, G.gst, G.warehouse, G.tallyAlt, G.indSpareParts],
+  distribution: [G.distributors, G.gst, G.warehouse, G.reorder, G.tallyAlt],
   "spare-parts-trading": [G.crm, G.inventory, G.distributors, G.indStone],
   warehousing: [G.warehouse, G.inventory, G.reorder, G.indDistribution],
   "stone-marble-tiles": [G.inventory, G.gst, G.crm, G.indDistribution, G.indSpareParts],
@@ -78,6 +78,7 @@ const ARTICLE_RULES: Rule[] = [
   { pattern: /\b(gst|e-invoic\w*|e-way)\b/g, links: [G.gst] },
   { pattern: /\b(warehouses?|godowns?|wms|bins?)\b/g, links: [G.warehouse] },
   { pattern: /\b(inventory|stock|reorder)\b/g, links: [G.inventory] },
+  { pattern: /\b(reorder\w*|safety stock|stock-?outs?|lead times?)\b/g, links: [G.reorder] },
   { pattern: /\bdistribut\w*/g, links: [G.distributors, G.indDistribution] },
   { pattern: /\b(small business\w*|smbs?|smes?|msmes?)\b/g, links: [G.smallBusiness] },
   { pattern: /\b(payroll|attendance|hrms|employees?)\b/g, links: [G.hr] },

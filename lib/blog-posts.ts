@@ -21,6 +21,23 @@ export interface BlogPost {
 /** All published blog posts. Add new entries at the TOP of this array (newest first). */
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "production-planning-and-control-guide",
+    title: "Production Planning and Control (PPC): A Practical Guide",
+    seoTitle: "Production Planning and Control (PPC) Guide",
+    subtitle: "The steps, the documents, where PPC breaks in small plants, and a simple daily control routine.",
+    excerpt:
+      "What production planning and control means on a real shop floor: the steps, the documents, common failures, and how small plants run PPC without spreadsheets.",
+    date: "2026-12-15",
+    readingTime: "6 min read",
+    category: "Industry",
+    tags: ["production planning and control", "production planning software", "ppc process", "ppic"],
+    coverImage: "/blog/covers/production-planning-and-control-guide.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "An order tracker for 12,000 units showing nine stages from planning to dispatch, with the first five done, filling in progress and the rest waiting",
+  },
+  {
     slug: "fmcg-erp-software-2027",
     title: "FMCG ERP Software: What Manufacturers and Distributors Need in 2027",
     seoTitle: "FMCG ERP Software: What to Check in 2027",

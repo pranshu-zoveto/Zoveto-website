@@ -29,6 +29,7 @@ import CostOfDisconnectedSoftwareIndiaSmb from "@/app/(marketing)/blog/_posts/co
 import CosmeticsFmcgManufacturingSoftware2026 from "@/app/(marketing)/blog/_posts/cosmetics-fmcg-manufacturing-software-2026";
 import CosmeticFormulationManagement from "@/app/(marketing)/blog/_posts/cosmetic-formulation-management";
 import FmcgErpSoftware2027 from "@/app/(marketing)/blog/_posts/fmcg-erp-software-2027";
+import ProductionPlanningAndControlGuide from "@/app/(marketing)/blog/_posts/production-planning-and-control-guide";
 import ErpImplementation90DayPlan from "@/app/(marketing)/blog/_posts/erp-implementation-90-day-plan";
 import InventorySoftwareSmallBusinessBuyersGuide from "@/app/(marketing)/blog/_posts/inventory-software-small-business-buyers-guide";
 import prisma from "@/lib/db";
@@ -42,6 +43,7 @@ import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 const POST_CONTENT_MAP: Record<string, ComponentType> = {
   "cosmetic-formulation-management": CosmeticFormulationManagement,
   "fmcg-erp-software-2027": FmcgErpSoftware2027,
+  "production-planning-and-control-guide": ProductionPlanningAndControlGuide,
   "erp-implementation-90-day-plan": ErpImplementation90DayPlan,
   "inventory-software-small-business-buyers-guide": InventorySoftwareSmallBusinessBuyersGuide,
   "cosmetics-fmcg-manufacturing-software-2026": CosmeticsFmcgManufacturingSoftware2026,
@@ -53,6 +55,23 @@ const POST_CONTENT_MAP: Record<string, ComponentType> = {
 };
 
 const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
+  "production-planning-and-control-guide": [
+    {
+      question: "What is the difference between PPC and PPIC?",
+      answer:
+        "PPC covers planning and controlling production. PPIC adds inventory control explicitly, which matters when material shortages are the main reason plans fail.",
+    },
+    {
+      question: "What are the objectives of production planning and control?",
+      answer:
+        "Delivering on the promised date, using materials and capacity well, keeping stock low without stopping lines, and knowing the real cost of each batch.",
+    },
+    {
+      question: "Can a small plant run PPC in Excel?",
+      answer:
+        "For a few products, yes. It breaks when several orders share materials, because the sheet cannot see what another order has already reserved.",
+    },
+  ],
   "fmcg-erp-software-2027": [
     {
       question: "What is FMCG ERP software?",

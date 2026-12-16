@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { resolveCosApiBase, cosWebsiteContactHeaders } from "@/lib/cos-forward";
 import { readResponseJsonUnknown } from "@/lib/http-json";
 import { sendFormNotificationEmail } from "@/lib/server-mail";
+import prisma from "@/lib/db";
 
 type ContactPayload = {
   name?: string;
@@ -45,6 +46,21 @@ export async function POST(request: Request) {
       organization: company,
       painPoint: [message, "Source: website_contact", "Notify: info@zoveto.com"].join("\n\n").slice(0, 10000),
     };
+
+    // Save every contact request in the website leads table, so nothing depends on email alone.
+    try {
+      await prisma.lead.create({
+        data: {
+          name: name.slice(0, 200),
+          email,
+          company,
+          intent: `Contact form: ${message}`.slice(0, 10000),
+          referrer: request.headers.get("referer")?.slice(0, 500) || null,
+        },
+      });
+    } catch (err) {
+      console.error("[contact] lead save failed", err);
+    }
 
     const emailResult = await sendFormNotificationEmail({
       subject: `[Website] Contact request, ${company}`,

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildLeadSmtpPayload, LEAD_STAFF_INBOX } from "@/lib/lead-intake-mail";
+import { buildLeadSmtpPayload, LEAD_STAFF_INBOX, leadNotifyRecipients } from "@/lib/lead-intake-mail";
 
 describe("lead-intake-mail", () => {
   it("returns null without a valid email", () => {
@@ -35,5 +35,17 @@ describe("lead-intake-mail", () => {
 
   it("exports staff inbox constant for copy/docs parity", () => {
     assert.equal(LEAD_STAFF_INBOX, "info@zoveto.com");
+  });
+});
+
+describe("leadNotifyRecipients", () => {
+  it("copies admin@ by default so leads do not sit in one unmonitored inbox", () => {
+    assert.deepEqual(leadNotifyRecipients({} as unknown as NodeJS.ProcessEnv), ["info@zoveto.com", "admin@zoveto.com"]);
+  });
+  it("uses LEAD_NOTIFY_EMAILS when set, always keeping info@", () => {
+    assert.deepEqual(
+      leadNotifyRecipients({ LEAD_NOTIFY_EMAILS: "Sales@Zoveto.com, bad, info@zoveto.com" } as unknown as NodeJS.ProcessEnv),
+      ["info@zoveto.com", "sales@zoveto.com"],
+    );
   });
 });

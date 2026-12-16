@@ -5,6 +5,21 @@
 
 export const LEAD_STAFF_INBOX = "info@zoveto.com";
 
+/**
+ * Everyone who gets a copy of each website lead. info@ alone was not monitored, so
+ * admin@ is copied by default. Override with LEAD_NOTIFY_EMAILS (comma-separated) in Vercel.
+ */
+export const DEFAULT_LEAD_NOTIFY_RECIPIENTS = [LEAD_STAFF_INBOX, "admin@zoveto.com"] as const;
+
+export function leadNotifyRecipients(env: NodeJS.ProcessEnv = process.env): string[] {
+  const fromEnv = (env.LEAD_NOTIFY_EMAILS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s) => s.includes("@"));
+  const list = fromEnv.length ? [LEAD_STAFF_INBOX, ...fromEnv] : [...DEFAULT_LEAD_NOTIFY_RECIPIENTS];
+  return Array.from(new Set(list.map((s) => s.toLowerCase())));
+}
+
 export type LeadSmtpPayload = {
   replyTo: string;
   subject: string;

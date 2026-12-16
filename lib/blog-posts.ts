@@ -21,6 +21,23 @@ export interface BlogPost {
 /** All published blog posts. Add new entries at the TOP of this array (newest first). */
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "run-business-from-whatsapp",
+    title: "Running a Business from WhatsApp: What Owners Can Safely Do on Chat",
+    seoTitle: "Running a Business from WhatsApp, Safely",
+    subtitle: "Which tasks are safe to run on chat, which are not, and the safeguards that matter: verified numbers, roles and confirm-before-acting.",
+    excerpt:
+      "Which business tasks owners can safely run on WhatsApp, which they shouldn't, and the safeguards that matter: verified numbers, roles and confirm-before-acting.",
+    date: "2026-12-16",
+    readingTime: "5 min read",
+    category: "AI Ops",
+    tags: ["whatsapp business automation", "ai assistant for business", "erp on whatsapp", "zovi"],
+    coverImage: "/blog/covers/run-business-from-whatsapp.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A phone showing a chat with Zovi: an owner asks to have an order dispatched by 5 pm, Zovi shows the new task for confirmation, the owner replies YES and the task is assigned",
+  },
+  {
     slug: "production-planning-and-control-guide",
     title: "Production Planning and Control (PPC): A Practical Guide",
     seoTitle: "Production Planning and Control (PPC) Guide",

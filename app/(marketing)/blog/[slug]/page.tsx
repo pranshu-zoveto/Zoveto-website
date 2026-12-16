@@ -30,6 +30,7 @@ import CosmeticsFmcgManufacturingSoftware2026 from "@/app/(marketing)/blog/_post
 import CosmeticFormulationManagement from "@/app/(marketing)/blog/_posts/cosmetic-formulation-management";
 import FmcgErpSoftware2027 from "@/app/(marketing)/blog/_posts/fmcg-erp-software-2027";
 import ProductionPlanningAndControlGuide from "@/app/(marketing)/blog/_posts/production-planning-and-control-guide";
+import RunBusinessFromWhatsapp from "@/app/(marketing)/blog/_posts/run-business-from-whatsapp";
 import ErpImplementation90DayPlan from "@/app/(marketing)/blog/_posts/erp-implementation-90-day-plan";
 import InventorySoftwareSmallBusinessBuyersGuide from "@/app/(marketing)/blog/_posts/inventory-software-small-business-buyers-guide";
 import prisma from "@/lib/db";
@@ -44,6 +45,7 @@ const POST_CONTENT_MAP: Record<string, ComponentType> = {
   "cosmetic-formulation-management": CosmeticFormulationManagement,
   "fmcg-erp-software-2027": FmcgErpSoftware2027,
   "production-planning-and-control-guide": ProductionPlanningAndControlGuide,
+  "run-business-from-whatsapp": RunBusinessFromWhatsapp,
   "erp-implementation-90-day-plan": ErpImplementation90DayPlan,
   "inventory-software-small-business-buyers-guide": InventorySoftwareSmallBusinessBuyersGuide,
   "cosmetics-fmcg-manufacturing-software-2026": CosmeticsFmcgManufacturingSoftware2026,
@@ -55,6 +57,23 @@ const POST_CONTENT_MAP: Record<string, ComponentType> = {
 };
 
 const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
+  "run-business-from-whatsapp": [
+    {
+      question: "Is it safe to run business tasks on WhatsApp?",
+      answer:
+        "Questions and confirmed approvals are, when numbers come from your system, access is tied to verified people and roles, and every action leaves a record.",
+    },
+    {
+      question: "Can an AI assistant on WhatsApp make mistakes with numbers?",
+      answer:
+        "It can if the AI generates the figures. Choose a tool where figures come from your books and the AI only interprets the request.",
+    },
+    {
+      question: "Do my staff need the app?",
+      answer:
+        "Not for receiving tasks on Zoveto; they see them in Zoveto Tasks. Owners and managers use WhatsApp to ask and approve.",
+    },
+  ],
   "production-planning-and-control-guide": [
     {
       question: "What is the difference between PPC and PPIC?",

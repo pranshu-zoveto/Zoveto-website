@@ -25,7 +25,7 @@ export default function WhatIsCompanyOperatingSystem() {
         <strong>
           Tally for accounts, WhatsApp for orders, Excel for inventory, a separate CRM nobody updates,
         </strong>{" "}
-        and a payroll tool the HR person manages in isolation. Each of these tools does its job reasonably well. The
+        and a <a href="/hr-payroll-software-india">payroll tool</a> the HR person manages in isolation. Each of these tools does its job reasonably well. The
         problem is not any individual tool. The problem is what happens <strong>between</strong> them.
       </p>
 

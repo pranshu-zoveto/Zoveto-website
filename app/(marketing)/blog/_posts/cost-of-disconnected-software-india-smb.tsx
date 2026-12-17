@@ -324,7 +324,12 @@ export default function CostOfDisconnectedSoftwareIndiaSmb() {
             Resistance to change is the single biggest reason ERP implementations fail. The key is a
             phased approach: migrate one department at a time, keep the old system running in parallel
             for 4 to 6 weeks, and involve team leads in configuration decisions. This is not a
-            software problem. It&apos;s a change management problem that needs a plan.
+            software problem. It&apos;s a change management problem that needs a plan. If Tally is one of the systems
+            you are leaving, the{" "}
+            <Link href="/migrate-from-tally" className="font-medium text-blue underline-offset-4 hover:underline">
+              Tally migration guide
+            </Link>{" "}
+            covers cutover dates, opening balances and the parallel run.
           </p>
         </details>
       </div>

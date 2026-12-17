@@ -196,7 +196,7 @@ export default function TallyVsZovetoCloudErpIndia() {
               <td><span className="blog-badge blog-badge--yes">✅ Yes</span></td>
             </tr>
             <tr>
-              <td>HR &amp; payroll</td>
+              <td><a href="/hr-payroll-software-india">HR &amp; payroll</a></td>
               <td><span className="blog-badge blog-badge--warn">⚠️ Basic (add-on)</span></td>
               <td><span className="blog-badge blog-badge--yes">✅ Yes</span></td>
             </tr>
@@ -266,7 +266,9 @@ export default function TallyVsZovetoCloudErpIndia() {
         Zoveto prepares filing-ready GSTR-1 and GSTR-3B packs, and P&amp;L, balance sheet and
         cash flow from the ledger. Your CA files on the GST portal using these, and a one-way XML
         export can open the books in Tally if they prefer to work there. Many businesses run a parallel period (1 to 2
-        months) to validate data before fully switching.
+        months) to validate data before fully switching. For the step-by-step version (what to export, which cutover
+        date to pick and how to keep the invoice series clean), read the{" "}
+        <a href="/migrate-from-tally">guide to migrating from Tally to an ERP</a>.
       </p>
 
       <hr className="blog-rule" />
@@ -307,8 +309,8 @@ export default function TallyVsZovetoCloudErpIndia() {
           </summary>
           <p className="blog-faq__answer">
             Yes. Zoveto supports data migration from Tally, including customer ledgers, vendor
-            ledgers, stock masters, and opening balances. The migration process typically takes 2
-            to 5 business days depending on data volume.
+            ledgers, stock masters, and opening balances. How long it takes depends on data volume and
+            cleanliness; see the <a href="/migrate-from-tally">Tally migration guide</a> for the sequence.
           </p>
         </details>
         <details className="blog-faq__item">

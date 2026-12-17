@@ -247,37 +247,22 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
   },
 
   "/migrate-from-tally": {
-    metaTitle: "How to Migrate from Tally to ERP | Zoveto Guide",
+    metaTitle: "Migrate from Tally to ERP: Cutover Guide | Zoveto",
     metaDescription:
-      "Step-by-step guide to moving from Tally to an ERP in India: masters, opening balances, stock, GST setup, parallel run and cutover. Plan it with Zoveto.",
+      "Move from Tally to an ERP without breaking GST or the books: what to export, cutover date, opening balances, open bills, invoice series and parallel run.",
     h1: "How to migrate from Tally to an ERP",
     eyebrow: "Migration guide",
-    sections: [
-      {
-        h2: "A practical cutover sequence",
-        paragraphs: ["This is the order most teams follow when they move from Tally to Zoveto:"],
-        bullets: [
-          "Week 1: export and clean masters (items, customers, vendors, units, tax rates, branches).",
-          "Week 1–2: agree opening balances and opening stock by location with your CA.",
-          "Week 2: configure GSTINs, invoice series, e-invoice and e-way bill settings.",
-          "Week 2–3: run the first live workflow (often sales order to dispatch to invoice) in Zoveto while Tally stays the book of record.",
-          "Week 3–4: compare outputs, sign off, and make Zoveto the system of record from a clean period start.",
-        ],
-      },
-      {
-        h2: "What to keep in Tally",
-        paragraphs: [
-          "Historical vouchers rarely need to move. Keeping past years in Tally as a read-only archive is common and keeps the cutover small. The timeline above depends on data quality and scope; it is a planning guide, not a promise.",
-        ],
-      },
-    ],
-    faqs: [COMMON_FAQ_TRIAL],
+    // Content lives in the base entry in lib/seo-landings.ts (Dec 2026 content rewrite).
+    sections: [],
+    faqs: [],
     related: [
-      { href: "/tally-alternative-india", label: "Tally alternative" },
+      { href: "/tally-alternative-india", label: "Tally alternatives compared" },
       { href: "/compare/tally-vs-zoveto", label: "Tally vs Zoveto" },
+      { href: "/modules/finance", label: "Finance, GST packs and Tally export" },
+      { href: "/gst-billing-software-india", label: "GST billing software" },
+      { href: "/inventory-management-software-india", label: "Inventory management" },
       { href: "/implementation", label: "Implementation path" },
       { href: "/migrate-from-excel", label: "Migrate from Excel" },
-      { href: "/migrate-from-zoho", label: "Migrate from Zoho" },
     ],
   },
 
@@ -378,37 +363,20 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
   },
 
   "/hr-payroll-software-india": {
-    metaTitle: "HR & Payroll Software India (PF, ESI, TDS) | Zoveto",
+    metaTitle: "HR & Payroll Software for Factories in India | Zoveto",
     metaDescription:
-      "HR and payroll for Indian SMEs: attendance, leave approvals, PF, ESI, PT and TDS calculation, and salary slips by email or WhatsApp. Part of Zoveto.",
-    h1: "HR and payroll software for Indian SMEs",
+      "Payroll from biometric attendance for Indian plants, warehouses and shops: shift rules, late marks, overtime, leave, PF, ESI and TDS, and payslips.",
+    h1: "HR and payroll software for Indian factories, warehouses and shops",
     eyebrow: "HR & payroll",
-    sections: [
-      {
-        h2: "What Zoveto's HR and payroll covers",
-        paragraphs: [
-          "Payroll in a growing business is usually a spreadsheet that one person rebuilds every month. Zoveto runs it from attendance and leave records instead.",
-        ],
-        bullets: [
-          "Attendance from biometric devices or mobile check-in.",
-          "Leave requests with approval workflows.",
-          "Payroll with PF, ESI, PT and TDS calculated automatically.",
-          "Salary slips delivered by email, SMS or WhatsApp.",
-          "Payroll postings flowing into finance, so salary cost appears in the P&L without re-entry.",
-        ],
-      },
-      {
-        h2: "Why HR belongs with operations",
-        paragraphs: [
-          "For warehouse and factory teams, attendance, shifts and productivity are operational data. Keeping HR in the same system as the warehouse and finance means wages, overtime and headcount sit next to the work they pay for.",
-        ],
-      },
-    ],
-    faqs: [COMMON_FAQ_TRIAL],
+    // Content lives in the base entry in lib/seo-landings.ts (Dec 2026 content rewrite).
+    sections: [],
+    faqs: [],
     related: [
+      { href: "/product/biometric-attendance", label: "Biometric attendance with payroll" },
       { href: "/modules/hrms", label: "HRMS module details" },
-      { href: "/erp-software-small-business-india", label: "ERP for small business" },
+      { href: "/pricing", label: "HRMS pricing" },
       { href: "/industries/manufacturing", label: "Manufacturing" },
+      { href: "/warehouse-management-system-india", label: "Warehouse management system" },
       { href: "/company-operating-system-india", label: "Company operating system" },
     ],
   },

@@ -792,63 +792,89 @@ const landings: SeoLanding[] = [
   {
     path: "/hr-payroll-software-india",
     breadcrumbName: "HR payroll",
-    metaTitle: "HR payroll software | Zoveto HRMS",
+    metaTitle: "HR & Payroll Software for Factories in India | Zoveto",
     metaDescription:
-      "HR payroll software for Indian SMBs: attendance, leave, payroll, PF, ESI, PT, TDS context, approvals, and salary slips in one connected system. Demo.",
-    h1: "HR payroll software for SMBs",
+      "Payroll from biometric attendance for Indian plants, warehouses and shops: shift rules, late marks, overtime, leave, PF, ESI and TDS, and payslips.",
+    h1: "HR and payroll software for Indian factories, warehouses and shops",
     directAnswer:
-      "SMB payroll needs attendance, leave, approvals, salary calculation, and compliance context to stay connected.\nZoveto HRMS links people operations with the wider operating system so payroll is not rebuilt from sheets.",
+      "Zoveto pays salary from the same attendance day HR approved: biometric punches, your shift and overtime rules, leave and corrections all sit on one record before the payroll run.\nPF, ESI and TDS are calculated in the run you approve, and payslips come out of it. Filing on government portals stays with you or your CA.",
     intro:
-      "HR payroll software for Indian SMBs should reduce monthly calculation pressure and give owners visibility without asking HR to rebuild attendance, leave, and salary data manually.",
+      "Payroll in an Indian plant, godown or showroom is rarely hard because of the salary formula. It is hard because the month's attendance arrives as a device export, a register and a stack of WhatsApp messages about late marks, half days and overtime. Zoveto HRMS is built for that kind of team: shift-based staff, biometric devices and an owner who wants wages to match the work done.",
     sections: [
       {
-        h2: "Payroll pain to solve first",
+        h2: "Where payroll actually breaks in a shift-based business",
         paragraphs: [
-          "Most payroll friction starts before payroll day: late attendance corrections, informal leave approvals, unclear employee masters, and salary inputs scattered across messages.",
+          "By the time HR opens the salary sheet, the mistakes have already happened: a missing out-punch nobody fixed, overtime approved on a call, a leave taken but never applied, a device that stopped syncing on a Tuesday. Each one becomes a month-end argument.",
+          "Zoveto moves that work into the month. Exceptions show up the day they happen, and payroll reads attendance that has already been reviewed and approved.",
         ],
+      },
+      {
+        h2: "How a payroll month runs in Zoveto",
+        paragraphs: [],
         bullets: [
-          "Attendance and leave data owned before payroll run.",
-          "PF, ESI, PT, and TDS context visible where relevant.",
-          "Approval trail for changes that affect salary.",
-          "Salary slips and employee communication handled consistently.",
+          "Punch: biometric devices push punches to the attendance desk, which shows who is in, who has left and who has not punched today. Punch imports land on the same desk.",
+          "Rules: your company settings decide working hours, late marks, weekly off, full, half and short days, lunch and when overtime starts. The shift assigned to each person drives their late and early marks.",
+          "Review: days with no leaving punch and bad punches go to a review queue, so HR fixes them during the month instead of guessing at payroll.",
+          "Approve: leave requests and overtime are approved against the same attendance day payroll pays from.",
+          "Run: salary is calculated from the approved month with PF, ESI and TDS, and payslips are produced from that run.",
         ],
       },
       {
-        h2: "How Zoveto fits",
+        h2: "Biometric devices and attendance safeguards",
         paragraphs: [
-          "Zoveto HRMS is part of a wider business operating stack, so people workflows can align with roles, approvals, cost visibility, and operational teams rather than sitting in a disconnected payroll file.",
+          "Zoveto works with devices that push punches to a cloud server, such as eSSL-style devices using the ADMS push method. Each device ID is linked to a person once, after someone confirms the match, so a punch is never guessed onto the wrong employee. Not every vendor is supported out of the box; confirm your model in the demo.",
+          "Two safeguards matter at payroll time. Old punches that sync late do not rewrite hand-entered attendance older than a week, and a clock that goes silent during working hours raises a review instead of quietly marking people absent.",
         ],
       },
       {
-        h2: "Implementation note",
+        h2: "Statutory deductions: what Zoveto does and what stays with your CA",
         paragraphs: [
-          "Compliance outcomes depend on correct masters, policies, and review by your finance or compliance partner. The software should make the process visible and repeatable.",
+          "PF, ESI and TDS are calculated inside the payroll run, so the deductions on a payslip follow from the salary structure and the approved attendance. Zoveto does not file returns or make statutory payments on government portals for you. Your HR, accounts team or CA still files, using figures from the run.",
+          "If you need a payroll provider that also files challans and returns, or you have state-specific items your current process depends on, raise them in the walkthrough and check them before you commit. It is better to know the boundary on day one than at the first deadline.",
+        ],
+      },
+      {
+        h2: "Why HR sits in the same system as operations",
+        paragraphs: [
+          "For a warehouse or factory, attendance, shifts and overtime are operating data, not just HR records. In Zoveto, HRMS is connected to finance and analytics, so salary cost sits next to the stock, orders and dispatch it pays for. Tasks and attendance also roll into people scorecards, so an owner can see who is present and what got done without asking for a report.",
+          "Staff who do not have a Zoveto login can still be paid once a salary structure exists for them, which suits floor and godown teams who will never open the software.",
+        ],
+      },
+      {
+        h2: "Who it is for, and who it is not for",
+        paragraphs: [
+          "A good fit: manufacturers, distributors, warehouses and multi-outlet traders with shift workers, biometric attendance, overtime and leave rules, especially if they also want inventory, sales or finance on the same record. HRMS can be bought as its own module or with the other Zoveto modules.",
+          "Probably not the right fit: an office-only team that just needs salary slips and filing, or a business that wants payroll fully outsourced including statutory payments. A standalone payroll service may be simpler there.",
         ],
       },
     ],
     faqs: [
       {
-        q: "Does Zoveto calculate statutory payroll automatically?",
-        a: "Zoveto is designed to support payroll calculations and compliance context, but configuration, employee masters, and policy review determine final correctness.",
+        q: "Can payroll be calculated directly from biometric attendance?",
+        a: "Yes. Payroll reads the approved attendance month, built from biometric punches, your shift and overtime rules, leave and corrections, so HR does not rebuild attendance in a spreadsheet.",
       },
       {
-        q: "Can attendance and leave feed payroll?",
-        a: "Yes, the goal is to reduce manual monthly reconstruction by tying attendance and leave records to the payroll workflow.",
+        q: "Does Zoveto file PF, ESI and TDS returns?",
+        a: "No. PF, ESI and TDS are calculated in the payroll run you approve. Filing and payment on government portals stays with your HR, accounts team or CA, using figures from that run.",
       },
       {
-        q: "Is HRMS included in every plan?",
-        a: "Public pricing lists HRMS in higher tiers. Review the current pricing page or discuss your employee count on a demo.",
+        q: "Can we set our own late, half-day and overtime rules?",
+        a: "Yes. Working hours, late marks, weekly off, full, half and short days, lunch and overtime start are company settings, and each person's shift drives their late and early marks.",
       },
       {
-        q: "Can employees receive salary slips digitally?",
-        a: "The people module is designed for structured employee communication, including salary slip delivery where configured for the account.",
+        q: "What happens when someone forgets to punch out?",
+        a: "The day appears in the list of days with no leaving punch, so HR can correct it during the month. Payroll then pays from the corrected, approved day.",
       },
       {
-        q: "Who should evaluate this page?",
-        a: "Owners, HR leads, and finance teams that currently run attendance, leave, and payroll through spreadsheets or disconnected tools.",
+        q: "Do floor and godown staff need a Zoveto login?",
+        a: "No. Staff without a login can be paid once a salary structure exists for them; their attendance comes from the biometric device.",
+      },
+      {
+        q: "Can we buy HR and payroll without the rest of Zoveto?",
+        a: "Yes. HRMS is sold as its own module and can be combined with inventory, CRM or finance later on the same record. See the pricing page, or book a walkthrough for a 15-day free trial if you qualify.",
       },
     ],
-    deepLink: { href: "/modules/hrms", label: "Explore HRMS capabilities" },
+    deepLink: { href: "/product/biometric-attendance", label: "See biometric attendance with payroll" },
   },
   {
     path: "/ai-business-automation-india",
@@ -1097,60 +1123,96 @@ const landings: SeoLanding[] = [
   {
     path: "/migrate-from-tally",
     breadcrumbName: "Migrate from Tally",
-    metaTitle: "Migrate from Tally to Zoveto | Guide",
+    metaTitle: "Migrate from Tally to ERP: Cutover Guide | Zoveto",
     metaDescription:
-      "Migration guide for Indian SMBs moving from Tally-led operations to Zoveto: masters, opening balances, inventory, billing, and rollout risk. Book a demo.",
-    h1: "Migrate from Tally to an operating system",
+      "Move from Tally to an ERP without breaking GST or the books: what to export, cutover date, opening balances, open bills, invoice series and parallel run.",
+    h1: "How to migrate from Tally to an ERP",
     directAnswer:
-      "Migrating from Tally should start with scope, not enthusiasm.\nZoveto migration planning focuses on masters, balances, inventory truth, billing continuity, and phased rollout risk.",
+      "Move masters, opening balances, open bills and opening stock as of one clean cutover date, and leave past vouchers in Tally as a read-only archive.\nDecide first whether Zoveto takes over only operations (orders, stock, dispatch) or the books as well, because that choice sets everything else.",
     intro:
-      "Migrating from Tally for Indian SMB teams is safest when finance and operations agree what moves, what stays archived, and which workflow goes live first.",
+      "This guide is for Indian distributors, traders and manufacturers whose books are in Tally but whose orders, stock and dispatch live in Excel and WhatsApp. It covers what to export, how to pick the cutover date, how to keep GST invoice numbering and opening balances clean, and how long to run both systems side by side.",
     sections: [
       {
-        h2: "Migration checklist",
+        h2: "First decide what is moving: operations, or operations and books",
         paragraphs: [
-          "A disciplined migration starts with masters, chart mapping, opening balances, inventory valuation, customer and vendor cleanup, and transaction history decisions.",
+          "Most migration plans go wrong because nobody agreed on the scope. There are two honest shapes, and both are common.",
+          "Operations first. Quotations, sales orders, stock by godown, picking, dispatch and collection follow-ups move to Zoveto. Tally, Busy or Marg stays the statutory ledger for now. This is the smaller move and suits teams where accounts is under control but everything before the invoice is not.",
+          "Full cutover. Zoveto also becomes the book of record: tax invoices, collections, vendor bills and the cashbook post to one ledger, and P&L, balance sheet, cash flow and GSTR-1/3B packs come from it. Past years stay in Tally. For your CA, Zoveto has a one-way XML export so the books can still be opened in Tally.",
+        ],
+      },
+      {
+        h2: "What to export from Tally, and what to leave there",
+        paragraphs: [
+          "Export the lists you will keep using and the balances on the cutover date, not the whole history. A typical export pack looks like this:",
         ],
         bullets: [
-          "Decide whether historical transactions migrate or remain archived.",
-          "Clean item, customer, vendor, branch, tax, and unit masters.",
-          "Validate opening stock and balances before go-live.",
-          "Run parallel checks before finance signs off.",
+          "Ledgers and groups, mapped to the chart of accounts you will use going forward (merge duplicates now, not after go-live).",
+          "Customer and supplier masters with GSTIN, state, billing and shipping addresses, credit terms and contact person.",
+          "Stock items with unit, alternate unit, HSN code, GST rate, batch and expiry where you track them, and godown.",
+          "Closing stock on the cutover date by item, godown and batch, with value, agreed with your CA.",
+          "Open receivables and payables bill by bill (invoice number, date, amount due), not one balance per party, so collection follow-ups and ageing work from day one.",
+          "Trial balance on the cutover date, used later to check that every ledger opened at the right figure.",
         ],
       },
       {
-        h2: "Recommended rollout",
+        h2: "Picking the cutover date",
         paragraphs: [
-          "Most teams should avoid a rushed big-bang move. Start with the workflow causing the most operational leakage, then phase finance cutover with clear controls.",
+          "Choose the first day of a month, and if the timing allows, the start of a financial year on 1 April. A month start keeps GSTR-1 and GSTR-3B for that period in one system, so your CA is not stitching two sources together for one return. A financial-year start is cleaner still, because the closing balances are already being finalised for audit.",
+          "Avoid cutting over in the middle of a heavy dispatch season or a GST return week. A quieter month gives the team time to learn the new screens on real orders.",
         ],
       },
       {
-        h2: "How Zoveto supports the move",
+        h2: "GST settings to recreate before the first invoice",
         paragraphs: [
-          "Zoveto onboarding is qualification-first. The migration plan should reflect your branch structure, SKU hygiene, tax setup, and operational readiness.",
+          "GST details are where small migration mistakes turn into notices months later. Before the first live invoice in Zoveto, check:",
+        ],
+        bullets: [
+          "Every GSTIN you bill from, with its state, so place of supply decides CGST/SGST or IGST correctly.",
+          "HSN codes and GST rates on each item, compared against your last few months of Tally invoices.",
+          "A new invoice series per GSTIN. Invoice numbers must stay unique within a financial year, so a mid-year switch needs a prefix that cannot clash with numbers already issued from Tally.",
+          "e-invoice and e-way bill settings, which Zoveto generates where a GSP is configured for your account.",
+          "Branch or depot transfers, which Zoveto can invoice for compliance without booking them as revenue.",
+        ],
+      },
+      {
+        h2: "Run both systems side by side, then sign off",
+        paragraphs: [
+          "For the first weeks, run real orders through Zoveto while the earlier system is still there to compare against. The check is simple: the same day's dispatches, invoices and stock movements should give the same totals in both. When they do, stop entering in Tally and make Zoveto the system for that workflow.",
+          "Finance signs off on a short list: opening trial balance matches, closing stock value matches, open bills by party match, invoice series and tax settings are right, and the first GSTR-1 pack looks like the Tally one would have. Keep Tally installed and read-only for history, audits and old queries.",
+        ],
+      },
+      {
+        h2: "Who should, and should not, move off Tally",
+        paragraphs: [
+          "Moving makes sense when the pain is around the books rather than inside them: stock that does not match between godowns, orders confirmed on WhatsApp and typed in later, dispatches nobody can trace, and collections that depend on one person's memory. Zoveto keeps sales, inventory, warehouse, GST billing and finance on one record, so the invoice comes from what actually shipped.",
+          "Stay on Tally if accounting is the only workload, you run from one location, and your team is fast and accurate in vouchers. In that case a migration adds risk without fixing anything. The walkthrough is the place to test this: bring one real order and see whether the gap is operational or not.",
         ],
       },
     ],
     faqs: [
       {
-        q: "Can all Tally history be migrated?",
-        a: "It depends on data quality, history depth, and the value of carrying every transaction forward. Often, clean masters and opening balances matter more than full history.",
+        q: "Can we keep Tally for accounts and move only operations to Zoveto?",
+        a: "Yes. Many teams start that way: orders, stock, dispatch and collections run in Zoveto while Tally, Busy or Marg stays the statutory books. You can move the books later from a clean month or financial-year start.",
       },
       {
-        q: "Should we switch everything at once?",
-        a: "Usually no. Phased rollout reduces risk, especially when inventory, billing, and finance teams need training.",
+        q: "Do we have to migrate all our old Tally vouchers?",
+        a: "Usually not. Move masters, opening balances, open bills and opening stock as of the cutover date, and keep past years in Tally as a read-only archive for audits and old queries.",
       },
       {
-        q: "What data should be cleaned first?",
-        a: "Item masters, customer and vendor masters, tax mappings, units, branch names, and duplicate ledgers should be reviewed before migration.",
+        q: "What is the best date to switch from Tally?",
+        a: "The first day of a month, ideally 1 April. That keeps each GST return period in one system and lines the opening balances up with figures your CA is already finalising.",
       },
       {
-        q: "Can Tally remain as archive?",
-        a: "Yes, many businesses keep prior accounting records archived while new workflows run in the new system after cutover.",
+        q: "How do GST invoice numbers work if we switch mid-year?",
+        a: "Invoice numbers must be unique within a financial year, so set up a new series per GSTIN with a prefix that cannot repeat any number already issued from Tally that year.",
       },
       {
-        q: "What should finance validate before go-live?",
-        a: "Opening balances, stock valuation, tax configuration, invoice numbering, and reporting expectations should be signed off before launch.",
+        q: "Can our CA still work in Tally after we move?",
+        a: "Yes. Zoveto prepares GSTR-1 and GSTR-3B packs and financial statements from its ledger, and has a one-way XML export so your CA can open the books in Tally if they prefer.",
+      },
+      {
+        q: "How do we plan our own migration with Zoveto?",
+        a: "Book a founder-led walkthrough with your Tally setup in mind: number of GSTINs, godowns, items and open bills. Qualified teams get a 15-day free trial, and onboarding is scoped to their data and sites.",
       },
     ],
     deepLink: { href: "/compare/tally-vs-zoveto", label: "Compare Tally and Zoveto" },

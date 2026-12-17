@@ -128,7 +128,8 @@ export default function InventorySoftwareSmallBusinessBuyersGuide() {
           <summary className="blog-faq__question">Can inventory software work with Tally?</summary>
           <p className="blog-faq__answer">
             Many teams keep Tally for books and run operations in another system. Ask how stock and invoices reach
-            your accounts and how often.
+            your accounts and how often. If you plan to move off Tally entirely, read{" "}
+            <Link href="/migrate-from-tally">how to migrate from Tally to an ERP</Link>.
           </p>
         </details>
       </div>

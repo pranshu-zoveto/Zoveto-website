@@ -264,7 +264,7 @@ const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
     {
       question: "Can I migrate my Tally data to Zoveto?",
       answer:
-        "Yes. Zoveto supports data migration from Tally, including customer ledgers, vendor ledgers, stock masters, and opening balances. The migration process typically takes 2 to 5 business days depending on data volume.",
+        "Yes. Zoveto supports data migration from Tally, including customer ledgers, vendor ledgers, stock masters, and opening balances. How long it takes depends on data volume and cleanliness.",
     },
     {
       question: "Will my CA be able to use Zoveto for GST filing?",

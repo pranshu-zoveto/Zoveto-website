@@ -186,7 +186,7 @@ export default function ZohoOneVsZovetoArchitecture() {
               </td>
             </tr>
             <tr>
-              <td>HR &amp; Payroll</td>
+              <td><a href="/hr-payroll-software-india">HR &amp; Payroll</a></td>
               <td>
                 <span className="blog-badge blog-badge--yes">✅ Yes (Zoho People, separate app)</span>
               </td>

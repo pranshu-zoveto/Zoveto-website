@@ -21,6 +21,40 @@ export interface BlogPost {
 /** All published blog posts. Add new entries at the TOP of this array (newest first). */
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "cosmetic-batch-records-what-to-capture",
+    title: "Batch Records for Cosmetics: What to Capture for Every Batch",
+    seoTitle: "Cosmetic Batch Records: What to Capture",
+    subtitle: "The formula version, lots, checks, QC and packing details every batch record needs, and where records usually break.",
+    excerpt:
+      "What a cosmetics batch record should hold, from formula version and raw material lots to QC release and packing, plus a simple routine that keeps records complete.",
+    date: "2026-12-19",
+    readingTime: "5 min read",
+    category: "Industry",
+    tags: ["cosmetic batch tracking", "batch manufacturing record cosmetics", "batch traceability", "cosmetics manufacturing"],
+    coverImage: "/blog/covers/cosmetic-batch-records-what-to-capture.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A batch record for a 200 kg face cream showing the approved formula version, raw material lots issued, signed in-process checks and units packed, next to a batch label with manufacturing and expiry dates",
+  },
+  {
+    slug: "spare-parts-inventory-management",
+    title: "Spare Parts Inventory: Part Numbers, Supersessions and Bins",
+    seoTitle: "Spare Parts Inventory Management Guide",
+    subtitle: "How parts dealers keep thousands of look-alike part numbers under control: numbering, supersessions, bins, pick checks and reorder rules.",
+    excerpt:
+      "How spare parts dealers and distributors keep look-alike part numbers under control: clean numbering, supersessions, bin locations, scan checks and reorder rules.",
+    date: "2026-12-18",
+    readingTime: "5 min read",
+    category: "Inventory",
+    tags: ["spare parts inventory management software", "auto parts inventory software", "parts interchange", "spare parts dealer software"],
+    coverImage: "/blog/covers/spare-parts-inventory-management.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A part search for 333/D7854A showing 42 in stock across two branches with bin locations, next to a bin label R04-S2-B11",
+  },
+  {
     slug: "run-business-from-whatsapp",
     title: "Running a Business from WhatsApp: What Owners Can Safely Do on Chat",
     seoTitle: "Running a Business from WhatsApp, Safely",

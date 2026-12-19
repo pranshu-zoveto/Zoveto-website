@@ -31,6 +31,8 @@ import CosmeticFormulationManagement from "@/app/(marketing)/blog/_posts/cosmeti
 import FmcgErpSoftware2027 from "@/app/(marketing)/blog/_posts/fmcg-erp-software-2027";
 import ProductionPlanningAndControlGuide from "@/app/(marketing)/blog/_posts/production-planning-and-control-guide";
 import RunBusinessFromWhatsapp from "@/app/(marketing)/blog/_posts/run-business-from-whatsapp";
+import SparePartsInventoryManagement from "@/app/(marketing)/blog/_posts/spare-parts-inventory-management";
+import CosmeticBatchRecordsWhatToCapture from "@/app/(marketing)/blog/_posts/cosmetic-batch-records-what-to-capture";
 import ErpImplementation90DayPlan from "@/app/(marketing)/blog/_posts/erp-implementation-90-day-plan";
 import InventorySoftwareSmallBusinessBuyersGuide from "@/app/(marketing)/blog/_posts/inventory-software-small-business-buyers-guide";
 import prisma from "@/lib/db";
@@ -42,6 +44,8 @@ import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 /** Maps slug → the corresponding content component. Add every new post here. */
 const POST_CONTENT_MAP: Record<string, ComponentType> = {
+  "cosmetic-batch-records-what-to-capture": CosmeticBatchRecordsWhatToCapture,
+  "spare-parts-inventory-management": SparePartsInventoryManagement,
   "cosmetic-formulation-management": CosmeticFormulationManagement,
   "fmcg-erp-software-2027": FmcgErpSoftware2027,
   "production-planning-and-control-guide": ProductionPlanningAndControlGuide,
@@ -57,6 +61,39 @@ const POST_CONTENT_MAP: Record<string, ComponentType> = {
 };
 
 const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
+  "cosmetic-batch-records-what-to-capture": [
+    {
+      question: "What is a batch manufacturing record in cosmetics?",
+      answer:
+        "The record of how one batch was made: the formula version, materials and lots used, process steps, checks, QC result and packing details, all against one batch number.",
+    },
+    {
+      question: "Can batch records be kept electronically?",
+      answer:
+        "Under the Cosmetics Rules as amended in July 2025, records may be kept in paper or electronic form. Confirm what your licensing authority expects.",
+    },
+    {
+      question: "What is batch traceability?",
+      answer:
+        "Being able to go from a batch number on a pack back to every raw material lot and step behind it, and forward to every customer who received it.",
+    },
+  ],
+  "spare-parts-inventory-management": [
+    {
+      question: "What is a part supersession?",
+      answer:
+        "When a manufacturer replaces one part number with another, the old number is superseded. Recording the link lets you find and sell the replacement.",
+    },
+    {
+      question: "How many bins do I need?",
+      answer: "One per item at minimum. Fast movers may need a pick bin and a reserve bin.",
+    },
+    {
+      question: "Do I need barcodes on every part?",
+      answer:
+        "Most branded parts already carry a barcode or part number label. Print your own only for parts without one.",
+    },
+  ],
   "run-business-from-whatsapp": [
     {
       question: "Is it safe to run business tasks on WhatsApp?",

@@ -5,7 +5,7 @@ import { COMPARE_PAGES } from "@/lib/compare-pages";
 import { TEAM_MEMBERS } from "@/lib/team";
 import { WHATSAPP_FLOAT_PHONE } from "@/lib/whatsapp-float";
 
-const LAST_UPDATED = "2026-12-13";
+const LAST_UPDATED = "2026-12-19";
 
 function oneLine(text: string): string {
   return text.replace(/\s+/g, " ").trim();
@@ -54,6 +54,7 @@ export function buildLlmsTxt(): string {
 - Country focus: ${f.countryFocus}
 - Built for: ${f.builtFor}
 - Phone / WhatsApp: ${phone}
+- Business hours: ${f.businessHours}
 - Email: ${f.contactEmail}
 - Security contact: ${f.securityEmail}
 - Last updated: ${LAST_UPDATED}
@@ -63,7 +64,7 @@ ${f.shortAnswer}
 
 ## Key facts
 - Product modules: ${f.modules.join(", ")}.
-- Trial: qualified teams get a 15-day free trial on the plan they choose. There is no free plan or free tier.
+- Trial: ${f.trial}
 - Pricing: plans are listed at ${site}/pricing; implementation is scoped after a discovery call.
 - Demo: founder-led walkthrough booked at ${site}/contact.
 - Zoveto has no official X account.

@@ -31,6 +31,7 @@ describe("llms.txt", () => {
     assert.match(txt, /\+91 92173 80146/);
     assert.match(txt, /15-day free trial/);
     assert.match(txt, /no free plan or free tier/i);
+    assert.match(txt, /Business hours: Monday to Friday, 10:00 AM to 7:00 PM IST/);
     assert.match(txt, /Pranshu Gupta, Founder/);
     assert.match(txt, /Gourvansh Raina, Co-founder/);
     assert.doesNotMatch(txt, /twitter\.com\/zoveto|x\.com\/zoveto/i);

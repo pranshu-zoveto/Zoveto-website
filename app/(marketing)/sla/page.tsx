@@ -212,7 +212,7 @@ export default function SlaPage() {
           </table>
         </div>
         <p className="mt-4">
-          <strong>Business hours</strong> means Monday to Friday, 10:00 AM to 6:00 PM India Standard Time, excluding
+          <strong>Business hours</strong> means Monday to Friday, 10:00 AM to 7:00 PM India Standard Time, excluding
           Indian public holidays, unless otherwise stated in an order form.
         </p>
       </section>

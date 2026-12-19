@@ -4,6 +4,8 @@ import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { Text } from "@/components/ui/Text";
 import { COMPANY_FACTS } from "@/lib/company-facts";
 import { canonicalUrl } from "@/lib/site";
+import { formatIndianPhone } from "@/lib/llms-txt";
+import { WHATSAPP_FLOAT_PHONE } from "@/lib/whatsapp-float";
 
 export const metadata: Metadata = {
   title: "Zoveto Company Facts: Founders, Product, Contact",
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
 
 export default function CompanyFactsPage() {
   const f = COMPANY_FACTS;
+  const phone = formatIndianPhone(WHATSAPP_FLOAT_PHONE);
 
   return (
     <main className="relative overflow-hidden bg-background pb-16 pt-24 md:pb-24 md:pt-40">
@@ -51,6 +54,7 @@ export default function CompanyFactsPage() {
                   ["Category", f.category],
                   ["Country focus", f.countryFocus],
                   ["Built for", f.builtFor],
+                  ["Free trial", f.trial],
                 ].map(([term, value]) => (
                   <div key={term} className="grid gap-1 px-5 py-4 sm:grid-cols-[10rem_1fr]">
                     <dt className="text-sm font-semibold text-foreground">{term}</dt>
@@ -81,6 +85,13 @@ export default function CompanyFactsPage() {
                 Contact
               </Text>
               <ul className="space-y-2 text-sm text-muted">
+                <li>
+                  Phone / WhatsApp:{" "}
+                  <a href={`tel:+${WHATSAPP_FLOAT_PHONE}`} className="font-medium text-blue hover:underline">
+                    {phone}
+                  </a>
+                </li>
+                <li>Business hours: {f.businessHours}</li>
                 <li>
                   General:{" "}
                   <a href={`mailto:${f.contactEmail}`} className="font-medium text-blue hover:underline">

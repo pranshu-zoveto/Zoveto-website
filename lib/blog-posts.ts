@@ -21,6 +21,23 @@ export interface BlogPost {
 /** All published blog posts. Add new entries at the TOP of this array (newest first). */
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "erp-implementation-checklist",
+    title: "ERP Implementation Checklist (Free Download)",
+    seoTitle: "ERP Implementation Checklist (Free PDF)",
+    subtitle: "Six phases, in order: decide the scope, clean master data, set up, rehearse with a real day, go live, and run the first 30 days.",
+    excerpt:
+      "A practical ERP implementation checklist for small businesses, from scope and master data to rehearsal, cut-over and the first 30 days. Free printable PDF, no sign-up.",
+    date: "2026-12-20",
+    readingTime: "5 min read",
+    category: "ERP Guide",
+    tags: ["erp implementation checklist", "erp implementation steps", "erp go-live checklist", "erp data migration"],
+    coverImage: "/blog/covers/erp-implementation-checklist.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "An ERP implementation checklist with six phases, four marked done and go-live next, beside a card showing a cut-over date of 1 April 2027",
+  },
+  {
     slug: "cosmetic-batch-records-what-to-capture",
     title: "Batch Records for Cosmetics: What to Capture for Every Batch",
     seoTitle: "Cosmetic Batch Records: What to Capture",

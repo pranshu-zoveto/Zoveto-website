@@ -33,6 +33,7 @@ import ProductionPlanningAndControlGuide from "@/app/(marketing)/blog/_posts/pro
 import RunBusinessFromWhatsapp from "@/app/(marketing)/blog/_posts/run-business-from-whatsapp";
 import SparePartsInventoryManagement from "@/app/(marketing)/blog/_posts/spare-parts-inventory-management";
 import CosmeticBatchRecordsWhatToCapture from "@/app/(marketing)/blog/_posts/cosmetic-batch-records-what-to-capture";
+import ErpImplementationChecklist from "@/app/(marketing)/blog/_posts/erp-implementation-checklist";
 import ErpImplementation90DayPlan from "@/app/(marketing)/blog/_posts/erp-implementation-90-day-plan";
 import InventorySoftwareSmallBusinessBuyersGuide from "@/app/(marketing)/blog/_posts/inventory-software-small-business-buyers-guide";
 import prisma from "@/lib/db";
@@ -44,6 +45,7 @@ import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 /** Maps slug → the corresponding content component. Add every new post here. */
 const POST_CONTENT_MAP: Record<string, ComponentType> = {
+  "erp-implementation-checklist": ErpImplementationChecklist,
   "cosmetic-batch-records-what-to-capture": CosmeticBatchRecordsWhatToCapture,
   "spare-parts-inventory-management": SparePartsInventoryManagement,
   "cosmetic-formulation-management": CosmeticFormulationManagement,
@@ -61,6 +63,23 @@ const POST_CONTENT_MAP: Record<string, ComponentType> = {
 };
 
 const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
+  "erp-implementation-checklist": [
+    {
+      question: "What should an ERP implementation checklist include?",
+      answer:
+        "The scope and owner, master data clean-up, system set-up (roles, numbering, tax, approvals), a rehearsal with real transactions, the cut-over steps, and a review routine for the first 30 days.",
+    },
+    {
+      question: "What is the cut-over date in ERP implementation?",
+      answer:
+        "The date from which all new transactions are entered only in the new system. Opening stock and balances are taken as of that date.",
+    },
+    {
+      question: "Should we run the old and new system in parallel?",
+      answer:
+        "For a day or a few days, as a rehearsal, yes. For weeks or months, no: it doubles the work and nobody trusts either set of numbers.",
+    },
+  ],
   "cosmetic-batch-records-what-to-capture": [
     {
       question: "What is a batch manufacturing record in cosmetics?",

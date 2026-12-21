@@ -1,25 +1,33 @@
 import type { Metadata } from "next";
 import { SystemScrollStory } from "@/components/system/SystemScrollStory";
+import { SystemOrderWalkthrough } from "@/components/system/SystemOrderWalkthrough";
+import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
+import { FAQPageSchema } from "@/components/seo/FAQPageSchema";
+import { SYSTEM_FAQS } from "@/lib/system-page";
 import { canonicalUrl } from "@/lib/site";
 
+const PATH = "/system";
+
 export const metadata: Metadata = {
-  title: "How the Zoveto Operating System Works",
+  title: "How an Integrated ERP Works, Order to Cash | Zoveto",
   description:
-    "How Zoveto connects sales, inventory, warehouse, finance and HR on one posted operating record, so every team works from the same numbers.",
-  alternates: { canonical: canonicalUrl("/system") },
-  keywords: [
-    "system overview",
-    "what is zoveto",
-    "ERP software",
-    "GST ERP",
-    "CRM software",
-    "pipeline management",
-    "AI business automation",
-    "AI ERP",
-    "AI CRM",
-  ],
+    "Follow one order through Zoveto: enquiry, quote, stock, purchase, dispatch, GST invoice, ledger and collection. What each team sees, and what it doesn't do.",
+  alternates: { canonical: canonicalUrl(PATH) },
 };
 
 export default function SystemPage() {
-  return <SystemScrollStory />;
+  return (
+    <>
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "How it works", path: PATH },
+        ]}
+      />
+      <FAQPageSchema faqs={SYSTEM_FAQS} url={canonicalUrl(PATH)} />
+      <SystemScrollStory>
+        <SystemOrderWalkthrough />
+      </SystemScrollStory>
+    </>
+  );
 }

@@ -40,10 +40,14 @@ export function industryCopyPlainText(data: Industry): string {
   const wf = data.workflow.map((w) => `${w.stage} ${w.before} ${w.after}`).join(" ");
   const rel = Object.values(data.moduleRelevance).join(" ");
   const faqText = data.faqs.map((f) => `${f.q} ${f.a}`).join(" ");
+  const depth = (data.depthSections ?? [])
+    .map((s) => [s.h2, ...s.paragraphs, ...(s.bullets ?? [])].join(" "))
+    .join(" ");
   return [
     data.headline,
     data.heroSub,
     data.directAnswer,
+    depth,
     faqText,
     pains,
     wf,
@@ -751,89 +755,113 @@ export const industries: IndustryWithIcon[] = [
     ],
   },
   {
-    // TODO: confirm if sample-to-order lead times, site-measurement quotes, lot/slab tracking, or breakage handling should be named as pain points. None are claimed as Zoveto capabilities on this page.
+    // Slab-by-slab records, site-measurement quotes, sq ft/box conversion and breakage handling are NOT confirmed product facts.
+    // Copy below says so plainly (fit section + FAQ). Lot/batch tracking comes from lib/modules.ts (inventory).
     slug: "stone-marble-tiles",
     name: "Stone, marble and tiles",
+    h1: "ERP software for marble, granite and tile traders",
     h1IndustryPhrase: "stone, marble, granite, and tiles trading",
     icon: BrickWall,
     headline: "Follow-ups, dues, and stock without WhatsApp as the ledger",
     heroSub:
-      "Dimension-stone dealers, tile distributors, and quarry-to-retail traders share the same operating gap: the contractor or dealer conversation lives on WhatsApp, the overdue rupee lives on a salesperson’s phone, and Tally only sees the bill after someone retypes it. Zoveto gives you a stone sales desk: My Day for today’s calls, lead pools, accounts, opportunities with open and overdue counts per salesperson, a lot catalogue to sell from, campaigns and collections, all with WhatsApp. Tally, Busy, or Marg can stay the books, and optional call logging connects your telephony.",
-    metaTitle: "Stone Trading ERP Software | Zoveto",
+      "A stone or tile business sells on trust and credit: an architect picks a marble in the yard, a contractor asks for the rate on WhatsApp, and the payment arrives weeks after the truck has left. Zoveto gives your team a stone sales desk for the selling side, and one stock, dispatch and GST record behind it. Tally, Busy or Marg can stay your books.",
+    metaTitle: "Marble, Granite & Tiles ERP Software | Zoveto",
     metaDescription:
-      "Run your entire stone, marble, granite, and tiles trading operations on one system. Inventory, orders, dispatch, and finance in one platform.",
+      "For marble, granite and tile traders: enquiries, yard stock, credit and dues on one system. Inventory, orders, dispatch, and finance with GST invoices.",
+    depthSections: [
+      {
+        h2: "The stone sales desk: what your team opens each morning",
+        paragraphs: [
+          "Stone and tile sales run on repeat conversations with the same architects, contractors, builders and dealers. The desk is built around that, rather than around a generic pipeline.",
+        ],
+        bullets: [
+          "My Day: today's calls and follow-ups for each salesperson.",
+          "Lead pools: enquiries nobody has picked up yet, visible to the whole team.",
+          "Accounts and opportunities: open and overdue counts per salesperson, so a manager sees who is stuck.",
+          "Lot catalogue: the lots your team can sell from, in one place.",
+          "Campaigns, insights and reports, plus optional call logging through Acefone.",
+        ],
+      },
+      {
+        h2: "Showroom, yard and godown on one stock record",
+        paragraphs: [
+          "The display piece is in the showroom, the material is in the yard, and part of it is already promised to another site. Zoveto keeps on-hand, reserved and in-transit quantities apart for each location. A confirmed order reserves stock, and a transfer between yard and showroom stays in transit until the other side receives it.",
+          "The quotation reads the same free quantity the warehouse shows, so a salesperson can answer a contractor without phoning the yard. Ageing by item and location shows which colours and sizes have stopped moving before you buy more of them.",
+        ],
+      },
+      {
+        h2: "GST on blocks, slabs and tiles",
+        paragraphs: [
+          "One stone business often sells goods under several HSN codes. Rough marble and granite blocks sit under 2515 and 2516, worked slabs and stone tiles under 6802, and ceramic or vitrified tiles under 6907. The rates are not all the same: GST on marble, travertine and granite blocks was cut from 12% to 5% on 22 September 2025, and that cut was for blocks, not for polished slabs. Ask your CA to confirm the code and rate for each item you sell.",
+          "In Zoveto the HSN code sits on the item master, and a dispatch line without a cost or an HSN is held before it ships. The tax invoice is raised for the quantity that left the yard. Where a GSP is configured, the e-invoice and e-way bill come from the same dispatch, so the truck is not waiting at the gate for someone to type them.",
+        ],
+      },
+      {
+        h2: "Imported marble: cost it before you price it",
+        paragraphs: [
+          "If you import blocks or slabs, the supplier's invoice is only part of what the material costs you. The import module keeps the shipment, bill of entry, freight and duty together, and the landed cost flows into stock value. Your price is then set against what the lot really cost, not against the supplier's rate. Zoveto does not replace your customs agent.",
+        ],
+      },
+      {
+        h2: "Who it fits, and who should look elsewhere",
+        paragraphs: [
+          "Zoveto fits marble and granite dealers, tile distributors and stone traders with a sales team, more than one stock location, and customers who buy on credit.",
+          "It is not a quarry or stone-processing system. We do not claim slab-by-slab records with individual dimensions, block-to-slab cutting yield, or automatic square foot to box conversion. If your business depends on those, ask for them by name in the demo, and compare us with software written for stone processors. If you run one counter and only need GST bills, a simple billing app will cost you less.",
+        ],
+      },
+    ],
     painPoints: [
       {
-        title: "Follow-ups trapped on WhatsApp",
+        title: "The rate was given on WhatsApp",
         description:
-          "Dealer, contractor, and architect threads never become a durable record. The next quote starts from memory, and Tally has no idea a promise was made.",
+          "Three weeks later the contractor quotes it back to you, and nobody else in the office can find what was promised or by whom.",
       },
       {
-        title: "Overdue rupees living on personal phones",
+        title: "The same material was promised twice",
         description:
-          "Someone already “followed up” in chat. Aging is not a shared queue, so collections cadence depends on who is in office, not on the ledger.",
+          "Two salespeople confirmed from memory. The yard finds out when the second truck arrives.",
       },
       {
-        title: "Sales quotes stock nobody can see",
+        title: "Dues sit in a salesperson's phone",
         description:
-          "Showroom, godown, and Tally disagree. The team confirms availability by calling the yard, then discovers the line was already promised elsewhere.",
+          "Everyone says they followed up. The overdue list, the promised date and the last call are in three different places.",
       },
       {
-        title: "Owner is the only person who knows the promises",
+        title: "Architect leads go cold",
         description:
-          "If you are not in the WhatsApp group, you cannot see what was committed, to whom, or when it was supposed to ship. The business pauses when you are travelling.",
+          "Projects take months to reach the flooring stage. If the person who took the enquiry leaves, the follow-up date leaves too.",
       },
       {
-        title: "Dispatch happened, Tally billed later",
+        title: "The truck left, the bill came later",
         description:
-          "Material leaves. The invoice is keyed days later from a note or a forwarded photo. Customer service and accounts argue about what actually moved.",
-      },
-      {
-        title: "Credit posture is an argument, not a rule",
-        description:
-          "Sales wants to release the next load. Finance has a different aging picture. Holds happen too late, or they block a good account because nobody shares one view.",
-      },
-      {
-        title: "Leads go cold in one salesperson’s list",
-        description:
-          "Architect and contractor leads sit with whoever took the call. When that person is busy or leaves, nobody else can see which leads are waiting.",
-      },
-      {
-        title: "Godown and showroom are two different businesses",
-        description:
-          "Transfers are phone calls. One location starves while another sits on slow stock, because there is no posted move the next salesperson can trust.",
+          "Accounts bill from a forwarded photo of the gate note, and the quantity is argued about when payment is due.",
       },
     ],
     workflow: [
       {
-        stage: "Enquiry and follow-up",
-        before: "WhatsApp-only threads with no durable history tied to the customer or the items they asked for.",
-        after: "CRM captures the enquiry and the next follow-up so the promise is visible next to the account, not only on one phone.",
+        stage: "Enquiry",
+        before: "A WhatsApp photo and a voice note on one phone.",
+        after: "A lead with the customer, the material asked for and the next call date.",
       },
       {
-        stage: "Today’s calls",
-        before: "Each salesperson keeps their own list; the owner asks in the group who called whom.",
-        after: "My Day lists today’s calls and follow-ups, lead pools hold unassigned leads, and managers see open and overdue opportunities per salesperson.",
+        stage: "Quote",
+        before: "Call the yard, guess the rate, confirm verbally.",
+        after: "Rate from the price list and free stock from the yard, on a written quotation.",
       },
       {
-        stage: "Quote against available stock",
-        before: "A call to the yard, a guess from last week’s sheet, then a verbal confirm that Tally never sees.",
-        after: "Live on-hand and reservations in the quoting flow so sales does not sell what the godown already promised.",
+        stage: "Order and credit",
+        before: "The load goes because the party is “good for it”.",
+        after: "Credit limit and overdue amount are visible before the order is confirmed.",
       },
       {
-        stage: "Order and credit check",
-        before: "Load goes out because the salesperson said the party is “good for it.”",
-        after: "Limits and overdue posture are visible at confirmation, so exceptions are explicit instead of accidental.",
+        stage: "Loading and dispatch",
+        before: "A gate register and a photo sent to accounts.",
+        after: "Pick, dispatch and the GST invoice come from the same quantity.",
       },
       {
-        stage: "Dispatch and invoice",
-        before: "Gate notes and delayed billing keyed into Tally from a forwarded photo.",
-        after: "Dispatch closure becomes the billing anchor. Tally remains the books; the operational record is no longer a second handwritten version.",
-      },
-      {
-        stage: "Collections",
-        before: "Random reminders depending on who remembers the chat.",
-        after: "Aging-driven tasks tied to the customer so follow-ups stay a system cadence, including the rupees already promised on WhatsApp.",
+        stage: "Collection",
+        before: "Whoever remembers makes the call.",
+        after: "Overdue invoices become tasks with an owner and a date.",
       },
     ],
     relevantModules: ["crm", "inventory", "finance", "analytics", "wms"],
@@ -846,74 +874,68 @@ export const industries: IndustryWithIcon[] = [
     },
     modulePlaybooks: [
       {
-        id: "command-center",
-        title: "Command Center",
-        href: "/modules/analytics",
-        body: "Stone and tiles leadership needs to see which dealer follow-ups went quiet, which invoices are overdue, and which godown lines sales is still quoting as available. Command Center reads posted CRM, inventory, dispatch, and collections activity so you can intervene while the thread is still warm, not after the contractor has already bought elsewhere. Because it sits on the same operational record your team already captured, it is not a second dashboard you have to reconcile with Tally at month end. Tally stays the books. This view is the follow-up and cash risk you cannot see in a voucher list.",
-      },
-      {
-        id: "operations",
-        title: "Operations",
-        href: "/modules/wms",
-        body: "Operations here is the path from a confirmed order to material leaving the yard: allocation, pick, gate evidence, and a dispatch record customer service can read. Zoveto issues that work from posted availability so “someone said it went” is no longer the status. You do not need a different product for stone versus tiles. You need the same execution queue other trading businesses run, pointed at this trade’s daily load. That is how dispatch and billing stop being two stories without asking you to throw Tally out.",
+        id: "crm",
+        title: "CRM",
+        href: "/modules/crm",
+        body: "Quotes, calls, meetings and follow-up dates stay on the account timeline for each architect, contractor and dealer, so the history does not leave with the salesperson.",
       },
       {
         id: "inventory",
         title: "Inventory",
         href: "/modules/inventory",
-        body: "Inventory for this trade is the stock picture sales quoted from: showroom, godown, in-transfer, reserved against an order. Zoveto posts those movements when they happen so a salesperson is not calling the yard to learn whether a line is actually there. This page does not claim lot, slab, or piece-level tracking. What it does claim is the same on-hand, reservation, and transfer discipline the rest of Zoveto already runs, so Tally and the floor are not two different counts by Thursday.",
+        body: "Stock by showroom, yard and godown, with lot and batch tracking. Tile buyers should test it with one design in two production lots, because a shade difference shows up only after laying.",
       },
       {
-        id: "crm",
-        title: "CRM",
-        href: "/modules/crm",
-        body: "CRM is where a WhatsApp enquiry becomes a follow-up you can still see next week. Zoveto keeps dealer, contractor, and repeat-buyer threads next to quotes and orders so the next person who picks up the account is not reconstructing the story from a personal chat. Faster quotation cycles come from fewer round trips to the yard and fewer “I thought you would follow up.” The wedge is visibility of promises on top of Tally, not a second set of books.",
+        id: "operations",
+        title: "Operations",
+        href: "/modules/wms",
+        body: "The yard works from a pick list for the order, records damage instead of adjusting it away, and closes the dispatch that accounts will bill.",
       },
       {
         id: "finance",
         title: "Finance",
         href: "/modules/finance",
-        body: "Finance for stone and tiles traders is credit at order time, GST invoices from what actually dispatched, and collections that are not a private WhatsApp habit. Zoveto ties overdue tasks to the customer ledger so the rupees the team already promised to collect are a queue, not a rumour. Statutory books can stay in Tally, Busy, or Marg. The operating gap is the follow-up and the aging that never made it into those books until it was already painful.",
+        body: "GST invoices, credit notes, customer ageing and GSTR-1 and GSTR-3B packs for your CA to file. If your CA works in Tally, a one-way XML export lets them open the books there.",
+      },
+      {
+        id: "command-center",
+        title: "Command Center",
+        href: "/command-center",
+        body: "For the owner who is at a site or a quarry: large dues, stuck orders and customers who have gone quiet, on the web or on WhatsApp through Zovi.",
       },
     ],
     systemFlowSteps: [
       {
-        title: "Enquiry captured off WhatsApp",
-        detail: "The contractor or dealer request becomes a CRM record with the items they asked for, not only a chat screenshot.",
+        title: "A contractor asks for granite for a lobby",
+        detail: "The enquiry goes into the lead pool and one salesperson takes it.",
       },
       {
-        title: "Quote against posted on-hand",
-        detail: "Availability and price rules come from the same inventory the yard will pick from, not last week’s sheet.",
+        title: "The quote checks the yard",
+        detail: "Free stock and the rate list are on the quotation screen. The next call is set for the day the contractor will decide.",
       },
       {
-        title: "Order confirmation reserves stock",
-        detail: "Reservation reduces double-promising the same physical line across salespeople and locations.",
+        title: "The order reserves the material",
+        detail: "Nobody else can sell it. An overdue balance on the account is seen now, not after loading.",
       },
       {
-        title: "Dispatch closes the operational record",
-        detail: "What left the gate is posted once. Customer service and finance read the same closure.",
+        title: "Half the order is loaded first",
+        detail: "The invoice covers only the quantity dispatched. The balance stays open on the same order.",
       },
       {
-        title: "Invoice from dispatch, books still in Tally",
-        detail: "Billing inherits quantities from posted execution. Tally, Busy, or Marg remain the statutory ledger you already trust.",
-      },
-      {
-        title: "Collections tasks from aging",
-        detail: "Follow-ups for overdue rupees become a system cadence tied to the customer, including promises already made on WhatsApp.",
+        title: "The payment is chased by date",
+        detail: "When the invoice falls overdue it becomes a task for a named person, and the owner sees it in the morning list.",
       },
     ],
     outcomes: [
-      "Fewer lost follow-ups when dealer and contractor threads sit in CRM instead of one person’s phone",
-      "Cleaner collections cadence when overdue rupees are a shared queue, not a private WhatsApp habit",
-      "Quotes that match godown reality because on-hand and reservations post before sales confirms",
-      "Less owner dependency when promises, stock, and dues are visible without sitting in every group chat",
+      "Any salesperson can answer a customer, because the last rate and promise are on the account",
+      "Material is promised once, because the first confirmed order reserves it",
+      "The invoice matches the truck, because both come from the dispatch",
+      "The owner can travel without losing sight of dues and stuck orders",
     ],
     proofPoints: [
-      "A stone sales desk in the product: My Day, leads, lead pools, accounts, opportunities, lot catalogue, campaigns, insights and reports.",
-      "A stone-only company gets the desk it needs, without unrelated modules such as export or POS crowding the menu.",
-      "The same CRM, collections, and inventory spine other Zoveto industry pages describe, written for stone, marble, granite, and tiles traders rather than as a new vertical product.",
-      "Tally, Busy, or Marg stay the books. Zoveto is the follow-up and overdue-rupee layer those books never see in time.",
-      "No fabricated trader counts or rupee savings. Fit is judged on whether daily posting of enquiries, stock, dispatch, and dues actually happens.",
+      "The stone sales desk is in the product today: My Day, leads, lead pools, accounts, opportunities, lot catalogue, campaigns, insights and reports.",
+      "A stone-only company sees the desk it needs, without unrelated modules crowding the menu.",
+      "Try it with your own items: qualified teams get a 15-day free trial. There is no free tier.",
     ],
     homepageFeatures: [
       "WhatsApp follow-ups in CRM",
@@ -922,35 +944,31 @@ export const industries: IndustryWithIcon[] = [
       "Tally stays the books",
     ],
     directAnswer:
-      "Stone, marble, granite, and tiles trades stall when dealer follow-ups and overdue rupees live on WhatsApp while Tally only sees the bill later.\nZoveto is a Company Operating System for CRM, collections, and inventory on one chain, so the yard and the books stop being two stories, without replacing Tally.",
+      "Marble, granite and tile traders need software that remembers what was promised, shows what is free in the yard, and chases what is overdue.\nZoveto puts enquiries, stock, dispatch, GST invoices and collections on one record, and your books can stay in Tally.",
     faqs: [
       {
-        q: "Does Zoveto replace Tally for stone and tiles traders?",
-        a: "No. Tally, Busy, or Marg can stay the statutory books. Zoveto is the WhatsApp-first follow-up, collections, and inventory layer those books do not give you: the promise, the overdue rupee, and the stock sales already quoted.",
+        q: "Does Zoveto track individual marble slabs?",
+        a: "Not as slab-by-slab records with their own dimensions; we do not claim that. Zoveto tracks stock by item, location, and lot or batch, and the stone sales desk has a lot catalogue to sell from. If you need each slab numbered and measured, raise it in the demo before you decide.",
       },
       {
-        q: "Do you track individual slabs, lots, or site-measurement quotes?",
-        a: "Those mechanics are not claimed on this page. What ships today is the same CRM, collections, and inventory model as other Zoveto trading verticals: follow-ups, on-hand, reservations, dispatch, and dues. If you need slab-level or site-measure workflows, bring that to a demo rather than assuming it from this landing.",
+        q: "Can it keep tile production lots and shades apart?",
+        a: "The inventory module tracks lots and batches, which is where a tile production lot belongs. Shade and grade rules differ from one distributor to the next, so bring one design with two lots to the demo and check the picking on screen.",
       },
       {
-        q: "Who is this page for inside the stone trade?",
-        a: "Dimension-stone dealers, tile distributors, and quarry-to-retail traders who already run Tally (or Busy/Marg) and still run sales and collections on WhatsApp. It is one general trade page, not a quarry-only or tiles-only product.",
+        q: "Do we have to leave Tally?",
+        a: "No. Tally, Busy or Marg can stay your statutory books while Zoveto runs enquiries, stock, dispatch and collections. For Tally there is a one-way XML export from Zoveto.",
       },
       {
-        q: "How does collections work if the team already chased the party on WhatsApp?",
-        a: "Aging-driven tasks sit on the customer, so “we followed up” is a system cadence you can see, not a claim on one phone. The rupee still posts in your books. The gap Zoveto closes is visibility and ownership of the chase.",
+        q: "Can one order be dispatched and billed in parts?",
+        a: "Yes. When dispatch is required, the tax invoice defaults to the quantity delivered and not yet invoiced, so a part load does not bill the whole order.",
       },
       {
-        q: "What is on the stone sales desk?",
-        a: "My Day for today’s calls, leads and lead pools, accounts, opportunities with open and overdue counts per salesperson, a lot catalogue to sell from, campaigns, insights and reports. The lot catalogue is a sales catalogue, not slab-by-slab warehouse tracking.",
+        q: "Does it work with WhatsApp and phone calls?",
+        a: "WhatsApp enquiries land in the same pipeline as other leads, and calls can be logged against the lead or account through Acefone. Other dialers are not claimed, so ask about yours.",
       },
       {
-        q: "Can calls be logged automatically?",
-        a: "Optionally. Zoveto can connect Acefone for call logging against the lead or account. Other dialers are not claimed; ask about yours in the demo.",
-      },
-      {
-        q: "How should a stone trader evaluate fit?",
-        a: "Bring a real WhatsApp thread, a stuck overdue, and how you currently confirm godown stock. If those three cannot sit on one record without replacing Tally, this is the wrong shape. If they can, book a demo with your locations and item list.",
+        q: "What should we bring to a demo?",
+        a: "Your item list with HSN codes, one real WhatsApp enquiry, one overdue account and your stock locations. If those four do not sit comfortably on one record, you will see it in the first call.",
       },
     ],
   },

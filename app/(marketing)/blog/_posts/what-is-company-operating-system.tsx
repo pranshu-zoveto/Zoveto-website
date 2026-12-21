@@ -243,7 +243,8 @@ export default function WhatIsCompanyOperatingSystem() {
       <p>
         Yes. Zoveto was built from day one on a unified data model, not assembled from acquired products or
         bolted-together modules. Every function (purchase, sales, inventory, warehousing, finance, CRM, and HR) shares
-        one data layer. <strong>There is no sync, no middleware, no integration tax.</strong>
+        one data layer. <strong>There is no sync, no middleware, no integration tax.</strong> To see it in practice,
+        follow <a href="/system">one order from enquiry to payment</a>.
       </p>
       <p>
         It is also built specifically for the local market: GST-native (e-invoicing, IRN, GSTR), designed for

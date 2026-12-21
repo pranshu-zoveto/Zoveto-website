@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 
 const SystemVisualCanvas = dynamic(
   () => import("@/components/system/SystemVisualCanvas").then((mod) => mod.SystemVisualCanvas),
@@ -24,7 +24,6 @@ type StorySection = {
   support?: string;
   answer: string;
   bullets: string[];
-  seoHint: string;
   variant: SectionVariant;
 };
 
@@ -32,7 +31,7 @@ const SECTIONS: StorySection[] = [
   {
     id: "zoveto-core",
     kicker: "System overview",
-    title: "Run your entire company on one system.",
+    title: "How Zoveto runs your company on one system",
     description:
       "Zoveto brings ERP, CRM, and AI into one operating layer, so teams work from the same posted records.",
     support: "Replace exports and status chasing with shared operational context.",
@@ -43,7 +42,6 @@ const SECTIONS: StorySection[] = [
       "Live context from lead to ledger",
       "More volume without another tool chain",
     ],
-    seoHint: "ERP + CRM + AI platform",
     variant: "core",
   },
   {
@@ -60,7 +58,6 @@ const SECTIONS: StorySection[] = [
       "No manual reconciliation across tools",
       "Operational status by record, owner, and exception",
     ],
-    seoHint: "ERP software, tax-ready ERP, inventory system",
     variant: "erp",
   },
   {
@@ -68,7 +65,7 @@ const SECTIONS: StorySection[] = [
     kicker: "Zoveto CRM",
     title: "Customer relationship system",
     description:
-      "Track leads, manage deals, and move customers through the pipeline-inside the same system where execution happens.",
+      "Track leads, manage deals, and move customers through the pipeline, inside the same system where execution happens.",
     support: "Most CRMs track work. Zoveto CRM helps you close it.",
     answer:
       "Zoveto CRM is pipeline management software that connects sales activity directly to operations and outcomes.",
@@ -78,7 +75,6 @@ const SECTIONS: StorySection[] = [
       "Sales connected directly to operations",
       "Faster follow-ups with workflow triggers",
     ],
-    seoHint: "CRM software, sales CRM, pipeline management",
     variant: "crm",
   },
   {
@@ -86,16 +82,15 @@ const SECTIONS: StorySection[] = [
     kicker: "Zoveto AI",
     title: "Intelligence layer",
     description:
-      "Automate decisions and surface insights using AI built directly into your business workflows-not as a separate tool.",
+      "Automate decisions and surface insights using AI built directly into your business workflows, not as a separate tool.",
     answer:
       "Zoveto AI delivers context-aware automation and insights from real business data across ERP and CRM workflows.",
     bullets: [
       "AI insights from real operational data",
       "Automation across sales and finance",
       "Context-aware recommendations",
-      "Improves as your data grows",
+      "A person confirms before anything changes",
     ],
-    seoHint: "AI business automation, AI ERP, AI CRM",
     variant: "ai",
   },
 ];
@@ -153,7 +148,6 @@ function StoryPanel({ section, headingLevel }: { section: StorySection; headingL
                   </li>
                 ))}
               </ul>
-              <p className="text-xs uppercase tracking-[0.18em] text-muted-2 pt-1">{section.seoHint}</p>
             </motion.article>
 
             <motion.div
@@ -173,7 +167,7 @@ function StoryPanel({ section, headingLevel }: { section: StorySection; headingL
   );
 }
 
-export function SystemScrollStory() {
+export function SystemScrollStory({ children }: { children?: ReactNode }) {
   return (
     <main className="bg-background">
       <div className="snap-y snap-proximity">
@@ -181,6 +175,7 @@ export function SystemScrollStory() {
           <StoryPanel key={section.id} section={section} headingLevel={index === 0 ? 1 : 2} />
         ))}
       </div>
+      {children}
     </main>
   );
 }

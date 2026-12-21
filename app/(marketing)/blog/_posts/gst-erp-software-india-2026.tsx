@@ -95,6 +95,14 @@ export default function GstErpSoftwareIndia2026() {
         Your ERP must auto-populate GSTR-1 from invoices raised during the period, with zero manual
         data entry.
       </p>
+      <p>
+        The HSN code matters most where one business sells goods in several forms. A stone trader, for
+        example, sells rough blocks, polished slabs and ceramic tiles under different codes; see{" "}
+        <Link href="/industries/stone-marble-tiles" className="font-medium text-blue underline-offset-4 hover:underline">
+          GST and stock for marble, granite and tile traders
+        </Link>
+        .
+      </p>
 
       <h3>3. GSTR-3B: Monthly Summary Return</h3>
       <p>

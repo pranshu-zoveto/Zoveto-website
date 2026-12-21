@@ -42,6 +42,11 @@ export default function ProductOSPage() {
             Zoveto is not an ERP skin. It is the operating record behind stock, orders, cash, payroll, reporting, and AI
             agents.
           </Text>
+          <p className="mt-5 text-sm">
+            <Link href="/system" className="font-semibold text-blue underline-offset-4 hover:underline">
+              See how one order moves through the system
+            </Link>
+          </p>
         </div>
 
         <FluidMarketingSection band={bandIndexForSection(0)} stackBase>

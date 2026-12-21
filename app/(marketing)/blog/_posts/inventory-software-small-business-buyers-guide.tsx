@@ -62,6 +62,12 @@ export default function InventorySoftwareSmallBusinessBuyersGuide() {
         </table>
       </div>
 
+      <p>
+        Some trades have a stock question of their own. A{" "}
+        <Link href="/industries/stone-marble-tiles">marble, granite or tile trader</Link>, for example, should ask how
+        lots are recorded before comparing anything else.
+      </p>
+
       <h2>Stand-alone app or part of an ERP?</h2>
       <p>
         A stand-alone inventory app is quick to start and fine when you have one location and simple goods. It becomes

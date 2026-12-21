@@ -60,11 +60,21 @@ export interface IndustryFaqItem {
   a: string;
 }
 
+export interface IndustryDepthSection {
+  h2: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
 export interface Industry {
   slug: string;
   name: string;
   /** Phrase inserted in the fixed hero H1 after “entire …” (e.g. “manufacturing”, “spare parts trading”). */
   h1IndustryPhrase: string;
+  /** Overrides the fixed hero H1 pattern when the page targets its own query. */
+  h1?: string;
+  /** Industry-specific long-form sections rendered right after the hero. */
+  depthSections?: IndustryDepthSection[];
   /** Legacy short hook; optional eyebrow or secondary line where useful */
   headline: string;
   heroSub: string;

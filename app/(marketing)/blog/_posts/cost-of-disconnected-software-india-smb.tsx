@@ -122,7 +122,11 @@ export default function CostOfDisconnectedSoftwareIndiaSmb() {
       </p>
       <p>
         <strong>What a connected system does</strong>: When every transaction flows through one
-        system, there is nothing to reconcile. The Tally-to-CRM-to-Excel handoff never happens because
+        system (here is{" "}
+        <Link href="/system" className="font-medium text-blue underline-offset-4 hover:underline">
+          how one order moves through an integrated ERP
+        </Link>
+        ), there is nothing to reconcile. The Tally-to-CRM-to-Excel handoff never happens because
         all three functions live in the same platform.
       </p>
 

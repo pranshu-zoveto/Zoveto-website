@@ -20,7 +20,7 @@ export function IndustryClient({ slug }: { slug: string }) {
   const data = getIndustryBySlug(slug);
   if (!data) return null;
 
-  const h1 = `Run your entire ${data.h1IndustryPhrase} operations on one system`;
+  const h1 = data.h1 ?? `Run your entire ${data.h1IndustryPhrase} operations on one system`;
 
   return (
     <article className="mx-auto max-w-4xl pb-28 lg:max-w-4xl lg:pb-10">
@@ -50,6 +50,28 @@ export function IndustryClient({ slug }: { slug: string }) {
       </header>
 
       {slug === "spare-parts-trading" ? <SparePartsPhase1Sections /> : null}
+
+      {data.depthSections?.map((section, idx) => (
+        <section key={section.h2} className="mb-12 md:mb-16" aria-labelledby={`industry-depth-${idx}`}>
+          <Text variant="heading-1" as="h2" id={`industry-depth-${idx}`} className="mb-5 text-xl text-foreground md:text-2xl">
+            {section.h2}
+          </Text>
+          <div className="max-w-3xl space-y-4">
+            {section.paragraphs.map((p) => (
+              <Text key={p} variant="body-base" className="text-pretty text-muted">
+                {p}
+              </Text>
+            ))}
+            {section.bullets ? (
+              <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted marker:text-blue md:text-base">
+                {section.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </section>
+      ))}
 
       <RevealOnScroll>
         <section className="mb-12 md:mb-16" aria-labelledby="pain-points-heading">

@@ -32,7 +32,7 @@ export const GUIDE_LINKS = {
   indDistribution: { href: "/industries/distribution", label: "Zoveto for distributors" },
   indWarehousing: { href: "/industries/warehousing", label: "Zoveto for warehousing" },
   indSpareParts: { href: "/industries/spare-parts-trading", label: "Zoveto for auto and spare parts traders" },
-  indStone: { href: "/industries/stone-marble-tiles", label: "Zoveto for stone, marble and tile traders" },
+  indStone: { href: "/industries/stone-marble-tiles", label: "ERP for marble, granite and tile traders" },
   indCosmetics: { href: "/industries/cosmetics-fmcg", label: "Zoveto for cosmetics and FMCG makers" },
   biometric: { href: "/product/biometric-attendance", label: "Biometric attendance with payroll" },
   whatsapp: { href: "/whatsapp", label: "Zovi: run the business from WhatsApp" },
@@ -44,7 +44,7 @@ const G = GUIDE_LINKS;
 export const MODULE_GUIDES: Record<string, GuideLink[]> = {
   inventory: [G.inventory, G.reorder, G.indDistribution, G.indStone, G.migrateExcel],
   wms: [G.warehouse, G.indWarehousing, G.inventory, G.reorder],
-  crm: [G.crm, G.distributors, G.indSpareParts, G.ai],
+  crm: [G.crm, G.distributors, G.indSpareParts, G.indStone, G.ai],
   finance: [G.gst, G.tallyAlt, G.migrateTally, G.smallBusiness],
   hrms: [G.biometric, G.hr, G.smallBusiness, G.companyOs],
   helpdesk: [G.crm, G.ai, G.commandCenter],
@@ -63,7 +63,7 @@ export const INDUSTRY_GUIDES: Record<string, GuideLink[]> = {
   manufacturing: [G.ppic, G.inventory, G.indCosmetics, G.smallBusiness, G.hr],
   distribution: [G.distributors, G.gst, G.warehouse, G.reorder, G.tallyAlt],
   "spare-parts-trading": [G.crm, G.inventory, G.distributors, G.indStone],
-  warehousing: [G.warehouse, G.inventory, G.reorder, G.indDistribution],
+  warehousing: [G.warehouse, G.inventory, G.reorder, G.indDistribution, G.indStone],
   "stone-marble-tiles": [G.inventory, G.gst, G.crm, G.indDistribution, G.indSpareParts],
   "cosmetics-fmcg": [G.ppic, G.indManufacturing, G.distributors, G.gst],
 };

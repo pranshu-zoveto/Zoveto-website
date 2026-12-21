@@ -125,7 +125,8 @@ export default function ErpImplementationChecklist() {
         Zoveto implementation is founder-led. It starts with a demo that maps your current tools, locations, team roles
         and the first loop worth fixing. The team then sets up the core modules, roles and masters needed for a useful
         pilot, gives you templates and review support for items, customers, stock and ledgers, and trains each team on
-        its daily views. Accounts can stay in Tally: Zoveto exports to it. If you are coming from spreadsheets or Tally,
+        its daily views. The <Link href="/system">order-to-cash walkthrough</Link> shows what each team does on the same
+        order. Accounts can stay in Tally: Zoveto exports to it. If you are coming from spreadsheets or Tally,
         see <Link href="/migrate-from-excel">moving from Excel</Link> and{" "}
         <Link href="/migrate-from-tally">moving from Tally</Link>.
       </p>

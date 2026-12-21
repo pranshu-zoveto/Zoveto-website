@@ -9,7 +9,7 @@ const INDUSTRY_LINK_LABELS: Record<string, string> = {
   distribution: "Distribution",
   "spare-parts-trading": "Spare parts trading",
   warehousing: "Warehousing",
-  "stone-marble-tiles": "Stone sales desk",
+  "stone-marble-tiles": "Marble, granite & tiles",
   "cosmetics-fmcg": "Cosmetics & FMCG",
 };
 

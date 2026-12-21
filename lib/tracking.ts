@@ -1,4 +1,5 @@
 import { getStoredUtm } from "@/lib/utm";
+import { maybeTrackMetaLead } from "@/lib/meta-pixel";
 
 export { GA4_KEY_EVENTS, GA4_KEY_EVENT_NAMES } from "@/lib/ga4-key-events";
 export type { Ga4KeyEventDefinition } from "@/lib/ga4-key-events";
@@ -112,6 +113,9 @@ export function trackEvent(eventName: string, params: TrackingParams = {}): void
   // is equivalent and never loses the event, loaded or not.
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(["event", eventName, safeParams]);
+
+  // 1b. Meta Pixel "Lead" for lead-form events (no-op without marketing consent).
+  maybeTrackMetaLead(eventName, safeParams);
 
   // 2. Internal (Prisma TrackingEvent) — production only unless explicitly enabled in dev
   if (!shouldPersistInternalTracking()) return;

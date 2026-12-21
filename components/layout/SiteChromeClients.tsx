@@ -14,6 +14,9 @@ const ConditionalAnalyticsLoader = dynamic(() =>
 const ConditionalGoogleAdsLoader = dynamic(() =>
   import("@/components/tracking/ConditionalGoogleAdsLoader").then((m) => m.ConditionalGoogleAdsLoader)
 );
+const ConditionalMetaPixelLoader = dynamic(() =>
+  import("@/components/tracking/ConditionalMetaPixelLoader").then((m) => m.ConditionalMetaPixelLoader)
+);
 const ConditionalGtmLoader = dynamic(() =>
   import("@/components/tracking/ConditionalGtmLoader").then((m) => m.ConditionalGtmLoader)
 );
@@ -57,6 +60,7 @@ export function SiteChromeClients() {
           <ConditionalGtmLoader />
           <ConditionalAnalyticsLoader />
           <ConditionalGoogleAdsLoader />
+          <ConditionalMetaPixelLoader />
           <ConditionalPostHogLoader />
           <ConditionalClarityLoader />
           <AnalyticsRouteTracker />

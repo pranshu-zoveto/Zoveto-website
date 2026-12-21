@@ -123,7 +123,7 @@ export default function PrivacyPage() {
             to understand aggregated traffic and UX diagnostics on our marketing site.
           </li>
           <li>
-            <strong>Advertising</strong>: where enabled and only if you consent to marketing cookies (Google Ads),
+            <strong>Advertising</strong>: where enabled and only if you consent to marketing cookies (Google Ads, Meta Pixel),
             to measure ad campaigns and conversions on our marketing site.
           </li>
           <li>

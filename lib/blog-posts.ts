@@ -21,6 +21,23 @@ export interface BlogPost {
 /** All published blog posts. Add new entries at the TOP of this array (newest first). */
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "fmcg-distribution-software-schemes-beats-claims",
+    title: "FMCG Distribution Software: Schemes, Beats and Claims",
+    seoTitle: "FMCG Distribution Software: Schemes and Beats",
+    subtitle: "How distributors connect beats, scheme rates and invoice lines so claims stop being a month-end reconstruction.",
+    excerpt:
+      "What FMCG distributors should check in distribution software: beat plans, orders checked against stock and credit, schemes applied at order time, van day close and claim-ready invoice lines.",
+    date: "2026-12-22",
+    readingTime: "5 min read",
+    category: "Industry",
+    tags: ["fmcg distribution software", "distributor management system", "scheme management", "beat planning", "van sales"],
+    coverImage: "/blog/covers/fmcg-distribution-software-schemes-beats-claims.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A scheme claim list for a 10+1 biscuit scheme with three invoices, outlets and free units, beside a card showing a Tuesday beat of 18 outlets with 11 visited",
+  },
+  {
     slug: "erp-implementation-checklist",
     title: "ERP Implementation Checklist (Free Download)",
     seoTitle: "ERP Implementation Checklist (Free PDF)",

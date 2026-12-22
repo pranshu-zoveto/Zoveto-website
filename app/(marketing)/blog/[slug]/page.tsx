@@ -34,6 +34,7 @@ import RunBusinessFromWhatsapp from "@/app/(marketing)/blog/_posts/run-business-
 import SparePartsInventoryManagement from "@/app/(marketing)/blog/_posts/spare-parts-inventory-management";
 import CosmeticBatchRecordsWhatToCapture from "@/app/(marketing)/blog/_posts/cosmetic-batch-records-what-to-capture";
 import ErpImplementationChecklist from "@/app/(marketing)/blog/_posts/erp-implementation-checklist";
+import FmcgDistributionSoftwareSchemesBeatsClaims from "@/app/(marketing)/blog/_posts/fmcg-distribution-software-schemes-beats-claims";
 import ErpImplementation90DayPlan from "@/app/(marketing)/blog/_posts/erp-implementation-90-day-plan";
 import InventorySoftwareSmallBusinessBuyersGuide from "@/app/(marketing)/blog/_posts/inventory-software-small-business-buyers-guide";
 import prisma from "@/lib/db";
@@ -45,6 +46,7 @@ import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 /** Maps slug → the corresponding content component. Add every new post here. */
 const POST_CONTENT_MAP: Record<string, ComponentType> = {
+  "fmcg-distribution-software-schemes-beats-claims": FmcgDistributionSoftwareSchemesBeatsClaims,
   "erp-implementation-checklist": ErpImplementationChecklist,
   "cosmetic-batch-records-what-to-capture": CosmeticBatchRecordsWhatToCapture,
   "spare-parts-inventory-management": SparePartsInventoryManagement,
@@ -63,6 +65,23 @@ const POST_CONTENT_MAP: Record<string, ComponentType> = {
 };
 
 const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
+  "fmcg-distribution-software-schemes-beats-claims": [
+    {
+      question: "What is a beat in FMCG distribution?",
+      answer:
+        "A fixed route of outlets that a salesperson visits on a set day of the week to take orders and collect payments.",
+    },
+    {
+      question: "What is a scheme claim?",
+      answer:
+        "When a brand runs a scheme, such as a discount or free goods, the distributor gives it to outlets and then claims the cost back from the brand, with proof of the qualifying sales.",
+    },
+    {
+      question: "Do I need a separate DMS for FMCG distribution?",
+      answer:
+        "Not if your ERP covers beats, orders, stock by depot, schemes on invoice lines and collections. A separate DMS makes sense when the brand requires its own system.",
+    },
+  ],
   "erp-implementation-checklist": [
     {
       question: "What should an ERP implementation checklist include?",

@@ -43,6 +43,8 @@ describe("sitemap buildSitemapEntries", () => {
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/gst-billing-software-india"));
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/tally-alternative-india"));
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/erp-software-distributors-india"));
+    assert.ok(entries.some((e) => e.url === "https://zoveto.com/erp-for-msme-distributors-india"));
+    assert.ok(entries.some((e) => e.url === "https://zoveto.com/order-to-cash-software-beside-tally"));
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/migrate-from-tally"));
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/migrate-from-zoho"));
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/migrate-from-excel"));

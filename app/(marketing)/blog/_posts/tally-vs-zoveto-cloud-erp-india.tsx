@@ -268,7 +268,8 @@ export default function TallyVsZovetoCloudErpIndia() {
         export can open the books in Tally if they prefer to work there. Many businesses run a parallel period (1 to 2
         months) to validate data before fully switching. For the step-by-step version (what to export, which cutover
         date to pick and how to keep the invoice series clean), read the{" "}
-        <a href="/migrate-from-tally">guide to migrating from Tally to an ERP</a>.
+        <a href="/migrate-from-tally">guide to migrating from Tally to an ERP</a>. If you want to keep Tally for the books and run the operational chain beside it, read{" "}
+        <a href="/order-to-cash-software-beside-tally">order to cash software beside Tally</a>.
       </p>
 
       <hr className="blog-rule" />

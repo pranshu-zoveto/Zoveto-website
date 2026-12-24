@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import type { Metadata } from "next";
-import { BRAND_CANONICAL_ORIGIN } from "@/lib/branding";
+import { canonicalUrl } from "@/lib/site";
 import { metadata as homeMetadata } from "@/app/(marketing)/page";
 import { metadata as pricingMetadata } from "@/app/(marketing)/pricing/page";
 import { metadata as contactMetadata } from "@/app/(marketing)/contact/page";
@@ -86,6 +86,8 @@ describe("metadata quality for key routes", () => {
     assert.ok(layoutSource.includes('canonical: "./"'), "root canonical must resolve to the current route");
     assert.ok(layoutSource.includes('url: "./"'), "root og:url must resolve to the current route");
     assert.ok(!layoutSource.includes("languages:"), "root must not point every page's hreflang at the homepage");
-    assert.equal(homeMetadata.alternates?.canonical, BRAND_CANONICAL_ORIGIN);
+    const homeSource = fs.readFileSync(path.join(process.cwd(), "app/(marketing)/page.tsx"), "utf8");
+    assert.ok(homeSource.includes('rel="canonical" href={canonicalUrl("/")}'), "homepage must emit sitemap-form canonical");
+    assert.equal(canonicalUrl("/"), "https://zoveto.com/");
   });
 });

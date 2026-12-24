@@ -403,7 +403,7 @@ export const COMPARE_PAGES: readonly ComparePage[] = [
       },
       {
         name: "Setup & onboarding",
-        zoveto: "Structured onboarding with Zoveto’s early-access process",
+        zoveto: "Structured onboarding with a founder-led walkthrough",
         competitor: "Often quicker for a skilled accountant to start vouchers; cross-team rollout still needs change management",
       },
       {

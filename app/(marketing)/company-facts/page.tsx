@@ -10,7 +10,7 @@ import { WHATSAPP_FLOAT_PHONE } from "@/lib/whatsapp-float";
 export const metadata: Metadata = {
   title: "Zoveto Company Facts: Founders, Product, Contact",
   description:
-    "Verified company facts for Zoveto Technologies: product category, modules, contact, and canonical pages for AI citation and entity clarity.",
+    "Verified company facts for ZOVETO TECHNOLOGIES LLP: product category, modules, contact, and canonical pages for AI citation and entity clarity.",
   alternates: { canonical: canonicalUrl("/company-facts") },
   robots: { index: true, follow: true },
 };
@@ -50,6 +50,9 @@ export default function CompanyFactsPage() {
                 {[
                   ["Company name", f.brand],
                   ["Legal name", f.legalName],
+                  ["LLPIN", f.llpin],
+                  ["Incorporated", f.incorporated],
+                  ["Registered office", f.registeredOffice],
                   ["Website", f.website],
                   ["Category", f.category],
                   ["Country focus", f.countryFocus],
@@ -130,23 +133,13 @@ export default function CompanyFactsPage() {
                 Verified profiles
               </Text>
               <ul className="space-y-2 text-sm">
-                <li>
-                  <a href={f.social.linkedin} className="text-blue hover:underline" rel="noopener noreferrer">
-                    LinkedIn
-                  </a>
-                </li>
-                {f.social.twitter ? (
-                  <li>
-                    <a href={f.social.twitter} className="text-blue hover:underline" rel="noopener noreferrer">
-                      X (Twitter)
+                {f.profiles.map((profile) => (
+                  <li key={profile.href}>
+                    <a href={profile.href} className="text-blue hover:underline" rel="noopener noreferrer">
+                      {profile.label}
                     </a>
                   </li>
-                ) : null}
-                <li>
-                  <a href={f.social.instagram} className="text-blue hover:underline" rel="noopener noreferrer">
-                    Instagram
-                  </a>
-                </li>
+                ))}
               </ul>
             </section>
           </div>

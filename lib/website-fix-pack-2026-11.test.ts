@@ -26,7 +26,8 @@ describe("website fix pack (28 Nov 2026) regressions", () => {
   });
 
   it("does not link the unofficial @zoveto X profile anywhere", () => {
-    assert.ok(!VERIFIED_SAME_AS.some((u) => /twitter\.com|x\.com/.test(u)));
+    assert.ok(VERIFIED_SAME_AS.includes("https://x.com/ZOVETOofficial"));
+    assert.ok(!VERIFIED_SAME_AS.some((u) => /(?:twitter|x)\.com\/zoveto\/?$/i.test(u)));
     assert.ok(!read("components/layout/Footer.tsx").includes("twitter.com/zoveto"));
     assert.ok(!read("app/layout.tsx").includes('"@zoveto"'));
     assert.ok(!/twitter\.com\/zoveto|X \(Twitter\)/.test(buildLlmsTxt()));

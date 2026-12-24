@@ -3,11 +3,18 @@
  * Keep titles distinct from /modules/* pages to limit cannibalization.
  */
 import { SEO_LANDING_DEPTH } from "@/lib/seo-landing-depth";
+import { ICP_LANDINGS } from "@/lib/seo-icp-landings";
 
 export type SeoLandingSection = {
   h2: string;
   paragraphs: string[];
   bullets?: string[];
+  /** Render bullets as a numbered list. */
+  ordered?: boolean;
+  table?: {
+    headers: string[];
+    rows: string[][];
+  };
 };
 
 export type SeoLandingFaq = { q: string; a: string };
@@ -31,6 +38,13 @@ export type SeoLanding = {
   eyebrow?: string;
   /** Related pages linked at the bottom (internal linking). */
   related?: { href: string; label: string }[];
+  /** Optional CTA pair. Defaults to Book a Demo + View pricing. */
+  ctas?: {
+    primary: { href: string; label: string };
+    secondary?: { href: string; label: string };
+  };
+  /** Extra JSON-LD nodes merged into a @graph with FAQ and breadcrumbs. */
+  extraJsonLd?: Record<string, unknown>[];
 };
 
 const landings: SeoLanding[] = [
@@ -1339,6 +1353,7 @@ const landings: SeoLanding[] = [
     ],
     deepLink: { href: "/product", label: "See the Zoveto product overview" },
   },
+  ...ICP_LANDINGS,
 ];
 
 // Merge depth content (keyword-targeted meta/H1, workflow sections, FAQs, related links).

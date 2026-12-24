@@ -1,9 +1,18 @@
 import { LEAD_STAFF_INBOX } from "@/lib/lead-intake-mail";
-import { LINKEDIN_COMPANY_URL_ENTITY, TWITTER_URL, INSTAGRAM_URL } from "@/lib/social";
+import {
+  LEGAL_ENTITY_INCORPORATED,
+  LEGAL_ENTITY_LLPIN,
+  LEGAL_ENTITY_NAME,
+  LEGAL_ENTITY_REGISTERED_OFFICE,
+} from "@/lib/legal-entity";
+import { INSTAGRAM_URL, LINKEDIN_COMPANY_URL_ENTITY, TWITTER_URL, VERIFIED_PROFILES } from "@/lib/social";
 
 export const COMPANY_FACTS = {
   brand: "Zoveto",
-  legalName: "Zoveto Technologies",
+  legalName: LEGAL_ENTITY_NAME,
+  llpin: LEGAL_ENTITY_LLPIN,
+  incorporated: LEGAL_ENTITY_INCORPORATED,
+  registeredOffice: LEGAL_ENTITY_REGISTERED_OFFICE,
   website: "https://zoveto.com",
   category: "Company Operating System / business operations software",
   countryFocus: "India",
@@ -42,4 +51,5 @@ export const COMPANY_FACTS = {
     twitter: TWITTER_URL,
     instagram: INSTAGRAM_URL,
   },
+  profiles: VERIFIED_PROFILES,
 } as const;

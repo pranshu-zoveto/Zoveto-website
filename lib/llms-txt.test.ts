@@ -10,7 +10,8 @@ import { PUBLIC_INDUSTRY_SLUGS } from "./industries";
 describe("llms.txt", () => {
   it("builds plain-text with brand, contact, and canonical pages", () => {
     const txt = buildLlmsTxt();
-    assert.match(txt, /Zoveto Technologies/);
+    assert.match(txt, /ZOVETO TECHNOLOGIES LLP/);
+    assert.match(txt, /ACY-6400/);
     assert.match(txt, /https:\/\/zoveto\.com/);
     assert.match(txt, /info@zoveto\.com/);
     assert.match(txt, /security@zoveto\.com/);
@@ -34,7 +35,8 @@ describe("llms.txt", () => {
     assert.match(txt, /Business hours: Monday to Friday, 10:00 AM to 7:00 PM IST/);
     assert.match(txt, /Pranshu Gupta, Founder/);
     assert.match(txt, /Gourvansh Raina, Co-founder/);
-    assert.doesNotMatch(txt, /twitter\.com\/zoveto|x\.com\/zoveto/i);
+    assert.match(txt, /https:\/\/x\.com\/ZOVETOofficial/);
+    assert.doesNotMatch(txt, /twitter\.com\/zoveto(?:\s|$)|x\.com\/zoveto(?:\s|$)/i);
     assert.doesNotMatch(txt, /generally available|89%|94%|₹\s?\d/i);
   });
 

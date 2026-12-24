@@ -265,9 +265,9 @@ export default function SignupClient({ preSelectedModule = null }: Props) {
       <div className="container mx-auto max-w-content px-4 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
           <section className="lg:pt-8">
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-2">Early access</p>
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-2">15-day free trial</p>
             <h1 className="max-w-xl text-balance text-[clamp(2.25rem,4.2vw,3.5rem)] font-semibold leading-[1.08] tracking-tight text-foreground">
-              Request early access to Zoveto
+              Start your 15-day free trial
             </h1>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-base">
               15 days free on the plan you choose. Add a payment method to activate your trial. Billing starts only

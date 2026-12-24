@@ -405,7 +405,7 @@ export default function AboutNarrativeClient() {
               href={EARLY_ACCESS_CTA_HREF}
               className="inline-flex min-h-[52px] items-center justify-center rounded-xl bg-blue px-8 text-sm font-semibold text-white shadow-[0_14px_36px_rgba(0,113,227,0.34)] transition-colors hover:bg-blue-hover"
             >
-              Request Early Access
+              Book a Demo
             </Link>
             <Link
               href="/contact"

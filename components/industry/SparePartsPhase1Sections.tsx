@@ -90,7 +90,7 @@ export function SparePartsPhase1Sections() {
 
       <div className="rounded-2xl border border-blue/25 bg-blue/[0.06] p-6 md:p-10">
         <Text variant="heading-1" as="h2" className="mb-4 text-xl text-foreground md:text-2xl">
-          Request early access
+          Book a Demo
         </Text>
         <Text variant="body-base" className="mb-6 max-w-2xl text-pretty text-muted">
           Start a 15-day trial on the plan that fits your spare parts operation. Qualified teams are reviewed before

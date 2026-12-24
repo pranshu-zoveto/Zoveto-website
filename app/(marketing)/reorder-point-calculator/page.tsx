@@ -92,7 +92,7 @@ export default function ReorderPointCalculatorPage() {
             </Link>{" "}
             or{" "}
             <Link href={EARLY_ACCESS_CTA_HREF} className="font-medium text-blue underline-offset-4 hover:underline">
-              request early access
+              book a demo
             </Link>
             .
           </p>

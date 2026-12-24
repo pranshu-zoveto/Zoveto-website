@@ -167,6 +167,13 @@ function Phase1InternalLinks({ slug }: { slug: string }) {
             Zoveto Company Operating System for SMB operations
           </Link>
         </li>
+        {slug === "tally-vs-zoveto" ? (
+          <li>
+            <Link href="/order-to-cash-software-beside-tally" className="font-medium text-blue underline-offset-4 hover:underline">
+              Order to cash software beside Tally
+            </Link>
+          </li>
+        ) : null}
       </ul>
     </section>
   );
@@ -266,7 +273,7 @@ function CompareDetailPagePhase1({ page, p1 }: { page: ComparePage; p1: Phase1Co
           aria-labelledby="phase1-cta-heading"
         >
           <Text variant="heading-1" as="h2" id="phase1-cta-heading" className="mb-4 text-xl text-foreground md:text-2xl">
-            Request early access
+            Book a Demo
           </Text>
           <Text variant="body-base" className="prose-justify mb-6 max-w-2xl text-pretty text-muted">
             Walk through quote-to-cash, inventory, and dispatch on one posted record with a Zoveto operator, not a
@@ -295,7 +302,7 @@ function CompareDetailPagePhase1({ page, p1 }: { page: ComparePage; p1: Phase1Co
       >
         <div className="pointer-events-auto rounded-2xl border border-border bg-card/95 p-5 shadow-lg backdrop-blur-sm">
           <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-2">High intent?</p>
-          <p className="mb-4 text-sm font-semibold text-foreground">Request early access</p>
+          <p className="mb-4 text-sm font-semibold text-foreground">Book a Demo</p>
           <div className="flex flex-col gap-2">
             <Link href={demoHref} className={cn(btnPrimary, "w-full justify-center text-center")}>
               {EARLY_ACCESS_CTA_LABEL}

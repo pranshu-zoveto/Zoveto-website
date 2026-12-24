@@ -2,7 +2,8 @@ import React from "react";
 import Link from "next/link";
 import FooterNewsletter from "@/components/layout/FooterNewsletter";
 import { INSTAGRAM_URL, LINKEDIN_COMPANY_URL, TWITTER_URL } from "@/lib/social";
-import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
+import { EARLY_ACCESS_CTA_HREF, EARLY_ACCESS_CTA_LABEL } from "@/lib/marketing-cta";
+import { LEGAL_ENTITY_LLPIN, LEGAL_ENTITY_NAME, LEGAL_ENTITY_REGISTERED_OFFICE } from "@/lib/legal-entity";
 import { cn } from "@/lib/utils";
 import { CONTACT_PHONE_TEL, getContactPhoneDisplay } from "@/lib/whatsapp-float";
 import { LEAD_STAFF_INBOX } from "@/lib/lead-intake-mail";
@@ -26,6 +27,7 @@ const LINK_COLS: { title: string; links: { label: string; href: string }[] }[] =
     links: [
       { label: "Company OS", href: "/company-operating-system-india" },
       { label: "Tally alternative", href: "/tally-alternative-india" },
+      { label: "Order to cash beside Tally", href: "/order-to-cash-software-beside-tally" },
       { label: "Manufacturing", href: "/industries/manufacturing" },
       { label: "Cosmetics & FMCG", href: "/industries/cosmetics-fmcg" },
       { label: "PPIC software", href: "/ppic-software" },
@@ -39,6 +41,7 @@ const LINK_COLS: { title: string; links: { label: string; href: string }[] }[] =
     title: "Software",
     links: [
       { label: "ERP for distributors", href: "/erp-software-distributors-india" },
+      { label: "ERP for MSME distributors", href: "/erp-for-msme-distributors-india" },
       { label: "Small business ERP", href: "/erp-software-small-business-india" },
       { label: "Inventory software", href: "/inventory-management-software-india" },
       { label: "Warehouse (WMS)", href: "/warehouse-management-system-india" },
@@ -67,7 +70,7 @@ const LINK_COLS: { title: string; links: { label: string; href: string }[] }[] =
       { label: "Team", href: "/team" },
       { label: "Careers", href: "/careers" },
       { label: "Security", href: "/security" },
-      { label: "Early access", href: EARLY_ACCESS_CTA_HREF },
+      { label: EARLY_ACCESS_CTA_LABEL, href: EARLY_ACCESS_CTA_HREF },
       { label: "LinkedIn", href: LINKEDIN_COMPANY_URL },
       { label: "Instagram", href: INSTAGRAM_URL },
       ...(TWITTER_URL ? [{ label: "X", href: TWITTER_URL }] : []),
@@ -141,7 +144,10 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-border/70 pt-5 text-[12px] text-muted md:flex-row md:items-center md:justify-between">
-          <p>© {year} Zoveto Technologies. All rights reserved.</p>
+          <p>
+            © {year} {LEGAL_ENTITY_NAME}. LLPIN {LEGAL_ENTITY_LLPIN}. Registered office: {LEGAL_ENTITY_REGISTERED_OFFICE}.
+            All rights reserved.
+          </p>
           <ul className="flex flex-wrap gap-x-4 gap-y-1.5" aria-label="Legal">
             {LEGAL_LINKS.map((link) => (
               <li key={link.href}>

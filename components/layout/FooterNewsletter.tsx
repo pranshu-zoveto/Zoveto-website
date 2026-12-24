@@ -40,7 +40,7 @@ export function FooterNewsletter({ inputId = "footer-newsletter-email", variant 
       });
       setStatus({
         kind: "success",
-        message: "You are in. We will send product updates and early-access invites.",
+        message: "You are in. We will send product updates.",
       });
     } catch (err) {
       const message = err instanceof Error ? err.message : "Subscription failed. Please try again.";
@@ -57,7 +57,7 @@ export function FooterNewsletter({ inputId = "footer-newsletter-email", variant 
       <FormToast
         open={status?.kind === "success"}
         title="Subscribed"
-        message="Your email was sent to info@zoveto.com. We will send product updates and early-access notes."
+        message="Your email was sent to info@zoveto.com. We will send product updates."
         onClose={() => setStatus(null)}
       />
       <FormToast
@@ -133,7 +133,7 @@ export function FooterNewsletter({ inputId = "footer-newsletter-email", variant 
                 : "text-muted-2"
         )}
       >
-        {status?.message ?? (isEditorial ? "Release notes and early-access invites. No spam." : "Product updates, release notes, and early-access invites. No spam.")}
+        {status?.message ?? (isEditorial ? "Release notes and product updates. No spam." : "Product updates and release notes. No spam.")}
       </p>
     </div>
   );

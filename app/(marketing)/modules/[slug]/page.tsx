@@ -184,7 +184,7 @@ export default async function ModuleDetailPage({
           <div className="flex flex-col sm:flex-row gap-4">
             <Link href={EARLY_ACCESS_CTA_HREF}>
               <Button variant="primary" size="lg" className="px-10 gap-2 min-h-[52px]">
-                Request early access <ArrowRight size={18} />
+                Book a Demo <ArrowRight size={18} />
               </Button>
             </Link>
           </div>

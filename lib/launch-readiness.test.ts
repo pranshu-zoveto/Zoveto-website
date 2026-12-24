@@ -137,7 +137,7 @@ describe("launch readiness static checks", () => {
   it("exposes compare navigation and zero-client implementation trust path", () => {
     const navbar = read("components/layout/Navbar.tsx");
     assert.ok(navbar.includes("/compare") && navbar.includes("Compare"), "navbar must link to compare hub");
-    assert.ok(navbar.includes("EARLY_ACCESS_CTA_LABEL"), "primary nav CTA should be early-access led");
+    assert.ok(navbar.includes("EARLY_ACCESS_CTA_LABEL"), "primary nav CTA should use the shared demo label");
 
     const implementation = read("app/(marketing)/implementation/page.tsx");
     assert.ok(implementation.includes("Founder-led implementation"), "implementation page needs clear positioning");
@@ -164,7 +164,7 @@ describe("launch readiness static checks", () => {
     }
 
     const pricing = read("lib/pricing-plans.ts");
-    assert.ok(pricing.includes("Request early access"), "paid pricing CTAs should be early-access led");
+    assert.ok(pricing.includes("Start 15-day free trial"), "paid pricing CTAs should offer the free trial");
     assert.ok(pricing.includes('ctaHref: "/signup"'), "paid tiers should route to signup");
   });
 

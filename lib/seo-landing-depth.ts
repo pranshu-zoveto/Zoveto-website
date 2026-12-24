@@ -76,6 +76,7 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/industries/spare-parts-trading", label: "Auto and spare parts trading" },
       { href: "/tally-alternative-india", label: "Tally alternative for traders" },
       { href: "/compare/tally-vs-zoveto", label: "Tally vs Zoveto" },
+      { href: "/erp-for-msme-distributors-india", label: "ERP for MSME distributors in India" },
     ],
   },
 
@@ -246,6 +247,7 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/blog/tally-vs-zoveto-cloud-erp-india", label: "Tally vs cloud ERP" },
       { href: "/gst-billing-software-india", label: "GST billing software" },
       { href: "/erp-software-distributors-india", label: "ERP for distributors" },
+      { href: "/order-to-cash-software-beside-tally", label: "Order to cash software beside Tally" },
     ],
   },
 
@@ -266,6 +268,7 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/inventory-management-software-india", label: "Inventory management" },
       { href: "/implementation", label: "Implementation path" },
       { href: "/migrate-from-excel", label: "Migrate from Excel" },
+      { href: "/order-to-cash-software-beside-tally", label: "Order to cash software beside Tally" },
     ],
   },
 

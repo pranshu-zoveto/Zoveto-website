@@ -280,6 +280,19 @@ export default function CostOfDisconnectedSoftwareIndiaSmb() {
         architecture that removes the seams between the tools your business runs on.
       </p>
       <p>
+        Read how{" "}
+        <Link href="/erp-for-msme-distributors-india" className="font-medium text-blue underline-offset-4 hover:underline">
+          ERP for MSME distributors in India
+        </Link>{" "}
+        and{" "}
+        <Link href="/order-to-cash-software-beside-tally" className="font-medium text-blue underline-offset-4 hover:underline">
+          order to cash software beside Tally
+        </Link>{" "}
+        keep those steps on one record. Start from{" "}
+        <Link href="/" className="font-medium text-blue underline-offset-4 hover:underline">
+          Zoveto
+        </Link>
+        , or{" "}
         <Link href="/contact" className="font-medium text-blue underline-offset-4 hover:underline">
           Talk to a Zoveto advisor
         </Link>{" "}

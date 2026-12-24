@@ -4,7 +4,7 @@ import Link from "next/link";
 import { LegalPageShell } from "@/components/legal/LegalPageShell";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Zoveto Technologies",
+  title: "Privacy Policy | Zoveto",
   description:
     "Zoveto Privacy Policy: how we collect, use, store, and protect personal and business data. GDPR and DPDP-aligned practices.",
   alternates: { canonical: canonicalUrl("/privacy") },
@@ -15,7 +15,7 @@ const GRIEVANCE_OFFICER = {
   name: "Gourvansh Raina",
   role: "Grievance Officer",
   email: "privacy@zoveto.com",
-  address: "Zoveto Technologies, India",
+  address: "ZOVETO TECHNOLOGIES LLP, 457A, Sector 15, Faridabad, Haryana 121007",
 } as const;
 
 export default function PrivacyPage() {
@@ -28,7 +28,7 @@ export default function PrivacyPage() {
       <section>
         <h2 id="controller">1. Who we are</h2>
         <p>
-          <strong>Zoveto Technologies</strong> (“Zoveto”, “we”, “us”) provides the Zoveto software
+          <strong>ZOVETO TECHNOLOGIES LLP</strong> (LLPIN ACY-6400, “Zoveto”, “we”, “us”) provides the Zoveto software
           platform and related services. This policy describes how we process personal and account-related information when
           you use our website and services.
         </p>
@@ -359,11 +359,15 @@ export default function PrivacyPage() {
       <section>
         <h2 id="contact">15. Contact</h2>
         <p>
-          <strong>Zoveto Technologies</strong>
+          <strong>ZOVETO TECHNOLOGIES LLP</strong>
+          <br />
+          LLPIN ACY-6400
+          <br />
+          Registered office: 457A, Sector 15, Faridabad, Haryana 121007
           <br />
           Privacy and data rights: <a href="mailto:privacy@zoveto.com">privacy@zoveto.com</a>
           <br />
-          Grievance Officer: {GRIEVANCE_OFFICER.name} —{" "}
+          Grievance Officer: {GRIEVANCE_OFFICER.name},{" "}
           <a href={`mailto:${GRIEVANCE_OFFICER.email}`}>{GRIEVANCE_OFFICER.email}</a>
           <br />
           Security and compliance requests: <a href="mailto:security@zoveto.com">security@zoveto.com</a>

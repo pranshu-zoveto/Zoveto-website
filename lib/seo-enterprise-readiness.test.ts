@@ -33,6 +33,10 @@ describe("enterprise seo/aeo readiness", () => {
       (payload["sameAs"] as string[]).some((item) => item.includes("linkedin.com")),
       "Expected verified LinkedIn in sameAs",
     );
+    assert.equal(payload["legalName"], "ZOVETO TECHNOLOGIES LLP");
+    assert.equal((payload["sameAs"] as string[]).length, 16);
+    assert.ok((payload["sameAs"] as string[]).includes("https://x.com/ZOVETOofficial"));
+    assert.ok((payload["sameAs"] as string[]).includes("https://startupbuffer.com/startup/zoveto"));
     assert.ok(payload["contactPoint"], "Expected contactPoint");
     assert.ok(payload["areaServed"], "Expected areaServed India");
     assert.ok(payload["knowsAbout"], "Expected knowsAbout topics");

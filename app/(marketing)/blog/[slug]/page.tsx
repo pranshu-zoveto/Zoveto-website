@@ -35,6 +35,8 @@ import SparePartsInventoryManagement from "@/app/(marketing)/blog/_posts/spare-p
 import CosmeticBatchRecordsWhatToCapture from "@/app/(marketing)/blog/_posts/cosmetic-batch-records-what-to-capture";
 import ErpImplementationChecklist from "@/app/(marketing)/blog/_posts/erp-implementation-checklist";
 import FmcgDistributionSoftwareSchemesBeatsClaims from "@/app/(marketing)/blog/_posts/fmcg-distribution-software-schemes-beats-claims";
+import ErpForMsmeDistributorsIndia from "@/app/(marketing)/blog/_posts/erp-for-msme-distributors-india";
+import OrderToCashSoftwareBesideTally from "@/app/(marketing)/blog/_posts/order-to-cash-software-beside-tally";
 import ErpImplementation90DayPlan from "@/app/(marketing)/blog/_posts/erp-implementation-90-day-plan";
 import InventorySoftwareSmallBusinessBuyersGuide from "@/app/(marketing)/blog/_posts/inventory-software-small-business-buyers-guide";
 import prisma from "@/lib/db";
@@ -46,6 +48,8 @@ import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 /** Maps slug → the corresponding content component. Add every new post here. */
 const POST_CONTENT_MAP: Record<string, ComponentType> = {
+  "order-to-cash-software-beside-tally": OrderToCashSoftwareBesideTally,
+  "erp-for-msme-distributors-india": ErpForMsmeDistributorsIndia,
   "fmcg-distribution-software-schemes-beats-claims": FmcgDistributionSoftwareSchemesBeatsClaims,
   "erp-implementation-checklist": ErpImplementationChecklist,
   "cosmetic-batch-records-what-to-capture": CosmeticBatchRecordsWhatToCapture,
@@ -65,6 +69,60 @@ const POST_CONTENT_MAP: Record<string, ComponentType> = {
 };
 
 const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
+  "order-to-cash-software-beside-tally": [
+    {
+      question: "What is order to cash?",
+      answer:
+        "Order to cash is the process from a customer's request to payment: quotation, sales order, stock allocation, picking, dispatch, invoice, receivable and collection.",
+    },
+    {
+      question: "Does Zoveto replace Tally?",
+      answer:
+        "Zoveto is not a like-for-like replacement of Tally for voucher-only accounting. It is aimed at inventory, warehouse execution, customer or dealer follow-up, and GST billing that follows what actually shipped.",
+    },
+    {
+      question: "Does Zoveto reserve stock when an order is confirmed?",
+      answer:
+        "Yes. A sales order can reserve inventory, and the warehouse can pick against that reservation, so the same units are not promised twice.",
+    },
+    {
+      question: "Does the GST invoice use the dispatched quantity?",
+      answer:
+        "Dispatch generates the GST invoice, and the e-invoice and e-way bill where a GSP is configured, from the goods that actually shipped. Zoveto prepares the documents; it does not file returns on the GST portal for you.",
+    },
+    {
+      question: "How do we see overdue receivables?",
+      answer:
+        "Receivables and overdue collections show up for finance and sales without a separate follow-up sheet, and alerts can flag overdue collections.",
+    },
+  ],
+  "erp-for-msme-distributors-india": [
+    {
+      question: "Is Zoveto an ERP for MSME distributors in India?",
+      answer:
+        "Yes. Zoveto is a Company Operating System for Indian manufacturers, distributors and traders. For distributors it connects sales orders, stock reservation, warehouse picking and dispatch, GST invoicing and receivables on one posted record.",
+    },
+    {
+      question: "Can we keep using Tally?",
+      answer:
+        "Zoveto is not a like-for-like replacement of Tally for voucher-only accounting. It is aimed at the operational work that usually sits in Excel and WhatsApp beside Tally: inventory, warehouse execution, dealer follow-up and GST billing that follows what actually shipped. Discuss your current Tally setup on the walkthrough so the fit is clear before rollout.",
+    },
+    {
+      question: "Does Zoveto handle stock across multiple godowns?",
+      answer:
+        "Yes. Zoveto keeps multi-site inventory with stock by location, and a sales order reserves stock at the right location. Your godown and branch structure is mapped during onboarding.",
+    },
+    {
+      question: "Does Zoveto generate e-invoices and e-way bills?",
+      answer:
+        "Yes, where a GSP is configured. GST invoices, e-invoices and e-way bills are generated from the goods that actually shipped. Zoveto prepares the documents; it does not file returns on the GST portal for you.",
+    },
+    {
+      question: "How do we try Zoveto?",
+      answer:
+        "Zoveto is generally available. Book a founder-led walkthrough of about 20 minutes. Qualified teams get a 15-day free trial on the plan they choose.",
+    },
+  ],
   "fmcg-distribution-software-schemes-beats-claims": [
     {
       question: "What is a beat in FMCG distribution?",

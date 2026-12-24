@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SystemFlowPage } from "@/components/operational-proof/SystemFlowPage";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
+import { FAQPageSchema } from "@/components/seo/FAQPageSchema";
 import { getAllProofSlugs, getProofBySlug } from "@/lib/operational-proof";
 import { canonicalUrl } from "@/lib/site";
 import { resolveSlugParams } from "@/lib/resolve-slug-params";
@@ -38,6 +39,9 @@ export default async function OperationalProofDetailPage({ params }: Props) {
           { name: proof.title, path: `/operational-proof/${proof.slug}` },
         ]}
       />
+      {proof.faqs?.length ? (
+        <FAQPageSchema faqs={proof.faqs} url={canonicalUrl(`/operational-proof/${proof.slug}`)} />
+      ) : null}
       <div className="container relative z-10 mx-auto max-w-content px-4 sm:px-6">
         <SystemFlowPage proof={proof} />
       </div>

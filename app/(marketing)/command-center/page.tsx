@@ -2,19 +2,21 @@ import React from "react";
 import { Metadata } from "next";
 import { CommandCenterClient } from "./CommandCenterClient";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
+import { FAQPageSchema } from "@/components/seo/FAQPageSchema";
+import { COMMAND_CENTER_FAQS } from "@/lib/command-center-page";
 import { canonicalUrl } from "@/lib/site";
 
 const PATH = "/command-center";
 
 export const metadata: Metadata = {
-  title: "Command Center for owners: web and WhatsApp | Zoveto",
+  title: "Owner Command Center: Business Dashboard | Zoveto",
   description:
-    "Owner Command Center for Indian SMEs: live stock, orders, receivables and cash on the web, with a daily to-do list and answers on WhatsApp.",
+    "Owner dashboard for Indian distributors and manufacturers: stuck orders, stock risk, receivables and cash from posted records, on web and WhatsApp.",
   alternates: { canonical: canonicalUrl(PATH) },
   openGraph: {
-    title: "Command Center | Zoveto",
+    title: "Owner Command Center | Zoveto",
     description:
-      "The Owner overview: connected surfaces, ops desk priorities, role views, and a client ROI board from executed work.",
+      "Stuck orders, stock risk, receivables and cash risk ranked into today's queue, on the web and on WhatsApp.",
     url: canonicalUrl(PATH),
     images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
@@ -36,6 +38,7 @@ export default function CommandCenterPage() {
           { name: "Command Center", path: PATH },
         ]}
       />
+      <FAQPageSchema faqs={COMMAND_CENTER_FAQS} url={canonicalUrl(PATH)} />
       <div className="container relative z-10 mx-auto max-w-content px-4 sm:px-6">
         <CommandCenterClient />
       </div>

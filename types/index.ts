@@ -130,4 +130,10 @@ export interface OperationalProof {
   redesignSteps: OperationalProofFlowStep[];
   insideZoveto: OperationalProofInsideZoveto[];
   impactMetrics: OperationalProofImpact[];
+  /** Optional long-form guide rendered under the flow (keeps the page unique and useful for its query). */
+  guide?: { h2: string; paragraphs: string[]; bullets?: string[] }[];
+  /** Visible FAQ; the detail route emits FAQPage JSON-LD from the same copy. */
+  faqs?: { q: string; a: string }[];
+  /** Contextual links to related modules, landings and posts. */
+  related?: { href: string; label: string }[];
 }

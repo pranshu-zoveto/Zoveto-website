@@ -96,6 +96,7 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/industries/manufacturing", label: "Inventory for manufacturers" },
       { href: "/migrate-from-tally", label: "Migrate from Tally" },
       { href: "/migrate-from-excel", label: "Move stock off Excel" },
+      { href: "/operational-proof/inventory-chaos", label: "Fixing stock mismatch between godown and system" },
     ],
   },
 
@@ -115,6 +116,8 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/erp-software-distributors-india", label: "ERP for distributors" },
       { href: "/gst-billing-software-india", label: "GST billing with e-way bill" },
       { href: "/vision", label: "Zoveto Vision for warehouses (early access)" },
+      { href: "/operational-proof/inventory-chaos", label: "Stock mismatch: causes and fixes" },
+      { href: "/command-center", label: "Command Center for owners" },
     ],
   },
 

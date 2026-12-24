@@ -8,6 +8,8 @@ import BackgroundComponents from "@/components/ui/background-components";
 import { FluidMarketingSection } from "@/components/layout/FluidMarketingSection";
 import { RevealOnScroll } from "@/components/layout/RevealOnScroll";
 import { bandIndexForSection } from "@/lib/marketing-bands";
+import { FaqAccordion } from "@/components/ui/FaqAccordion";
+import { COMMAND_CENTER_FAQS, COMMAND_CENTER_GUIDE, COMMAND_CENTER_RELATED } from "@/lib/command-center-page";
 
 const SCREENSHOT_SRC = "/screenshots/command-center.jpg";
 const SCREENSHOT_ALT =
@@ -81,10 +83,11 @@ export function CommandCenterClient() {
                 Command Center
               </p>
               <h1 className="mt-4 max-w-xl text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
-                Today&apos;s queue. Not a dashboard
+                Owner Command Center: today&apos;s queue, not a dashboard
               </h1>
               <p className="mt-5 max-w-full text-base leading-relaxed text-muted md:max-w-lg md:text-lg">
-                Approvals, cash risk, and next actions on one Owner screen. Switch role when the job changes.
+                Live stock, stuck orders, receivables and cash risk from your own posted records, ranked into what
+                needs a decision today. On the web, and on WhatsApp every morning. Switch role when the job changes.
               </p>
               <div className="mt-8">
                 <a
@@ -123,7 +126,8 @@ export function CommandCenterClient() {
                 What this screen actually surfaces
               </h2>
               <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-muted md:text-base">
-                This page describes the Owner overview already captured on the homepage. Claims stay inside that still.
+                The Owner overview below is the same screen shown on the homepage. Each item on it is a record your team
+                already posted, not a number typed into a report.
               </p>
             </div>
             <RevealOnScroll>
@@ -294,6 +298,56 @@ export function CommandCenterClient() {
         </section>
       </FluidMarketingSection>
 
+      <FluidMarketingSection band={bandIndexForSection(1)} overlapTop stackBase>
+        <article id="guide" className="scroll-mt-28 pt-8 md:pt-10" aria-label="How Command Center works">
+          <div className="container mx-auto max-w-content px-4 sm:px-6">
+            <div className="rounded-xl border border-border bg-card px-6 py-8 md:px-10 md:py-12">
+              <div className="mx-auto max-w-[72ch] space-y-10">
+                {COMMAND_CENTER_GUIDE.map((section) => (
+                  <section key={section.h2}>
+                    <h2 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">{section.h2}</h2>
+                    {section.paragraphs.map((para) => (
+                      <p key={para.slice(0, 48)} className="mt-4 text-base leading-7 text-muted">
+                        {para}
+                      </p>
+                    ))}
+                    {section.bullets?.length ? (
+                      <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-7 text-muted">
+                        {section.bullets.map((b) => (
+                          <li key={b.slice(0, 48)}>{b}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </section>
+                ))}
+
+                <nav aria-labelledby="cc-related-heading" className="rounded-xl border border-border bg-surface p-5 sm:p-6">
+                  <h2 id="cc-related-heading" className="mb-4 text-lg font-semibold text-foreground">
+                    Related pages
+                  </h2>
+                  <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                    {COMMAND_CENTER_RELATED.map((r) => (
+                      <li key={r.href}>
+                        <Link href={r.href} className="text-[15px] font-medium text-blue underline-offset-4 hover:underline">
+                          {r.label} →
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+
+                <section aria-labelledby="cc-faq-heading" className="space-y-6">
+                  <h2 id="cc-faq-heading" className="text-2xl font-semibold tracking-tight text-foreground">
+                    Frequently asked questions
+                  </h2>
+                  <FaqAccordion items={COMMAND_CENTER_FAQS} idPrefix="command-center" />
+                </section>
+              </div>
+            </div>
+          </div>
+        </article>
+      </FluidMarketingSection>
+
       <FluidMarketingSection band={bandIndexForSection(0)} overlapTop stackBase>
         <section className="pt-8 md:pt-10">
           <div className="container mx-auto max-w-content px-4 sm:px-6">
@@ -312,7 +366,7 @@ export function CommandCenterClient() {
                       {EARLY_ACCESS_CTA_LABEL}
                     </Button>
                   </Link>
-                  <Link href="/contact" className="sm:inline-flex">
+                  <Link href="/contact#demo" className="sm:inline-flex">
                     <Button variant="outline" size="lg" className="w-full sm:w-auto">
                       Talk to an expert
                     </Button>

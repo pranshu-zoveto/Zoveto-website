@@ -113,7 +113,8 @@ export default function SparePartsInventoryManagement() {
         stock when a quote becomes an order. Picking and packing are scan-backed, with mismatch checks before the carton
         leaves. Invoice lines come from the dispatch record the warehouse closed, credit limits are checked when the
         order is saved, and returns link back to the original dispatch. Enquiries and quotes keep the customer&apos;s
-        part history, so the next quote starts from facts.
+        part history, so the next quote starts from facts. If branch counts already disagree with the system, start
+        with the <Link href="/operational-proof/inventory-chaos">stock mismatch guide</Link> before you adjust anything.
       </p>
       <p>
         See <Link href="/industries/spare-parts-trading">spare parts trading</Link> or the{" "}

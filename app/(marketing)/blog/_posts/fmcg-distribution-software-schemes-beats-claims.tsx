@@ -94,7 +94,8 @@ export default function FmcgDistributionSoftwareSchemesBeatsClaims() {
         against free stock at the right depot or van location and against the outlet&apos;s credit before it is saved.
         Dispatch, GST invoices and collections sit on the same record, so every invoice line shows what was sold at what
         rate. That is the record your claim reconciliation needs. E-invoices and e-way bills are prepared where a GSP is
-        configured.
+        configured. Owners see stuck orders, overdue outlets and stock at risk each morning in the{" "}
+        <Link href="/command-center">owner Command Center</Link>, on the web or on WhatsApp.
       </p>
       <p>
         See the <Link href="/industries/distribution">distribution workflow</Link>, the{" "}

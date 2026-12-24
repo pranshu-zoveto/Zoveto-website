@@ -7,6 +7,7 @@ import type { OperationalProof } from "@/types";
 import { FluidMarketingSection } from "@/components/layout/FluidMarketingSection";
 import { bandIndexForSection } from "@/lib/marketing-bands";
 import { EARLY_ACCESS_CTA_HREF, EARLY_ACCESS_CTA_LABEL } from "@/lib/marketing-cta";
+import { FaqAccordion } from "@/components/ui/FaqAccordion";
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
 
@@ -265,6 +266,62 @@ export function SystemFlowPage({ proof }: { proof: OperationalProof }) {
           </div>
         </section>
       </FluidMarketingSection>
+
+      {proof.guide?.length || proof.faqs?.length || proof.related?.length ? (
+        <FluidMarketingSection band={bandIndexForSection(0)} overlapTop stackBase>
+          <article className="pt-6 md:pt-8" aria-label="Guide">
+            <div className="rounded-[1.75rem] border border-border bg-card p-7 md:p-10">
+              <div className="mx-auto max-w-[72ch] space-y-10">
+                {proof.guide?.map((section) => (
+                  <section key={section.h2}>
+                    <h2 className="text-2xl font-semibold tracking-[-0.03em] text-foreground md:text-3xl">
+                      {section.h2}
+                    </h2>
+                    {section.paragraphs.map((para) => (
+                      <p key={para.slice(0, 48)} className="mt-4 text-base leading-7 text-muted">
+                        {para}
+                      </p>
+                    ))}
+                    {section.bullets?.length ? (
+                      <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-7 text-muted">
+                        {section.bullets.map((b) => (
+                          <li key={b.slice(0, 48)}>{b}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </section>
+                ))}
+
+                {proof.related?.length ? (
+                  <nav aria-labelledby="proof-related-heading" className="rounded-2xl border border-border bg-surface-2 p-5 sm:p-6">
+                    <h2 id="proof-related-heading" className="mb-4 text-lg font-semibold text-foreground">
+                      Related pages
+                    </h2>
+                    <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                      {proof.related.map((r) => (
+                        <li key={r.href}>
+                          <Link href={r.href} className="text-[15px] font-medium text-blue underline-offset-4 hover:underline">
+                            {r.label} →
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                ) : null}
+
+                {proof.faqs?.length ? (
+                  <section aria-labelledby="proof-faq-heading" className="space-y-6">
+                    <h2 id="proof-faq-heading" className="text-2xl font-semibold tracking-[-0.03em] text-foreground">
+                      Frequently asked questions
+                    </h2>
+                    <FaqAccordion items={proof.faqs} idPrefix={`proof-${proof.slug}`} />
+                  </section>
+                ) : null}
+              </div>
+            </div>
+          </article>
+        </FluidMarketingSection>
+      ) : null}
 
       <FluidMarketingSection band={bandIndexForSection(4)} overlapTop stackBase>
         <section className="pt-6 md:pt-8">

@@ -26,6 +26,7 @@ export const GUIDE_LINKS = {
   companyOs: { href: "/company-operating-system-india", label: "What a company operating system is" },
   commandCenter: { href: "/command-center", label: "Command Center: exceptions across the business" },
   system: { href: "/system", label: "How Zoveto works end to end" },
+  stockMismatch: { href: "/operational-proof/inventory-chaos", label: "Stock mismatch: causes and fixes in the godown" },
   ppic: { href: "/ppic-software", label: "PPIC software for production planning" },
   reorder: { href: "/reorder-point-calculator", label: "Free reorder point calculator" },
   indManufacturing: { href: "/industries/manufacturing", label: "Zoveto for manufacturers" },
@@ -43,7 +44,7 @@ const G = GUIDE_LINKS;
 /** Guides shown on /modules/[slug]. 3-5 per module, most relevant first. */
 export const MODULE_GUIDES: Record<string, GuideLink[]> = {
   inventory: [G.inventory, G.reorder, G.indDistribution, G.indStone, G.migrateExcel],
-  wms: [G.warehouse, G.indWarehousing, G.inventory, G.reorder],
+  wms: [G.warehouse, G.stockMismatch, G.indWarehousing, G.inventory, G.reorder],
   crm: [G.crm, G.distributors, G.indSpareParts, G.indStone, G.ai],
   finance: [G.gst, G.tallyAlt, G.migrateTally, G.smallBusiness],
   hrms: [G.biometric, G.hr, G.smallBusiness, G.companyOs],
@@ -62,7 +63,7 @@ export const MODULE_GUIDES: Record<string, GuideLink[]> = {
 export const INDUSTRY_GUIDES: Record<string, GuideLink[]> = {
   manufacturing: [G.ppic, G.inventory, G.indCosmetics, G.smallBusiness, G.hr],
   distribution: [G.distributors, G.gst, G.warehouse, G.reorder, G.tallyAlt],
-  "spare-parts-trading": [G.crm, G.inventory, G.distributors, G.indStone],
+  "spare-parts-trading": [G.crm, G.inventory, G.distributors, G.stockMismatch, G.indStone],
   warehousing: [G.warehouse, G.inventory, G.reorder, G.indDistribution, G.indStone],
   "stone-marble-tiles": [G.inventory, G.gst, G.crm, G.indDistribution, G.indSpareParts],
   "cosmetics-fmcg": [G.ppic, G.indManufacturing, G.distributors, G.gst],
@@ -79,6 +80,8 @@ const ARTICLE_RULES: Rule[] = [
   { pattern: /\b(warehouses?|godowns?|wms|bins?)\b/g, links: [G.warehouse] },
   { pattern: /\b(inventory|stock|reorder)\b/g, links: [G.inventory] },
   { pattern: /\b(reorder\w*|safety stock|stock-?outs?|lead times?)\b/g, links: [G.reorder] },
+  { pattern: /\b(mismatch\w*|variances?|cycle counts?|physical counts?|stock-?takes?)\b/g, links: [G.stockMismatch] },
+  { pattern: /\b(owners?|dashboards?|receivables|daily hustle)\b/g, links: [G.commandCenter] },
   { pattern: /\bdistribut\w*/g, links: [G.distributors, G.indDistribution] },
   { pattern: /\b(small business\w*|smbs?|smes?|msmes?)\b/g, links: [G.smallBusiness] },
   { pattern: /\b(payroll|attendance|hrms|employees?)\b/g, links: [G.hr] },

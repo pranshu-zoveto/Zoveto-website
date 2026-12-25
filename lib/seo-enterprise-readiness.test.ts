@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { PAID_PLAN_PRICING } from "@/lib/pricing-display";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 import { COMPARE_PAGES } from "@/lib/compare-pages";
 import { buildSitemapEntries } from "@/lib/seo-sitemap";
@@ -38,19 +37,21 @@ describe("enterprise seo/aeo readiness", () => {
     assert.ok(payload["knowsAbout"], "Expected knowsAbout topics");
   });
 
-  it("includes Starter and Growth offers in SoftwareApplication schema", () => {
+  it("includes Operations Suite at ₹14,999 in SoftwareApplication schema", () => {
     const script = ProductSoftwareApplicationSchema();
     assert.ok(script?.props?.dangerouslySetInnerHTML?.__html, "SoftwareApplication schema should render JSON-LD");
     const payload = JSON.parse(script.props.dangerouslySetInnerHTML.__html) as Record<string, unknown>;
     assert.equal(payload["@type"], "SoftwareApplication");
-    const offers = payload["offers"] as Array<Record<string, string>>;
+    const offers = payload["offers"] as Array<Record<string, unknown>>;
     assert.ok(Array.isArray(offers) && offers.length >= 2, "Expected multiple offers");
     const names = offers.map((offer) => offer.name);
-    assert.ok(names.includes("Starter"), "Missing Starter offer");
-    assert.ok(names.includes("Growth"), "Missing Growth offer");
-    const starter = offers.find((o) => o.name === "Starter") as Record<string, unknown> | undefined;
-    assert.equal(starter?.price, String(PAID_PLAN_PRICING.starter.yearlyEffective));
-    const growth = offers.find((o) => o.name === "Growth") as Record<string, unknown> | undefined;
-    assert.equal(growth?.price, String(PAID_PLAN_PRICING.growth.yearlyEffective));
+    assert.ok(names.includes("Operations Suite"), "Missing Operations Suite offer");
+    assert.ok(!names.includes("Starter"), "Legacy Starter offer must not ship");
+    assert.ok(!names.includes("Growth"), "Legacy Growth offer must not ship");
+    const ops = offers.find((o) => o.name === "Operations Suite");
+    assert.equal(ops?.price, "14999");
+    const spec = ops?.priceSpecification as Record<string, unknown> | undefined;
+    assert.equal(spec?.unitText, "MONTH");
+    assert.equal(spec?.billingDuration, "P1M");
   });
 });

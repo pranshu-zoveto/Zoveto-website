@@ -34,6 +34,9 @@ This format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 ### Changed
 - homepage: remove the GSAP pinned system-module animation; keep the heading and a static module grid.
 
+### Fixed
+- seo: align SoftwareApplication and pricing Offer JSON-LD with visible Operations Suite ₹14,999 monthly pricing; drop legacy Starter/Growth names and the MONTH/P1Y billing contradiction.
+
 ---
 
 ## [2026-11-25] - Zovi, Vision early access, Cosmetics & FMCG, title fix

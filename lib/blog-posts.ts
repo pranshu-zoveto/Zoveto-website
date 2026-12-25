@@ -21,6 +21,23 @@ export interface BlogPost {
 /** All published blog posts. Add new entries at the TOP of this array (newest first). */
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "how-to-choose-erp-software-checklist",
+    title: "How to Choose ERP Software: A 12-Point Selection Checklist",
+    seoTitle: "How to Choose ERP Software: 12-Point Checklist",
+    subtitle: "Choose an ERP by running your own order through every demo, then scoring vendors on stock, invoicing, industry fit, data and exit.",
+    excerpt:
+      "How to choose ERP software for an Indian trading, distribution or manufacturing business: 12 checks in order, a scripted demo, a scorecard and the red flags to watch for.",
+    date: "2026-12-25",
+    readingTime: "7 min read",
+    category: "Guide",
+    tags: ["how to choose erp software", "erp selection checklist", "erp vendor evaluation", "erp demo script", "erp for small business india"],
+    coverImage: "/blog/covers/how-to-choose-erp-software-checklist.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "An ERP vendor scorecard with three vendors scored on stock reservation, invoice from dispatch and industry fit, beside a card with a scripted demo using one real order",
+  },
+  {
     slug: "order-to-cash-software-beside-tally",
     title: "Order to Cash Software Beside Tally for Indian SMBs",
     seoTitle: "Order to Cash Software Beside Tally",

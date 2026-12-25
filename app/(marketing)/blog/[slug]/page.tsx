@@ -35,6 +35,7 @@ import SparePartsInventoryManagement from "@/app/(marketing)/blog/_posts/spare-p
 import CosmeticBatchRecordsWhatToCapture from "@/app/(marketing)/blog/_posts/cosmetic-batch-records-what-to-capture";
 import ErpImplementationChecklist from "@/app/(marketing)/blog/_posts/erp-implementation-checklist";
 import FmcgDistributionSoftwareSchemesBeatsClaims from "@/app/(marketing)/blog/_posts/fmcg-distribution-software-schemes-beats-claims";
+import HowToChooseErpSoftwareChecklist from "@/app/(marketing)/blog/_posts/how-to-choose-erp-software-checklist";
 import ErpForMsmeDistributorsIndia from "@/app/(marketing)/blog/_posts/erp-for-msme-distributors-india";
 import OrderToCashSoftwareBesideTally from "@/app/(marketing)/blog/_posts/order-to-cash-software-beside-tally";
 import ErpImplementation90DayPlan from "@/app/(marketing)/blog/_posts/erp-implementation-90-day-plan";
@@ -48,6 +49,7 @@ import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 /** Maps slug → the corresponding content component. Add every new post here. */
 const POST_CONTENT_MAP: Record<string, ComponentType> = {
+  "how-to-choose-erp-software-checklist": HowToChooseErpSoftwareChecklist,
   "order-to-cash-software-beside-tally": OrderToCashSoftwareBesideTally,
   "erp-for-msme-distributors-india": ErpForMsmeDistributorsIndia,
   "fmcg-distribution-software-schemes-beats-claims": FmcgDistributionSoftwareSchemesBeatsClaims,
@@ -69,6 +71,33 @@ const POST_CONTENT_MAP: Record<string, ComponentType> = {
 };
 
 const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
+  "how-to-choose-erp-software-checklist": [
+    {
+      question: "How do I choose ERP software for a small business in India?",
+      answer:
+        "Write down your 5 core workflows first, then send every vendor the same demo script using your own order and item. Score each vendor on stock reservation, invoicing from dispatch, your industry's needs, roles and audit trail, data migration, support and data export.",
+    },
+    {
+      question: "How many ERP vendors should we compare?",
+      answer:
+        "Three is usually enough. More than that and the demos blur together. Shortlist on your workflows, then run the same scripted demo with each.",
+    },
+    {
+      question: "Should we replace Tally when we buy an ERP?",
+      answer:
+        "Not necessarily. Many businesses move operations such as orders, stock and dispatch first and keep the books in Tally for their CA. Decide this before the demos so you judge each system against the right job.",
+    },
+    {
+      question: "What is a scripted ERP demo?",
+      answer:
+        "A demo where you send the vendor one real order, one real item and one real problem from your business, and ask them to run it end to end while you watch. It shows what the system does for you rather than its best screens.",
+    },
+    {
+      question: "What are the red flags when choosing an ERP?",
+      answer:
+        "Demos that never use your data, core workflows answered with customisation and no date, stock shown as a single number, no named owner for data migration, and vague answers about exporting your data.",
+    },
+  ],
   "order-to-cash-software-beside-tally": [
     {
       question: "What is order to cash?",

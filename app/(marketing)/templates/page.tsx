@@ -181,7 +181,7 @@ export default function TemplatesPage() {
           <Text variant="body-md" as="p" className="mt-4 text-pretty text-muted">
             Zoveto is a Company Operating System for Indian manufacturers, distributors and traders. It connects sales,
             inventory, warehouse, finance and GST in one place, so a sales order, a warehouse pick and a GST invoice can
-            share the same posted record. It works beside Tally for teams that keep their books there.
+            share the same posted record. It runs as a standalone Company Operating System, including the books.
           </Text>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link

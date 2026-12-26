@@ -535,6 +535,7 @@ function staticTitleFor(path: string): string {
     "/compare": "Compare | Zoveto",
     "/system": "Company Operating System | Zoveto",
     "/reorder-point-calculator": "Reorder Point Calculator | Zoveto",
+    "/templates": "Free Excel Templates for Indian Distributors | Zoveto",
     "/privacy": "Privacy Policy | Zoveto",
     "/terms": "Terms of Service | Zoveto",
     "/msa": "Master Service Agreement | Zoveto",

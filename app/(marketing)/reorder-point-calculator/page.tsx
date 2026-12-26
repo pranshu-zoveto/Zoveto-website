@@ -89,8 +89,12 @@ export default function ReorderPointCalculatorPage() {
             For connected inventory workflows, see{" "}
             <Link href="/modules/inventory" className="font-medium text-blue underline-offset-4 hover:underline">
               Zoveto Inventory
-            </Link>{" "}
-            or{" "}
+            </Link>
+            , the{" "}
+            <Link href="/templates" className="font-medium text-blue underline-offset-4 hover:underline">
+              free Excel templates
+            </Link>
+            , or{" "}
             <Link href={EARLY_ACCESS_CTA_HREF} className="font-medium text-blue underline-offset-4 hover:underline">
               book a demo
             </Link>

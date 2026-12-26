@@ -94,6 +94,9 @@ ${compares}
 - ${site}/faq
 - ${site}/company-facts
 - ${site}/blog
+- ${site}/templates
+- ${site}/reorder-point-calculator
+- ${site}/owner-dependency-score
 
 ## Verified social profiles
 ${f.profiles.map((p) => `- ${p.label}: ${p.href}`).join("\n")}

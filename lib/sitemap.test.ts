@@ -37,6 +37,7 @@ describe("sitemap buildSitemapEntries", () => {
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/company-operating-system-india"));
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/system"));
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/reorder-point-calculator"));
+    assert.ok(entries.some((e) => e.url === "https://zoveto.com/templates"));
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/crm-software-india"));
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/hr-payroll-software-india"));
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/ai-business-automation-india"));

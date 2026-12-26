@@ -50,6 +50,7 @@ export const INDEXABLE_STATIC_PAGES: readonly StaticSitemapPage[] = [
   { path: "/system", changeFrequency: "monthly", priority: 0.72 },
   { path: "/reorder-point-calculator", changeFrequency: "monthly", priority: 0.76 },
   { path: "/owner-dependency-score", changeFrequency: "monthly", priority: 0.82 },
+  { path: "/templates", changeFrequency: "monthly", priority: 0.78 },
 
   { path: "/privacy", changeFrequency: "yearly", priority: 0.35 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.35 },

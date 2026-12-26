@@ -104,6 +104,17 @@ export default function OwnerDependencyScorePage() {
             <Link href={EARLY_ACCESS_CTA_HREF} className="font-medium text-blue underline-offset-4 hover:underline">
               request early access
             </Link>
+            . You can also start with the{" "}
+            <Link href="/templates" className="font-medium text-blue underline-offset-4 hover:underline">
+              free Excel templates
+            </Link>{" "}
+            for stock, dealer credit and dispatch checks.
+          </p>
+          <p className="text-sm text-muted">
+            Related free tool:{" "}
+            <Link href="/reorder-point-calculator" className="font-medium text-blue underline-offset-4 hover:underline">
+              reorder point calculator
+            </Link>
             .
           </p>
         </section>

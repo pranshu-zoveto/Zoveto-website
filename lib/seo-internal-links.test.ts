@@ -99,6 +99,7 @@ describe("contextual internal links", () => {
       "app/(marketing)/about/AboutNarrativeClient.tsx",
       "app/(marketing)/owner-dependency-score/page.tsx",
       "app/(marketing)/reorder-point-calculator/page.tsx",
+      "app/(marketing)/templates/page.tsx",
       "components/faq/FaqHubClient.tsx",
       "components/sections/IndustriesSection.tsx",
     ]) {

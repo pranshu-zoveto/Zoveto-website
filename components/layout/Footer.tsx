@@ -58,6 +58,7 @@ const LINK_COLS: { title: string; links: { label: string; href: string }[] }[] =
       { label: "Migrate from Excel", href: "/migrate-from-excel" },
       { label: "Migrate from Zoho", href: "/migrate-from-zoho" },
       { label: "Reorder calculator", href: "/reorder-point-calculator" },
+      { label: "Excel templates", href: "/templates" },
     ],
   },
   {

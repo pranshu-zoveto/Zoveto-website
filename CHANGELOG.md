@@ -31,6 +31,9 @@ This format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ## [Unreleased]
 
+### Added
+- templates: add `/templates` with direct free downloads of the Tally vs godown, dealer outstanding, and dispatch vs GST Excel workbooks.
+
 ### Changed
 - homepage: remove the GSAP pinned system-module animation; keep the heading and a static module grid.
 

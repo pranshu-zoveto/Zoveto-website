@@ -117,8 +117,9 @@ export default function SparePartsInventoryManagement() {
         with the <Link href="/operational-proof/inventory-chaos">stock mismatch guide</Link> before you adjust anything.
       </p>
       <p>
-        See <Link href="/industries/spare-parts-trading">spare parts trading</Link> or the{" "}
-        <Link href="/warehouse-management-system-india">warehouse workflow</Link>.
+        See <Link href="/industries/spare-parts-trading">spare parts trading</Link>, the{" "}
+        <Link href="/warehouse-management-system-india">warehouse workflow</Link>, or{" "}
+        <Link href="/blog/erp-for-msme-distributors-india">ERP for MSME distributors in India</Link>.
       </p>
 
       <h2>Frequently asked questions</h2>

@@ -85,8 +85,8 @@ const plans: MarketingPricingPlan[] = [
     segmentTagline: "Custom SLAs · large team · bespoke integration",
     pricing: null,
     features: enterpriseFeatures,
-    ctaHref: "/signup",
-    ctaLabel: "Request early access",
+    ctaHref: "/contact",
+    ctaLabel: "Book a Demo",
     popular: false,
   },
 ];

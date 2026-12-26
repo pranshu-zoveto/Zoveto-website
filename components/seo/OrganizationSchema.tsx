@@ -1,8 +1,18 @@
 import React from "react";
 import { ZOVETO_ORGANIZATION_DESCRIPTION } from "@/lib/brand-entity";
 import { LEAD_STAFF_INBOX } from "@/lib/lead-intake-mail";
+import {
+  LEGAL_ENTITY_COUNTRY,
+  LEGAL_ENTITY_FOUNDING_DATE,
+  LEGAL_ENTITY_LLPIN,
+  LEGAL_ENTITY_LOCALITY,
+  LEGAL_ENTITY_NAME,
+  LEGAL_ENTITY_POSTAL_CODE,
+  LEGAL_ENTITY_REGION,
+  LEGAL_ENTITY_STREET,
+} from "@/lib/legal-entity";
 import { VERIFIED_SAME_AS } from "@/lib/social";
-import { siteUrl } from "@/lib/site";
+import { canonicalUrl, siteUrl } from "@/lib/site";
 import { WHATSAPP_FLOAT_PHONE } from "@/lib/whatsapp-float";
 
 /** Organization JSON-LD - use on the homepage (or wherever brand entity should be declared). */
@@ -13,9 +23,9 @@ export function OrganizationSchema() {
     "@type": "Organization",
     "@id": `${base}/#organization`,
     name: "Zoveto",
-    legalName: "Zoveto Technologies",
+    legalName: LEGAL_ENTITY_NAME,
     alternateName: "Zoveto Technologies",
-    url: base,
+    url: canonicalUrl("/"),
     logo: {
       "@type": "ImageObject",
       // 512x512 PNG raster of the brand icon (declared size matches the file).
@@ -25,6 +35,20 @@ export function OrganizationSchema() {
     },
     sameAs: [...VERIFIED_SAME_AS],
     description: ZOVETO_ORGANIZATION_DESCRIPTION,
+    foundingDate: LEGAL_ENTITY_FOUNDING_DATE,
+    identifier: {
+      "@type": "PropertyValue",
+      name: "LLPIN",
+      value: LEGAL_ENTITY_LLPIN,
+    },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: LEGAL_ENTITY_STREET,
+      addressLocality: LEGAL_ENTITY_LOCALITY,
+      addressRegion: LEGAL_ENTITY_REGION,
+      postalCode: LEGAL_ENTITY_POSTAL_CODE,
+      addressCountry: LEGAL_ENTITY_COUNTRY,
+    },
     areaServed: {
       "@type": "Country",
       name: "India",

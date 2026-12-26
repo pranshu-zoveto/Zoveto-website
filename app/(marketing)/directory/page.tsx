@@ -37,6 +37,30 @@ export default function DirectoryPage() {
             </Text>
           </header>
 
+          <section aria-labelledby="guides-heading" className="mb-12">
+            <Text variant="heading-1" as="h2" id="guides-heading" className="mb-6 text-xl text-foreground">
+              Buyer guides
+            </Text>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {[
+                { href: "/blog/erp-for-msme-distributors-india", label: "ERP for MSME distributors in India" },
+                { href: "/blog/order-to-cash-software-beside-tally", label: "Order to cash software for Indian SMBs" },
+                { href: "/erp-software-distributors-india", label: "ERP software for distributors in India" },
+                { href: "/tally-alternative-india", label: "Tally alternatives for growing Indian businesses" },
+              ].map((guide) => (
+                <li key={guide.href}>
+                  <Link
+                    href={guide.href}
+                    className="group flex min-h-[56px] items-center justify-between rounded-xl border border-border bg-card px-5 py-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue/30 hover:shadow-md"
+                  >
+                    <span className="font-medium text-foreground transition-colors group-hover:text-blue">{guide.label}</span>
+                    <ArrowRight className="h-4 w-4 text-muted transition-all group-hover:translate-x-1 group-hover:text-blue" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           <div className="grid gap-12 md:grid-cols-3">
             {/* Modules */}
             <section aria-labelledby="modules-heading">

@@ -4,9 +4,9 @@ import { BILLING_MODULES, type BillingModuleKey } from "@/lib/modular-billing-co
 
 export const metadata = buildPageMetadata({
   pathname: "/signup",
-  title: "Request early access | Zoveto",
+  title: "Start 15-day free trial | Zoveto",
   description:
-    "Request early access to Zoveto. Start a 15-day trial on Operations Suite or Business OS. Secure checkout, no charge until day 15.",
+    "Start a 15-day trial of Zoveto on Operations Suite or Business OS. Secure checkout, no charge until day 15.",
   index: false,
   follow: false,
 });

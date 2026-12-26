@@ -105,9 +105,9 @@ const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
         "Order to cash is the process from a customer's request to payment: quotation, sales order, stock allocation, picking, dispatch, invoice, receivable and collection.",
     },
     {
-      question: "Does Zoveto replace Tally?",
+      question: "Is Zoveto a standalone system for order to cash?",
       answer:
-        "Zoveto is not a like-for-like replacement of Tally for voucher-only accounting. It is aimed at inventory, warehouse execution, customer or dealer follow-up, and GST billing that follows what actually shipped.",
+        "Yes. Zoveto is a Company Operating System. CRM and orders, inventory and production, dispatch, GST invoicing, and finance and accounting post to one record.",
     },
     {
       question: "Does Zoveto reserve stock when an order is confirmed?",
@@ -681,7 +681,7 @@ export default async function BlogPostPage({
               <p className="mb-1 font-mono-geist text-[11px] font-medium uppercase tracking-[0.2em] text-muted-2">
                 Ready to see it live?
               </p>
-              <h2 className="mb-3 text-xl font-bold tracking-tight text-foreground">Request early access for your business.</h2>
+              <h2 className="mb-3 text-xl font-bold tracking-tight text-foreground">Book a Demo for your business.</h2>
               <p className="mb-6 text-sm text-muted">15-day trial. Your industry context. Reviewed before workspace opens.</p>
               <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
                 <Link href={EARLY_ACCESS_CTA_HREF}>
@@ -690,7 +690,7 @@ export default async function BlogPostPage({
                     size="sm"
                     className="gap-2 rounded-xl border border-blue/80 px-5 shadow-[0_8px_24px_rgba(0,113,227,0.26)]"
                   >
-                    Request early access <ArrowRight size={14} className="shrink-0" />
+                    Book a Demo <ArrowRight size={14} className="shrink-0" />
                   </Button>
                 </Link>
               </div>

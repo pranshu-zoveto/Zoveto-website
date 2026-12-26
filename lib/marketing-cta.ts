@@ -6,10 +6,10 @@
  * checkout at /signup still exists for the pricing page's own
  * TRIAL_CTA_LABEL buttons - only this top-of-funnel CTA changed.
  */
-export const EARLY_ACCESS_CTA_LABEL = "Request early access";
+export const EARLY_ACCESS_CTA_LABEL = "Book a Demo";
 export const EARLY_ACCESS_CTA_HREF = "/contact#demo" as const;
 /** Compact label for tight nav slots on mobile */
-export const EARLY_ACCESS_CTA_LABEL_SHORT = "Early access";
+export const EARLY_ACCESS_CTA_LABEL_SHORT = "Book a Demo";
 /** Self-serve trial CTA used on paid pricing cards */
 export const TRIAL_CTA_LABEL = "Start 15-day free trial";
 /** Secondary navigation CTA for plans */

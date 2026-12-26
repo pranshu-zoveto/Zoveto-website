@@ -26,7 +26,7 @@ export default function MsaPage() {
         <p className="mt-4">
           This Master Service Agreement (&ldquo;MSA&rdquo;) governs paid B2B SaaS subscriptions, pilots, implementation
           services, order forms, enterprise agreements, and related services provided by{" "}
-          <strong>Zoveto Technologies Private Limited</strong> (&ldquo;Zoveto&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) to the customer
+          <strong>ZOVETO TECHNOLOGIES LLP</strong> (LLPIN ACY-6400, &ldquo;Zoveto&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) to the customer
           identified in the applicable order form or written agreement (&ldquo;Customer&rdquo;, &ldquo;you&rdquo;).
         </p>
       </section>

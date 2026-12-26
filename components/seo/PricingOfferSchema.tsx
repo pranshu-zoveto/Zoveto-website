@@ -1,5 +1,4 @@
-import { MARKETING_PRICING_PLANS } from "@/lib/pricing-plans";
-import { FMCG_COSMETICS_PLAN } from "@/lib/pricing-modules";
+import { buildPublicPricingOffers, publicOfferPriceRange } from "@/lib/pricing-offer-schema";
 import { siteUrl } from "@/lib/site";
 
 /**
@@ -7,28 +6,8 @@ import { siteUrl } from "@/lib/site";
  */
 export function PricingOfferSchema() {
   const base = siteUrl();
-  const priced = MARKETING_PRICING_PLANS.filter((p) => p.pricing !== null);
-  const fmcgMonthly = FMCG_COSMETICS_PLAN.offer.monthly;
-  const prices = [...priced.map((p) => p.pricing!.listMonthly), fmcgMonthly];
-  const low = Math.min(...prices);
-  const high = Math.max(...prices);
-
-  const offers = priced.map((p) => ({
-    "@type": "Offer",
-    name: p.name,
-    price: String(p.pricing!.listMonthly),
-    priceCurrency: "INR",
-    url: `${base}/pricing`,
-    description: p.segmentTagline ?? undefined,
-  }));
-  offers.push({
-    "@type": "Offer",
-    name: `${FMCG_COSMETICS_PLAN.name} plan`,
-    price: String(fmcgMonthly),
-    priceCurrency: "INR",
-    url: `${base}/pricing`,
-    description: FMCG_COSMETICS_PLAN.tagline,
-  });
+  const offers = buildPublicPricingOffers(`${base}/pricing`);
+  const { lowPrice, highPrice } = publicOfferPriceRange(offers);
 
   const schema = {
     "@context": "https://schema.org",
@@ -36,8 +15,8 @@ export function PricingOfferSchema() {
     url: `${base}/pricing`,
     name: "Zoveto subscription plans",
     priceCurrency: "INR",
-    lowPrice: String(low),
-    highPrice: String(high),
+    lowPrice,
+    highPrice,
     offerCount: String(offers.length),
     offers,
   };

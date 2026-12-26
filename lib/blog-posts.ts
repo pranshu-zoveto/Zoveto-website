@@ -39,20 +39,20 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "order-to-cash-software-beside-tally",
-    title: "Order to Cash Software Beside Tally for Indian SMBs",
-    seoTitle: "Order to Cash Software Beside Tally",
-    subtitle: "Keep your books in TallyPrime and run quotation, stock reservation, godown dispatch, GST invoice and receivables on one record.",
+    title: "Order to Cash Software for Indian Distributors and Traders",
+    seoTitle: "Order to Cash Software for Indian SMBs",
+    subtitle: "One Company Operating System from CRM and orders through inventory, dispatch, GST invoicing and finance.",
     excerpt:
-      "Order to cash software beside Tally: quotation, stock reservation, godown dispatch, GST invoice and receivables on one record, while TallyPrime keeps the accounting end.",
+      "Order to cash software for Indian SMBs: quotation, stock reservation, dispatch, GST invoice, receivables and finance on one posted record.",
     date: "2026-12-25",
     readingTime: "5 min read",
-    category: "Comparison",
-    tags: ["order to cash software", "tally order to cash", "tallyprime order management", "quotation to dispatch", "distributor receivables"],
+    category: "ERP Guide",
+    tags: ["order to cash software", "quotation to dispatch", "distributor receivables", "company operating system", "gst invoicing"],
     coverImage: "/blog/covers/order-to-cash-software-beside-tally.jpg",
     coverWidth: 1600,
     coverHeight: 900,
     coverImageAlt:
-      "An order to cash chain from quotation to collection with six steps, five done and receivable open, beside a card showing books kept in TallyPrime",
+      "An order to cash chain from quotation to collection with six steps, five done and receivable open, on one operating record",
   },
   {
     slug: "erp-for-msme-distributors-india",

@@ -177,7 +177,7 @@ export default function ErpForMsmeDistributorsIndia() {
         <Link href="/industries/distribution">distribution industry workflows</Link>. Related:{" "}
         <Link href="/warehouse-management-system-india">warehouse management system for India</Link>,{" "}
         <Link href="/gst-billing-software-india">GST billing software connected to inventory</Link>,{" "}
-        <Link href="/blog/order-to-cash-software-beside-tally">order to cash software beside Tally</Link>,{" "}
+        <Link href="/blog/order-to-cash-software-beside-tally">order to cash software</Link>,{" "}
         <Link href="/blog/cost-of-disconnected-software-india-smb">the cost of disconnected software for Indian SMBs</Link>{" "}
         and <Link href="/company-facts">company facts about Zoveto</Link>.
       </p>

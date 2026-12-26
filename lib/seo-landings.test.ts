@@ -14,8 +14,6 @@ describe("seo-landings", () => {
     "/gst-billing-software-india",
     "/tally-alternative-india",
     "/erp-software-distributors-india",
-    "/erp-for-msme-distributors-india",
-    "/order-to-cash-software-beside-tally",
     "/migrate-from-tally",
     "/migrate-from-zoho",
     "/migrate-from-excel",
@@ -50,23 +48,6 @@ describe("seo-landings", () => {
       assert.ok(l.deepLink.href.startsWith("/"), `deep link for ${l.path}`);
       assert.ok(l.breadcrumbName.length >= 8, `breadcrumb for ${l.path}`);
     }
-  });
-
-  it("keeps the new ICP pages distinct from nearby distributor and Tally pages", () => {
-    const msme = getAllSeoLandings().find((l) => l.path === "/erp-for-msme-distributors-india");
-    const distributors = getAllSeoLandings().find((l) => l.path === "/erp-software-distributors-india");
-    const besideTally = getAllSeoLandings().find((l) => l.path === "/order-to-cash-software-beside-tally");
-    const tallyAlt = getAllSeoLandings().find((l) => l.path === "/tally-alternative-india");
-    assert.ok(msme && distributors && besideTally && tallyAlt);
-    assert.notEqual(msme!.metaTitle, distributors!.metaTitle);
-    assert.notEqual(msme!.h1, distributors!.h1);
-    assert.notEqual(msme!.metaDescription, distributors!.metaDescription);
-    assert.notEqual(besideTally!.metaTitle, tallyAlt!.metaTitle);
-    assert.notEqual(besideTally!.h1, tallyAlt!.h1);
-    assert.notEqual(besideTally!.metaDescription, tallyAlt!.metaDescription);
-    assert.ok(msme!.related?.some((r) => r.href === "/erp-software-distributors-india"));
-    assert.ok(besideTally!.related?.some((r) => r.href === "/tally-alternative-india"));
-    assert.doesNotMatch(JSON.stringify(besideTally), /integrat(?:e|es|ion)|sync(?:s|ing)? with Tally|Tally connector/i);
   });
 
   it("new landing pages avoid excluded case-study references", () => {

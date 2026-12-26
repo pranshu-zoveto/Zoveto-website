@@ -43,8 +43,8 @@ export default function DirectoryPage() {
             </Text>
             <ul className="grid gap-3 sm:grid-cols-2">
               {[
-                { href: "/erp-for-msme-distributors-india", label: "ERP for MSME distributors in India" },
-                { href: "/order-to-cash-software-beside-tally", label: "Order to cash software beside Tally" },
+                { href: "/blog/erp-for-msme-distributors-india", label: "ERP for MSME distributors in India" },
+                { href: "/blog/order-to-cash-software-beside-tally", label: "Order to cash software for Indian SMBs" },
                 { href: "/erp-software-distributors-india", label: "ERP software for distributors in India" },
                 { href: "/tally-alternative-india", label: "Tally alternatives for growing Indian businesses" },
               ].map((guide) => (

@@ -27,7 +27,7 @@ const LINK_COLS: { title: string; links: { label: string; href: string }[] }[] =
     links: [
       { label: "Company OS", href: "/company-operating-system-india" },
       { label: "Tally alternative", href: "/tally-alternative-india" },
-      { label: "Order to cash beside Tally", href: "/order-to-cash-software-beside-tally" },
+      { label: "Order to cash software", href: "/blog/order-to-cash-software-beside-tally" },
       { label: "Manufacturing", href: "/industries/manufacturing" },
       { label: "Cosmetics & FMCG", href: "/industries/cosmetics-fmcg" },
       { label: "PPIC software", href: "/ppic-software" },
@@ -41,7 +41,7 @@ const LINK_COLS: { title: string; links: { label: string; href: string }[] }[] =
     title: "Software",
     links: [
       { label: "ERP for distributors", href: "/erp-software-distributors-india" },
-      { label: "ERP for MSME distributors", href: "/erp-for-msme-distributors-india" },
+      { label: "ERP for MSME distributors", href: "/blog/erp-for-msme-distributors-india" },
       { label: "Small business ERP", href: "/erp-software-small-business-india" },
       { label: "Inventory software", href: "/inventory-management-software-india" },
       { label: "Warehouse (WMS)", href: "/warehouse-management-system-india" },

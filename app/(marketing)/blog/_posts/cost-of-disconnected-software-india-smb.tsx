@@ -281,12 +281,12 @@ export default function CostOfDisconnectedSoftwareIndiaSmb() {
       </p>
       <p>
         Read how{" "}
-        <Link href="/erp-for-msme-distributors-india" className="font-medium text-blue underline-offset-4 hover:underline">
+        <Link href="/blog/erp-for-msme-distributors-india" className="font-medium text-blue underline-offset-4 hover:underline">
           ERP for MSME distributors in India
         </Link>{" "}
         and{" "}
-        <Link href="/order-to-cash-software-beside-tally" className="font-medium text-blue underline-offset-4 hover:underline">
-          order to cash software beside Tally
+        <Link href="/blog/order-to-cash-software-beside-tally" className="font-medium text-blue underline-offset-4 hover:underline">
+          order to cash software
         </Link>{" "}
         keep those steps on one record. Start from{" "}
         <Link href="/" className="font-medium text-blue underline-offset-4 hover:underline">

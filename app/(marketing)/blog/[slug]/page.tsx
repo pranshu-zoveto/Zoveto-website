@@ -105,9 +105,9 @@ const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
         "Order to cash is the process from a customer's request to payment: quotation, sales order, stock allocation, picking, dispatch, invoice, receivable and collection.",
     },
     {
-      question: "Does Zoveto replace Tally?",
+      question: "Is Zoveto a standalone system for order to cash?",
       answer:
-        "Zoveto is not a like-for-like replacement of Tally for voucher-only accounting. It is aimed at inventory, warehouse execution, customer or dealer follow-up, and GST billing that follows what actually shipped.",
+        "Yes. Zoveto is a Company Operating System. CRM and orders, inventory and production, dispatch, GST invoicing, and finance and accounting post to one record.",
     },
     {
       question: "Does Zoveto reserve stock when an order is confirmed?",

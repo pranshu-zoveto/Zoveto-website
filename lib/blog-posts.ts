@@ -21,6 +21,57 @@ export interface BlogPost {
 /** All published blog posts. Add new entries at the TOP of this array (newest first). */
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "how-to-choose-erp-software-checklist",
+    title: "How to Choose ERP Software: A 12-Point Selection Checklist",
+    seoTitle: "How to Choose ERP Software: 12-Point Checklist",
+    subtitle: "Choose an ERP by running your own order through every demo, then scoring vendors on stock, invoicing, industry fit, data and exit.",
+    excerpt:
+      "How to choose ERP software for an Indian trading, distribution or manufacturing business: 12 checks in order, a scripted demo, a scorecard and the red flags to watch for.",
+    date: "2026-12-25",
+    readingTime: "7 min read",
+    category: "Guide",
+    tags: ["how to choose erp software", "erp selection checklist", "erp vendor evaluation", "erp demo script", "erp for small business india"],
+    coverImage: "/blog/covers/how-to-choose-erp-software-checklist.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "An ERP vendor scorecard with three vendors scored on stock reservation, invoice from dispatch and industry fit, beside a card with a scripted demo using one real order",
+  },
+  {
+    slug: "order-to-cash-software-beside-tally",
+    title: "Order to Cash Software Beside Tally for Indian SMBs",
+    seoTitle: "Order to Cash Software Beside Tally",
+    subtitle: "Keep your books in TallyPrime and run quotation, stock reservation, godown dispatch, GST invoice and receivables on one record.",
+    excerpt:
+      "Order to cash software beside Tally: quotation, stock reservation, godown dispatch, GST invoice and receivables on one record, while TallyPrime keeps the accounting end.",
+    date: "2026-12-25",
+    readingTime: "5 min read",
+    category: "Comparison",
+    tags: ["order to cash software", "tally order to cash", "tallyprime order management", "quotation to dispatch", "distributor receivables"],
+    coverImage: "/blog/covers/order-to-cash-software-beside-tally.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "An order to cash chain from quotation to collection with six steps, five done and receivable open, beside a card showing books kept in TallyPrime",
+  },
+  {
+    slug: "erp-for-msme-distributors-india",
+    title: "ERP for MSME Distributors in India: Stock, Orders, GST",
+    seoTitle: "ERP for MSME Distributors in India",
+    subtitle: "For distributors and stockists running on Tally, Excel and WhatsApp: reserve stock at order, dispatch across godowns, invoice what shipped.",
+    excerpt:
+      "ERP for MSME distributors in India: reserve stock at order, pick and dispatch across godowns, raise GST invoices from what shipped and track receivables.",
+    date: "2026-12-25",
+    readingTime: "6 min read",
+    category: "Industry",
+    tags: ["erp for msme distributors", "distributor erp india", "wholesale distribution erp", "multi godown inventory", "stockist software"],
+    coverImage: "/blog/covers/erp-for-msme-distributors-india.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A sales order for 120 boxes reserving stock across two godowns, beside a card showing the GST invoice raised for the 120 boxes dispatched",
+  },
+  {
     slug: "fmcg-distribution-software-schemes-beats-claims",
     title: "FMCG Distribution Software: Schemes, Beats and Claims",
     seoTitle: "FMCG Distribution Software: Schemes and Beats",

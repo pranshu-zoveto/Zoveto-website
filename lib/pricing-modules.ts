@@ -155,7 +155,7 @@ export const BUNDLES: readonly PricingBundle[] = [
     savingsVsSeparate: 24997 - 14999, // ₹9,998
     popular: true,
     ctaHref: "/signup",
-    ctaLabel: "Request early access",
+    ctaLabel: "Start 15-day free trial",
   },
   {
     id: "business-os",
@@ -170,7 +170,7 @@ export const BUNDLES: readonly PricingBundle[] = [
     offer: FLAGSHIP_OFFER,
     popular: false,
     ctaHref: "/signup",
-    ctaLabel: "Request early access",
+    ctaLabel: "Start 15-day free trial",
   },
 ] as const;
 

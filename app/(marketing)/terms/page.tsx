@@ -4,7 +4,7 @@ import Link from "next/link";
 import { LegalPageShell } from "@/components/legal/LegalPageShell";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Zoveto Technologies",
+  title: "Terms of Service | Zoveto",
   description:
     "Terms of Service for Zoveto: accounts, acceptable use, subscriptions, billing, data ownership and liability for businesses using the Zoveto platform.",
   alternates: { canonical: canonicalUrl("/terms") },
@@ -22,7 +22,7 @@ export default function TermsPage() {
         <h2>1. Agreement and scope</h2>
         <p>
           These Terms of Service (“Terms”) govern access to and use of websites, applications, and services operated by{" "}
-          <strong>Zoveto Technologies</strong> (“Zoveto”, “we”). By using the Service, you agree to these
+          <strong>ZOVETO TECHNOLOGIES LLP</strong> (LLPIN ACY-6400, “Zoveto”, “we”). By using the Service, you agree to these
           Terms. If you do not agree, do not use the Service.
         </p>
         <p className="rounded-lg border border-border bg-card p-4 font-medium text-foreground">

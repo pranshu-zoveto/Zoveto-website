@@ -16,7 +16,7 @@ export function FinalCTASection() {
             Run the whole company on <span className="text-blue">one system</span>
           </h2>
           <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base md:text-lg">
-            Request early access when your team is ready for a serious operating system. Qualified teams are reviewed
+            Book a Demo when your team is ready for a serious operating system. Qualified teams are reviewed
             manually before any workspace is opened.
           </p>
         </div>

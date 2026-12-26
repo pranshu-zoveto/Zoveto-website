@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import dynamic from "next/dynamic";
-import { BRAND_CANONICAL_ORIGIN } from "@/lib/branding";
+import { canonicalUrl } from "@/lib/site";
 import { bandIndexForSection } from "@/lib/marketing-bands";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { OrganizationSchema } from "@/components/seo/OrganizationSchema";
@@ -32,13 +32,15 @@ export const metadata: Metadata = {
     "distribution operating system",
     "manufacturer ERP",
   ],
-  alternates: { canonical: BRAND_CANONICAL_ORIGIN },
+  // Next metadata drops the homepage trailing slash when trailingSlash is false.
+  // The exact sitemap form is emitted as raw tags in the page body below.
+  alternates: { canonical: null },
   openGraph: {
     type: "website",
     title: "One system. Entire company. | Zoveto",
     description:
       "Zoveto gives inventory, sales, warehouse, finance, and HR one operating record, so teams stop rebuilding the truth in spreadsheets.",
-    url: BRAND_CANONICAL_ORIGIN,
+    url: null,
     images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
   twitter: {
@@ -53,6 +55,8 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div className="relative bg-background selection:bg-blue-light selection:text-foreground">
+      <link rel="canonical" href={canonicalUrl("/")} />
+      <meta property="og:url" content={canonicalUrl("/")} />
       <OrganizationSchema />
       <WebSiteSchema />
       <ProductSoftwareApplicationSchema />

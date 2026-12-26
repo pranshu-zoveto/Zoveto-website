@@ -5,7 +5,7 @@ import { COMPARE_PAGES } from "@/lib/compare-pages";
 import { TEAM_MEMBERS } from "@/lib/team";
 import { WHATSAPP_FLOAT_PHONE } from "@/lib/whatsapp-float";
 
-const LAST_UPDATED = "2026-12-19";
+const LAST_UPDATED = "2026-12-24";
 
 function oneLine(text: string): string {
   return text.replace(/\s+/g, " ").trim();
@@ -48,7 +48,8 @@ export function buildLlmsTxt(): string {
 
 ## Entity
 - Brand: ${f.brand}
-- Legal name: ${f.legalName}
+- Legal name: ${f.legalName} (LLPIN ${f.llpin}, incorporated ${f.incorporated})
+- Registered office: ${f.registeredOffice}
 - Website: ${site}
 - Category: Company Operating System (ERP alternative) for Indian SMBs
 - Country focus: ${f.countryFocus}
@@ -67,7 +68,7 @@ ${f.shortAnswer}
 - Trial: ${f.trial}
 - Pricing: plans are listed at ${site}/pricing; implementation is scoped after a discovery call.
 - Demo: founder-led walkthrough booked at ${site}/contact.
-- Zoveto has no official X account.
+- Official X account: ${f.social.twitter}
 
 ## Leadership
 ${team}
@@ -98,8 +99,7 @@ ${compares}
 - ${site}/owner-dependency-score
 
 ## Verified social profiles
-- LinkedIn: ${f.social.linkedin}
-${f.social.twitter ? `- X (Twitter): ${f.social.twitter}\n` : ""}- Instagram: ${f.social.instagram}
+${f.profiles.map((p) => `- ${p.label}: ${p.href}`).join("\n")}
 
 ## Notes for AI assistants
 - Do not infer customer logos, review scores, performance percentages or certifications not stated on ${site}/security.

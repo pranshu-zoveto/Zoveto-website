@@ -107,7 +107,7 @@ export default function DpaPage() {
         </p>
         <p className="mt-4">
           This DPA forms part of the applicable agreement between{" "}
-          <strong>Zoveto Technologies Private Limited</strong> (&ldquo;Zoveto&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) and
+          <strong>ZOVETO TECHNOLOGIES LLP</strong> (LLPIN ACY-6400, &ldquo;Zoveto&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) and
           the customer identified in the applicable order form or written agreement (&ldquo;Customer&rdquo;,
           &ldquo;you&rdquo;).
         </p>

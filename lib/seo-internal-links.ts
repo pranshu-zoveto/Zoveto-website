@@ -12,6 +12,8 @@ export type GuideLink = { href: string; label: string };
 
 export const GUIDE_LINKS = {
   distributors: { href: "/erp-software-distributors-india", label: "ERP software for distributors in India" },
+  msmeDistributors: { href: "/blog/erp-for-msme-distributors-india", label: "ERP for MSME distributors in India" },
+  orderToCash: { href: "/blog/order-to-cash-software-beside-tally", label: "Order to cash software for Indian SMBs" },
   smallBusiness: { href: "/erp-software-small-business-india", label: "ERP for small businesses in India" },
   inventory: { href: "/inventory-management-software-india", label: "Inventory management software for India" },
   warehouse: { href: "/warehouse-management-system-india", label: "Warehouse management system (WMS) for India" },
@@ -62,7 +64,7 @@ export const MODULE_GUIDES: Record<string, GuideLink[]> = {
 /** Guides shown on /industries/[slug]: the software and industry pages a buyer in that industry reads next. */
 export const INDUSTRY_GUIDES: Record<string, GuideLink[]> = {
   manufacturing: [G.ppic, G.inventory, G.indCosmetics, G.smallBusiness, G.hr],
-  distribution: [G.distributors, G.gst, G.warehouse, G.reorder, G.tallyAlt],
+  distribution: [G.distributors, G.msmeDistributors, G.gst, G.warehouse, G.orderToCash],
   "spare-parts-trading": [G.crm, G.inventory, G.distributors, G.stockMismatch, G.indStone],
   warehousing: [G.warehouse, G.inventory, G.reorder, G.indDistribution, G.indStone],
   "stone-marble-tiles": [G.inventory, G.gst, G.crm, G.indDistribution, G.indSpareParts],
@@ -73,7 +75,7 @@ type Rule = { pattern: RegExp; links: GuideLink[] };
 
 /** Keyword rules for blog posts. Order breaks ties. */
 const ARTICLE_RULES: Rule[] = [
-  { pattern: /\btally\b/g, links: [G.tallyAlt, G.migrateTally] },
+  { pattern: /\btally\b/g, links: [G.tallyAlt, G.migrateTally, G.orderToCash] },
   { pattern: /\b(excel|spreadsheets?)\b/g, links: [G.migrateExcel] },
   { pattern: /\bzoho\b/g, links: [G.migrateZoho] },
   { pattern: /\b(gst|e-invoic\w*|e-way)\b/g, links: [G.gst] },
@@ -82,8 +84,8 @@ const ARTICLE_RULES: Rule[] = [
   { pattern: /\b(reorder\w*|safety stock|stock-?outs?|lead times?)\b/g, links: [G.reorder] },
   { pattern: /\b(mismatch\w*|variances?|cycle counts?|physical counts?|stock-?takes?)\b/g, links: [G.stockMismatch] },
   { pattern: /\b(owners?|dashboards?|receivables|daily hustle)\b/g, links: [G.commandCenter] },
-  { pattern: /\bdistribut\w*/g, links: [G.distributors, G.indDistribution] },
-  { pattern: /\b(small business\w*|smbs?|smes?|msmes?)\b/g, links: [G.smallBusiness] },
+  { pattern: /\bdistribut\w*/g, links: [G.distributors, G.msmeDistributors, G.indDistribution] },
+  { pattern: /\b(small business\w*|smbs?|smes?|msmes?)\b/g, links: [G.smallBusiness, G.msmeDistributors] },
   { pattern: /\b(payroll|attendance|hrms|employees?)\b/g, links: [G.hr] },
   { pattern: /\b(crm|leads?|follow-ups?)\b/g, links: [G.crm] },
   { pattern: /\b(cosmetic\w*|fmcg|formulation\w*)\b/g, links: [G.indCosmetics] },

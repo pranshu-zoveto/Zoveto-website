@@ -84,7 +84,7 @@ export function IndustriesSection() {
         <p className="mt-10 max-w-2xl text-sm text-muted">
           Other business models (startups, D2C, pharma, and more) are onboarded with the same manual setup process, 
           <Link href={EARLY_ACCESS_CTA_HREF} className="font-medium text-teal underline-offset-2 hover:underline">
-            request early access
+            book a demo
           </Link>{" "}
           and we map your workflow first.
         </p>

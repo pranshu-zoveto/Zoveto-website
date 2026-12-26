@@ -38,7 +38,7 @@ export function IndustryClient({ slug }: { slug: string }) {
           <div className="flex flex-wrap gap-3">
             <Link href={EARLY_ACCESS_CTA_HREF}>
               <Button variant="primary" size="lg" className="min-h-[48px] w-full sm:w-auto px-5">
-                Request early access
+                Book a Demo
               </Button>
             </Link>
             <Link href="/pricing">
@@ -275,7 +275,7 @@ export function IndustryClient({ slug }: { slug: string }) {
         <div className="flex flex-wrap gap-3">
           <Link href={EARLY_ACCESS_CTA_HREF}>
             <Button variant="primary" size="lg" className="min-h-[48px] px-8">
-              Request early access
+              Book a Demo
             </Button>
           </Link>
           <Link href="/pricing">

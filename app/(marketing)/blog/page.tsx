@@ -91,7 +91,7 @@ export default async function BlogIndexPage({ searchParams }: { searchParams: { 
             See Zoveto in action for your business.
           </Text>
           <Text variant="body-lg" className="mb-8 text-muted">
-            Request early access and start a 15-day trial tailored to distributors, manufacturers, or spare parts dealers.
+            Book a Demo and start a 15-day trial tailored to distributors, manufacturers, or spare parts dealers.
           </Text>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href={EARLY_ACCESS_CTA_HREF}>
@@ -100,7 +100,7 @@ export default async function BlogIndexPage({ searchParams }: { searchParams: { 
                 size="lg"
                 className="gap-2 rounded-xl border border-blue/80 px-6 shadow-[0_8px_24px_rgba(0,113,227,0.26)] transition-shadow hover:shadow-[0_10px_30px_rgba(0,113,227,0.32)]"
               >
-                Request early access <ArrowRight size={15} className="shrink-0" />
+                Book a Demo <ArrowRight size={15} className="shrink-0" />
               </Button>
             </Link>
           </div>

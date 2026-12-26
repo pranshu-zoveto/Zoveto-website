@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { ZOVETO_ORGANIZATION_DESCRIPTION, ZOVETO_SITE_DEFAULT_TITLE } from "@/lib/brand-entity";
+import { LEGAL_ENTITY_NAME } from "@/lib/legal-entity";
 import { BRAND_LOGO_ICON } from "@/lib/branding";
 import { OG_IMAGE_ALT, OG_IMAGE_PATH } from "@/lib/og-image";
 import { TWITTER_HANDLE } from "@/lib/social";
@@ -48,9 +49,9 @@ export const metadata: Metadata = {
     "unified ERP WMS CRM",
     "operations software",
   ],
-  authors: [{ name: "Zoveto Technologies" }],
-  creator: "Zoveto Technologies",
-  publisher: "Zoveto Technologies",
+  authors: [{ name: LEGAL_ENTITY_NAME }],
+  creator: LEGAL_ENTITY_NAME,
+  publisher: LEGAL_ENTITY_NAME,
   openGraph: {
     type: "website",
     locale: "en_IN",

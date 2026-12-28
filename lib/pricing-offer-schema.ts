@@ -2,7 +2,7 @@ import { BUNDLES, FMCG_COSMETICS_PLAN, MODULES } from "@/lib/pricing-modules";
 import { siteUrl } from "@/lib/site";
 
 /** Public INR catalog used by visible pricing cards and JSON-LD Offer markup. */
-export const PUBLIC_TRIAL_OFFER_NOTE = "15-day free trial. Prices exclude GST.";
+export const PUBLIC_TRIAL_OFFER_NOTE = "14-day free trial. Prices exclude GST.";
 
 export type MonthlyUnitPriceSpecification = {
   "@type": "UnitPriceSpecification";

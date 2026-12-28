@@ -19,7 +19,7 @@ export function FmcgPlanCard({
   const cta =
     currency === "usd"
       ? { href: `/contact?intent=usd-pricing&slug=${plan.id}`, label: "Talk to sales" }
-      : { href: plan.ctaHref, label: "Start 15-day free trial" };
+      : { href: plan.ctaHref, label: "Start 14-day free trial" };
   const titleId = `${idPrefix}-plan-fmcg`;
   return (
     <article

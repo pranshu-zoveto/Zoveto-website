@@ -93,7 +93,7 @@ export function SparePartsPhase1Sections() {
           Book a Demo
         </Text>
         <Text variant="body-base" className="mb-6 max-w-2xl text-pretty text-muted">
-          Start a 15-day trial on the plan that fits your spare parts operation. Qualified teams are reviewed before
+          Start a 14-day trial on the plan that fits your spare parts operation. Qualified teams are reviewed before
           workspace access opens.
         </Text>
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">

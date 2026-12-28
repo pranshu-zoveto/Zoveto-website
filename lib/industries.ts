@@ -935,16 +935,16 @@ export const industries: IndustryWithIcon[] = [
     proofPoints: [
       "The stone sales desk is in the product today: My Day, leads, lead pools, accounts, opportunities, lot catalogue, campaigns, insights and reports.",
       "A stone-only company sees the desk it needs, without unrelated modules crowding the menu.",
-      "Try it with your own items: qualified teams get a 15-day free trial. There is no free tier.",
+      "Try it with your own items: qualified teams get a 14-day free trial. There is no free tier.",
     ],
     homepageFeatures: [
       "WhatsApp follow-ups in CRM",
       "Collections on overdue rupees",
       "Godown stock sales can quote",
-      "Tally stays the books",
+      "Books on the same record",
     ],
     directAnswer:
-      "Marble, granite and tile traders need software that remembers what was promised, shows what is free in the yard, and chases what is overdue.\nZoveto puts enquiries, stock, dispatch, GST invoices and collections on one record, and your books can stay in Tally.",
+      "Marble, granite and tile traders need software that remembers what was promised, shows what is free in the yard, and chases what is overdue.\nZoveto puts enquiries, stock, dispatch, GST invoices, collections and the books on one record.",
     faqs: [
       {
         q: "Does Zoveto track individual marble slabs?",
@@ -955,8 +955,8 @@ export const industries: IndustryWithIcon[] = [
         a: "The inventory module tracks lots and batches, which is where a tile production lot belongs. Shade and grade rules differ from one distributor to the next, so bring one design with two lots to the demo and check the picking on screen.",
       },
       {
-        q: "Do we have to leave Tally?",
-        a: "No. Tally, Busy or Marg can stay your statutory books while Zoveto runs enquiries, stock, dispatch and collections. For Tally there is a one-way XML export from Zoveto.",
+        q: "What happens to Tally if we move?",
+        a: "Zoveto is a standalone Company Operating System, including the books. Many stone traders currently keep accounts in Tally. After cutover, past years can stay in Tally as a read-only archive, and a one-way XML export can open the books for your CA.",
       },
       {
         q: "Can one order be dispatched and billed in parts?",

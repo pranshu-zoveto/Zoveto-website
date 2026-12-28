@@ -20,7 +20,7 @@ export type SeoLandingDepth = {
 
 const COMMON_FAQ_TRIAL: SeoLandingFaq = {
   q: "How do we start with Zoveto?",
-  a: "Book a founder-led walkthrough (about 20 minutes) with one real workflow from your business. Qualified teams get a 15-day free trial on the plan they choose, with onboarding scoped to their sites and data.",
+  a: "Book a founder-led walkthrough (about 20 minutes) with one real workflow from your business. Qualified teams get a 14-day free trial on the plan they choose, with onboarding scoped to their sites and data.",
 };
 
 export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
@@ -218,7 +218,7 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       {
         h2: "Honest limits",
         paragraphs: [
-          "Zoveto is not a like-for-like replacement for Tally if you only need voucher-based accounting for a CA. Many businesses keep their history in Tally as an archive while operations and new billing run in Zoveto. We help you decide that during the walkthrough instead of after the purchase.",
+          "Zoveto is not a like-for-like replacement for Tally if you only need voucher-based accounting for a CA. When a business moves, Zoveto runs as a standalone Company Operating System, including new billing and the books. Past years can stay in Tally as a read-only archive. We help you decide that during the walkthrough instead of after the purchase.",
         ],
       },
     ],
@@ -229,7 +229,7 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       },
       {
         q: "Is there free software like Tally?",
-        a: "ERPNext and Odoo Community are open source and free to license, but most businesses pay a partner to implement and support them. Zoveto has no free plan; qualified teams get a 15-day free trial.",
+        a: "ERPNext and Odoo Community are open source and free to license, but most businesses pay a partner to implement and support them. Zoveto has no free plan; qualified teams get a 14-day free trial.",
       },
       {
         q: "Which Tally alternative is best for inventory and warehouse?",
@@ -247,7 +247,7 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/blog/tally-vs-zoveto-cloud-erp-india", label: "Tally vs cloud ERP" },
       { href: "/gst-billing-software-india", label: "GST billing software" },
       { href: "/erp-software-distributors-india", label: "ERP for distributors" },
-      { href: "/blog/order-to-cash-software-beside-tally", label: "Order to cash software for Indian SMBs" },
+      { href: "/blog/order-to-cash-software-for-msme-distributors", label: "Order to cash software for Indian SMBs" },
     ],
   },
 
@@ -268,7 +268,7 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/inventory-management-software-india", label: "Inventory management" },
       { href: "/implementation", label: "Implementation path" },
       { href: "/migrate-from-excel", label: "Migrate from Excel" },
-      { href: "/blog/order-to-cash-software-beside-tally", label: "Order to cash software for Indian SMBs" },
+      { href: "/blog/order-to-cash-software-for-msme-distributors", label: "Order to cash software for Indian SMBs" },
     ],
   },
 

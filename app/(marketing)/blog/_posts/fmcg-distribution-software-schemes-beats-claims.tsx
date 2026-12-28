@@ -100,7 +100,9 @@ export default function FmcgDistributionSoftwareSchemesBeatsClaims() {
       <p>
         See the <Link href="/industries/distribution">distribution workflow</Link>, the{" "}
         <Link href="/erp-software-distributors-india">ERP for distributors</Link> page, or read{" "}
-        <Link href="/blog/fmcg-erp-software-2027">what FMCG ERP should include</Link>.
+        <Link href="/blog/fmcg-erp-software-2027">what FMCG ERP should include</Link>. If outlet outstanding or van
+        dispatch still lives in a sheet, the free{" "}
+        <Link href="/templates">dealer credit and dispatch templates</Link> are a simple daily check.
       </p>
 
       <h2>Frequently asked questions</h2>

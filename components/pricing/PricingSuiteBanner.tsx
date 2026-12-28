@@ -100,7 +100,7 @@ export function PricingSuiteBanner({
             "h-12 w-full min-w-[13.5rem] lg:w-auto",
           )}
         >
-          {currency === "usd" ? "Talk to sales" : "Start 15-day free trial"}
+          {currency === "usd" ? "Talk to sales" : "Start 14-day free trial"}
         </Link>
       </div>
     </article>

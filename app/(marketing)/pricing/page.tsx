@@ -15,7 +15,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: "Zoveto Pricing: Modular ERP Plans for Indian SMEs",
   description:
-    "Modular pricing for WMS, ERP, CRM, HRMS and Intelligence, or save with a bundle. Every plan starts with a 15-day free trial. Prices exclude GST.",
+    "Modular pricing for WMS, ERP, CRM, HRMS and Intelligence, or save with a bundle. Every plan starts with a 14-day free trial. Prices exclude GST.",
   alternates: { canonical: canonicalUrl("/pricing") },
   openGraph: {
     title: "Zoveto pricing | Modular — pick what you need",

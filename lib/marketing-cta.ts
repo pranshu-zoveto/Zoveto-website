@@ -11,7 +11,7 @@ export const EARLY_ACCESS_CTA_HREF = "/contact#demo" as const;
 /** Compact label for tight nav slots on mobile */
 export const EARLY_ACCESS_CTA_LABEL_SHORT = "Book a Demo";
 /** Self-serve trial CTA used on paid pricing cards */
-export const TRIAL_CTA_LABEL = "Start 15-day free trial";
+export const TRIAL_CTA_LABEL = "Start 14-day free trial";
 /** Secondary navigation CTA for plans */
 export const VIEW_PRICING_CTA_LABEL = "View pricing";
 export const VIEW_PRICING_CTA_HREF = "/pricing" as const;

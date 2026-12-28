@@ -20,7 +20,7 @@ The "looks AI/templated" feeling is real, but it's coming from three other place
 3. 3 of 8 Compare pages (Vyapar, Freshsales, GoHighLevel) are literally generated from one function that splices 4 short strings into fixed sentence templates — same sentences, competitor name swapped — sitting on the same URL structure as 5 other Compare pages that are genuinely, distinctly written.
 4. 3 of 9 Module pages (Procurement, Export, MRO) fall through to a hardcoded generic hero/mockup ("Accountable execution, without the manual chase.") that could belong to any SaaS product, and render one fewer section than the other 6 modules.
 5. A fully-specified, well-thought-out type scale and two spacing systems exist in the codebase and are **almost entirely unused** — 0% adoption on the type scale specifically — so every heading size on the site was hand-tuned per component instead (78 distinct arbitrary text sizes, 17 unique `clamp()` expressions).
-6. CTA labeling is fragmented: 10-12 near-synonymous phrases ("Request early access," "Request Setup," "Request demo," "Book implementation demo," "Start free trial," "Start 15-day free trial"...) for what are functionally 2 actions, and one Compare page shows **4 separate CTA buttons** in the first screen.
+6. CTA labeling is fragmented: 10-12 near-synonymous phrases ("Request early access," "Request Setup," "Request demo," "Book implementation demo," "Start free trial," "Start 14-day free trial"...) for what are functionally 2 actions, and one Compare page shows **4 separate CTA buttons** in the first screen.
 
 **What already looks genuinely good — do not touch:**
 - The hero concept (locked) is distinctive and the one thing on this site that couldn't have come from a template.

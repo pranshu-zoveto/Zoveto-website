@@ -37,7 +37,7 @@ import ErpImplementationChecklist from "@/app/(marketing)/blog/_posts/erp-implem
 import FmcgDistributionSoftwareSchemesBeatsClaims from "@/app/(marketing)/blog/_posts/fmcg-distribution-software-schemes-beats-claims";
 import HowToChooseErpSoftwareChecklist from "@/app/(marketing)/blog/_posts/how-to-choose-erp-software-checklist";
 import ErpForMsmeDistributorsIndia from "@/app/(marketing)/blog/_posts/erp-for-msme-distributors-india";
-import OrderToCashSoftwareBesideTally from "@/app/(marketing)/blog/_posts/order-to-cash-software-beside-tally";
+import OrderToCashSoftwareForMsmeDistributors from "@/app/(marketing)/blog/_posts/order-to-cash-software-for-msme-distributors";
 import ErpImplementation90DayPlan from "@/app/(marketing)/blog/_posts/erp-implementation-90-day-plan";
 import InventorySoftwareSmallBusinessBuyersGuide from "@/app/(marketing)/blog/_posts/inventory-software-small-business-buyers-guide";
 import prisma from "@/lib/db";
@@ -50,7 +50,7 @@ import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 /** Maps slug → the corresponding content component. Add every new post here. */
 const POST_CONTENT_MAP: Record<string, ComponentType> = {
   "how-to-choose-erp-software-checklist": HowToChooseErpSoftwareChecklist,
-  "order-to-cash-software-beside-tally": OrderToCashSoftwareBesideTally,
+  "order-to-cash-software-for-msme-distributors": OrderToCashSoftwareForMsmeDistributors,
   "erp-for-msme-distributors-india": ErpForMsmeDistributorsIndia,
   "fmcg-distribution-software-schemes-beats-claims": FmcgDistributionSoftwareSchemesBeatsClaims,
   "erp-implementation-checklist": ErpImplementationChecklist,
@@ -85,7 +85,7 @@ const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
     {
       question: "Should we replace Tally when we buy an ERP?",
       answer:
-        "Not necessarily. Many businesses move operations such as orders, stock and dispatch first and keep the books in Tally for their CA. Decide this before the demos so you judge each system against the right job.",
+        "If the business has outgrown voucher-only accounting, plan to move operations and the books onto one system. Past years can stay in Tally as a read-only archive. Decide this before the demos so you judge each system against the right job.",
     },
     {
       question: "What is a scripted ERP demo?",
@@ -98,7 +98,7 @@ const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
         "Demos that never use your data, core workflows answered with customisation and no date, stock shown as a single number, no named owner for data migration, and vague answers about exporting your data.",
     },
   ],
-  "order-to-cash-software-beside-tally": [
+  "order-to-cash-software-for-msme-distributors": [
     {
       question: "What is order to cash?",
       answer:
@@ -132,9 +132,9 @@ const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
         "Yes. Zoveto is a Company Operating System for Indian manufacturers, distributors and traders. For distributors it connects sales orders, stock reservation, warehouse picking and dispatch, GST invoicing and receivables on one posted record.",
     },
     {
-      question: "Can we keep using Tally?",
+      question: "What happens to Tally if we move to Zoveto?",
       answer:
-        "Zoveto is not a like-for-like replacement of Tally for voucher-only accounting. It is aimed at the operational work that usually sits in Excel and WhatsApp beside Tally: inventory, warehouse execution, dealer follow-up and GST billing that follows what actually shipped. Discuss your current Tally setup on the walkthrough so the fit is clear before rollout.",
+        "Zoveto is a standalone Company Operating System, including the books. Many distributors currently keep accounts in Tally. After cutover, past years can stay in Tally as a read-only archive, and a one-way XML export can open the books for your CA. Discuss your current Tally setup on the walkthrough so the fit is clear before rollout.",
     },
     {
       question: "Does Zoveto handle stock across multiple godowns?",
@@ -149,7 +149,7 @@ const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
     {
       question: "How do we try Zoveto?",
       answer:
-        "Zoveto is generally available. Book a founder-led walkthrough of about 20 minutes. Qualified teams get a 15-day free trial on the plan they choose.",
+        "Zoveto is generally available. Book a founder-led walkthrough of about 20 minutes. Qualified teams get a 14-day free trial on the plan they choose.",
     },
   ],
   "fmcg-distribution-software-schemes-beats-claims": [
@@ -297,9 +297,9 @@ const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
       answer: "Not on day one. They help most once you have more than a few hundred items or several people picking.",
     },
     {
-      question: "Can inventory software work with Tally?",
+      question: "What if our stock currently lives next to Tally?",
       answer:
-        "Many teams keep Tally for books and run operations in another system. Ask how stock and invoices reach your accounts and how often.",
+        "Many small businesses currently keep books in Tally and stock in a separate sheet. Ask whether the system you buy becomes the operating record for stock and invoices, or only another place to retype them. If you plan to move off Tally, read the migration guide.",
     },
   ],
   "cosmetic-formulation-management": [
@@ -441,7 +441,7 @@ const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
     {
       question: "Does Zoveto work offline?",
       answer:
-        "Zoveto is cloud-based and requires internet access. For businesses in areas with unreliable connectivity, we recommend Tally or a hybrid approach where Zoveto is used at head office and Tally at remote locations.",
+        "Zoveto is cloud-based and requires internet access. For businesses in areas with unreliable connectivity, Tally may still be the better fit if accounting is the only workload. A split where head office and remote sites keep separate live books is not the recommended setup.",
     },
     {
       question: "How long does it take to switch from Tally to Zoveto?",
@@ -470,7 +470,12 @@ export async function generateMetadata({
   const { slug } = await resolveSlugParams(params);
   
   const staticPost = getBlogPost(slug);
-  const dbPost = await prisma.blogPost.findUnique({ where: { slug } });
+  let dbPost = null;
+  try {
+    dbPost = await prisma.blogPost.findUnique({ where: { slug } });
+  } catch {
+    dbPost = null;
+  }
   
   if (!staticPost && !dbPost) return {};
   
@@ -509,7 +514,12 @@ export default async function BlogPostPage({
   const { slug } = await resolveSlugParams(params);
   
   const staticPost = getBlogPost(slug);
-  const dbPost = await prisma.blogPost.findUnique({ where: { slug } });
+  let dbPost = null;
+  try {
+    dbPost = await prisma.blogPost.findUnique({ where: { slug } });
+  } catch {
+    dbPost = null;
+  }
 
   if (!staticPost && !dbPost) notFound();
 
@@ -682,7 +692,7 @@ export default async function BlogPostPage({
                 Ready to see it live?
               </p>
               <h2 className="mb-3 text-xl font-bold tracking-tight text-foreground">Book a Demo for your business.</h2>
-              <p className="mb-6 text-sm text-muted">15-day trial. Your industry context. Reviewed before workspace opens.</p>
+              <p className="mb-6 text-sm text-muted">14-day trial. Your industry context. Reviewed before workspace opens.</p>
               <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
                 <Link href={EARLY_ACCESS_CTA_HREF}>
                   <Button

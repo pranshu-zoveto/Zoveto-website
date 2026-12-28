@@ -20,7 +20,7 @@ const FAQ_CATEGORIES: FAQCategory[] = [
       {
         question: "Does Zoveto replace Tally?",
         answer:
-          "Zoveto runs your operations and keeps double-entry books: P&L, balance sheet and cash flow from the ledger, GSTR-1/3B packs and bank reconciliation. A one-way XML export lets your CA open the books in Tally. It is not a like-for-like copy of Tally for voucher-only accounting; many teams keep past years in Tally as an archive and run operations in Zoveto.",
+          "Zoveto runs your operations and keeps double-entry books: P&L, balance sheet and cash flow from the ledger, GSTR-1/3B packs and bank reconciliation. A one-way XML export lets your CA open the books in Tally. It is not a like-for-like copy of Tally for voucher-only accounting. After cutover, past years can stay in Tally as a read-only archive.",
       },
       {
         question: "Does it handle GST, e-invoices and e-way bills?",
@@ -30,7 +30,7 @@ const FAQ_CATEGORIES: FAQCategory[] = [
       {
         question: "How do we get started, and what does it cost?",
         answer:
-          "Book a founder-led walkthrough (about 20 minutes). Qualified teams get a 15-day free trial on the plan they choose and go live one workflow at a time. Pricing is monthly: single modules from ₹5,999, Operations Suite at ₹14,999, and Business OS at ₹45,000 with every module, full Zovi and unlimited users (excluding GST).",
+          "Book a founder-led walkthrough (about 20 minutes). Qualified teams get a 14-day free trial on the plan they choose and go live one workflow at a time. Pricing is monthly: single modules from ₹5,999, Operations Suite at ₹14,999, and Business OS at ₹45,000 with every module, full Zovi and unlimited users (excluding GST).",
       },
       {
         question: "Is our business data secure?",

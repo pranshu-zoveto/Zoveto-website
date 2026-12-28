@@ -18,22 +18,22 @@ export const EXCEL_TEMPLATES_PATH = "/templates" as const;
 
 export const EXCEL_TEMPLATES: readonly ExcelTemplate[] = [
   {
-    slug: "tally-vs-godown-stock-reconciliation",
-    title: "Tally vs Godown Stock Reconciliation Sheet",
+    slug: "books-vs-godown-stock-reconciliation",
+    title: "Books vs Godown Stock Reconciliation Sheet",
     summary:
-      "Compare Tally closing stock with the physical godown count, then record the quantity and rupee difference.",
+      "Compare books closing stock with the physical godown count, then record the quantity and rupee difference.",
     solves:
-      "Your Tally closing stock and the stock actually sitting in the godown can drift apart. Goods may be received but the GRN is not posted, dispatches may go out before the entry is made, items may be damaged, or the unit in Tally may not match the unit counted on the shelf. This sheet puts both numbers side by side, shows the difference in quantity and in rupees, and records why it happened and who will fix it.",
+      "Your books closing stock and the stock actually sitting in the godown can drift apart. Goods may be received but the GRN is not posted, dispatches may go out before the entry is made, items may be damaged, or the unit in the books may not match the unit counted on the shelf. If the books currently sit in Tally, export that closing quantity and compare it with the count. This sheet puts both numbers side by side, shows the difference in quantity and in rupees, and records why it happened and who will fix it.",
     insides: [
       "Instructions sheet with a step by step count and reconciliation process",
-      "Stock Reconciliation sheet with SKU Code, Item Name, Godown / Location, Unit, Tally Closing Qty, Physical Godown Qty, Variance Qty, Unit Cost, Variance Value, Root Cause Category, Action Owner and Status",
+      "Stock Reconciliation sheet with SKU Code, Item Name, Godown / Location, Unit, Books Closing Qty, Physical Godown Qty, Variance Qty, Unit Cost, Variance Value, Root Cause Category, Action Owner and Status",
       "Root Cause dropdown: Pending GRN, Unposted Dispatch, Damage/Shortage, Batch/Unit Mismatch, Ok",
       "Summary Dashboard with line counts, shortage and excess value, and a breakdown by root cause and status",
       "5 sample rows marked [Example Data] that you can replace with your own items",
     ],
     downloadLabel: "Download Stock Reconciliation Template",
-    fileName: "tally_vs_godown_stock_reconciliation_zoveto.xlsx",
-    href: "/templates/tally_vs_godown_stock_reconciliation_zoveto.xlsx",
+    fileName: "books_vs_godown_stock_reconciliation_zoveto.xlsx",
+    href: "/templates/books_vs_godown_stock_reconciliation_zoveto.xlsx",
   },
   {
     slug: "dealer-credit-outstanding-followup-tracker",

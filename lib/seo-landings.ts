@@ -513,7 +513,7 @@ const landings: SeoLanding[] = [
       },
       {
         q: "How can we try it on our own warehouse?",
-        a: "Book a founder-led walkthrough with one real day of receiving and dispatch from your godown. Qualified teams get a 15-day free trial on the plan they choose; there is no free tier.",
+        a: "Book a founder-led walkthrough with one real day of receiving and dispatch from your godown. Qualified teams get a 14-day free trial on the plan they choose; there is no free tier.",
       },
     ],
     deepLink: { href: "/modules/wms", label: "Explore WMS capabilities" },
@@ -663,7 +663,7 @@ const landings: SeoLanding[] = [
       },
       {
         q: "How do we start?",
-        a: "Book a founder-led walkthrough with your item list and one week of stock movements. Qualified teams get a 15-day free trial on the plan they choose; there is no free tier.",
+        a: "Book a founder-led walkthrough with your item list and one week of stock movements. Qualified teams get a 14-day free trial on the plan they choose; there is no free tier.",
       },
     ],
     deepLink: { href: "/modules/inventory", label: "Explore inventory capabilities" },
@@ -871,7 +871,7 @@ const landings: SeoLanding[] = [
       },
       {
         q: "Can we buy HR and payroll without the rest of Zoveto?",
-        a: "Yes. HRMS is sold as its own module and can be combined with inventory, CRM or finance later on the same record. See the pricing page, or book a walkthrough for a 15-day free trial if you qualify.",
+        a: "Yes. HRMS is sold as its own module and can be combined with inventory, CRM or finance later on the same record. See the pricing page, or book a walkthrough for a 14-day free trial if you qualify.",
       },
     ],
     deepLink: { href: "/product/biometric-attendance", label: "See biometric attendance with payroll" },
@@ -1128,16 +1128,15 @@ const landings: SeoLanding[] = [
       "Move from Tally to an ERP without breaking GST or the books: what to export, cutover date, opening balances, open bills, invoice series and parallel run.",
     h1: "How to migrate from Tally to an ERP",
     directAnswer:
-      "Move masters, opening balances, open bills and opening stock as of one clean cutover date, and leave past vouchers in Tally as a read-only archive.\nDecide first whether Zoveto takes over only operations (orders, stock, dispatch) or the books as well, because that choice sets everything else.",
+      "Move masters, opening balances, open bills and opening stock as of one clean cutover date, and leave past vouchers in Tally as a read-only archive.\nZoveto is a standalone Company Operating System, so the planned move covers operations and the books together.",
     intro:
       "This guide is for Indian distributors, traders and manufacturers whose books are in Tally but whose orders, stock and dispatch live in Excel and WhatsApp. It covers what to export, how to pick the cutover date, how to keep GST invoice numbering and opening balances clean, and how long to run both systems side by side.",
     sections: [
       {
-        h2: "First decide what is moving: operations, or operations and books",
+        h2: "Plan the cutover as one operating record, including the books",
         paragraphs: [
-          "Most migration plans go wrong because nobody agreed on the scope. There are two honest shapes, and both are common.",
-          "Operations first. Quotations, sales orders, stock by godown, picking, dispatch and collection follow-ups move to Zoveto. Tally, Busy or Marg stays the statutory ledger for now. This is the smaller move and suits teams where accounts is under control but everything before the invoice is not.",
-          "Full cutover. Zoveto also becomes the book of record: tax invoices, collections, vendor bills and the cashbook post to one ledger, and P&L, balance sheet, cash flow and GSTR-1/3B packs come from it. Past years stay in Tally. For your CA, Zoveto has a one-way XML export so the books can still be opened in Tally.",
+          "Most migration plans go wrong because nobody agreed on the scope. Zoveto is a standalone Company Operating System for Indian MSME manufacturers, distributors and traders, so the planned move covers quotations, sales orders, stock, dispatch, collections and the books.",
+          "Tax invoices, collections, vendor bills and the cashbook post to one ledger, and P&L, balance sheet, cash flow and GSTR-1/3B packs come from it. Past years stay in Tally as a read-only archive. For your CA, Zoveto has a one-way XML export so the books can still be opened in Tally.",
         ],
       },
       {
@@ -1191,8 +1190,8 @@ const landings: SeoLanding[] = [
     ],
     faqs: [
       {
-        q: "Can we keep Tally for accounts and move only operations to Zoveto?",
-        a: "Yes. Many teams start that way: orders, stock, dispatch and collections run in Zoveto while Tally, Busy or Marg stays the statutory books. You can move the books later from a clean month or financial-year start.",
+        q: "Do we move only operations, or the books as well?",
+        a: "That is not the recommended setup. Zoveto is a standalone Company Operating System, including the books. Move masters, opening balances, open bills and opening stock as of the cutover date, and keep past years in Tally as a read-only archive.",
       },
       {
         q: "Do we have to migrate all our old Tally vouchers?",
@@ -1212,7 +1211,7 @@ const landings: SeoLanding[] = [
       },
       {
         q: "How do we plan our own migration with Zoveto?",
-        a: "Book a founder-led walkthrough with your Tally setup in mind: number of GSTINs, godowns, items and open bills. Qualified teams get a 15-day free trial, and onboarding is scoped to their data and sites.",
+        a: "Book a founder-led walkthrough with your Tally setup in mind: number of GSTINs, godowns, items and open bills. Qualified teams get a 14-day free trial, and onboarding is scoped to their data and sites.",
       },
     ],
     deepLink: { href: "/compare/tally-vs-zoveto", label: "Compare Tally and Zoveto" },

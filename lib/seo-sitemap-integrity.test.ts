@@ -83,6 +83,7 @@ describe("sitemap integrity", () => {
       "/blog/erp-crm-wms-one-platform",
       "/blog/ai-agents-for-inventory-management",
       "/blog/best-erp-software-comparison-india",
+      "/blog/order-to-cash-software-beside-tally",
     ];
 
     for (const url of staleUrls) {

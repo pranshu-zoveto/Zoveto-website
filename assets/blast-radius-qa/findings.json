@@ -286,7 +286,7 @@
             "cls": "mb-5 flex h-10 w-full items-center justify-center rounded-lg border text-sm font",
             "ratio": 1.12,
             "border": "rgb(228, 228, 231)",
-            "text": "Start 15-day free trial"
+            "text": "Start 14-day free trial"
           },
           {
             "tag": "DIV",
@@ -300,7 +300,7 @@
             "cls": "mb-5 flex h-10 w-full items-center justify-center rounded-lg border text-sm font",
             "ratio": 1.12,
             "border": "rgb(228, 228, 231)",
-            "text": "Start 15-day free trial"
+            "text": "Start 14-day free trial"
           },
           {
             "tag": "SPAN",
@@ -477,7 +477,7 @@
             "cls": "mb-5 flex h-10 w-full items-center justify-center rounded-lg border text-sm font",
             "ratio": 1.12,
             "border": "rgb(228, 228, 231)",
-            "text": "Start 15-day free trial"
+            "text": "Start 14-day free trial"
           },
           {
             "tag": "DIV",
@@ -491,7 +491,7 @@
             "cls": "mb-5 flex h-10 w-full items-center justify-center rounded-lg border text-sm font",
             "ratio": 1.12,
             "border": "rgb(228, 228, 231)",
-            "text": "Start 15-day free trial"
+            "text": "Start 14-day free trial"
           },
           {
             "tag": "SPAN",

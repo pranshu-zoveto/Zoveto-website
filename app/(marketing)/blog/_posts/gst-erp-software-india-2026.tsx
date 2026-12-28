@@ -146,6 +146,8 @@ export default function GstErpSoftwareIndia2026() {
           warehouse management system
         </Link>{" "}
         that checks cost and HSN on each line before goods leave keeps the invoice and the e-way bill matched to what shipped.
+        If that check still happens in a spreadsheet, the free{" "}
+        <Link href="/templates">dispatch vs GST invoice checklist</Link> flags quantity mismatches before month end.
       </p>
 
       <h3>6. HSN/SAC Code Management</h3>

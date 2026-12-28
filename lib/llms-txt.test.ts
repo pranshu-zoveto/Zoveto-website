@@ -30,7 +30,7 @@ describe("llms.txt", () => {
   it("states official facts and no banned claims", () => {
     const txt = buildLlmsTxt();
     assert.match(txt, /\+91 92173 80146/);
-    assert.match(txt, /15-day free trial/);
+    assert.match(txt, /14-day free trial/);
     assert.match(txt, /no free plan or free tier/i);
     assert.match(txt, /Business hours: Monday to Friday, 10:00 AM to 7:00 PM IST/);
     assert.match(txt, /Pranshu Gupta, Founder/);

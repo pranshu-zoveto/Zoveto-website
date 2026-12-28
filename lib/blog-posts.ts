@@ -38,7 +38,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "An ERP vendor scorecard with three vendors scored on stock reservation, invoice from dispatch and industry fit, beside a card with a scripted demo using one real order",
   },
   {
-    slug: "order-to-cash-software-beside-tally",
+    slug: "order-to-cash-software-for-msme-distributors",
     title: "Order to Cash Software for Indian Distributors and Traders",
     seoTitle: "Order to Cash Software for Indian SMBs",
     subtitle: "One Company Operating System from CRM and orders through inventory, dispatch, GST invoicing and finance.",
@@ -48,7 +48,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readingTime: "5 min read",
     category: "ERP Guide",
     tags: ["order to cash software", "quotation to dispatch", "distributor receivables", "company operating system", "gst invoicing"],
-    coverImage: "/blog/covers/order-to-cash-software-beside-tally.jpg",
+    coverImage: "/blog/covers/order-to-cash-software-for-msme-distributors.jpg",
     coverWidth: 1600,
     coverHeight: 900,
     coverImageAlt:

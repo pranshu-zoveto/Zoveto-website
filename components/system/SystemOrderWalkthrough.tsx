@@ -105,7 +105,7 @@ export function SystemOrderWalkthrough() {
           See your own order go through it
         </h2>
         <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-muted md:text-base">
-          The demo is a walkthrough on your items and customers. Qualified teams then get a 15-day free trial.
+          The demo is a walkthrough on your items and customers. Qualified teams then get a 14-day free trial.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href={EARLY_ACCESS_CTA_HREF}>

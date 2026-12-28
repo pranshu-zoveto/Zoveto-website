@@ -118,7 +118,7 @@ export const operationalProofs: OperationalProof[] = [
       },
       {
         q: "How can we see this on our own stock?",
-        a: "Book a founder-led walkthrough with your item list and a day of receiving and dispatch from one godown. Qualified teams get a 15-day free trial on the plan they choose; there is no free tier.",
+        a: "Book a founder-led walkthrough with your item list and a day of receiving and dispatch from one godown. Qualified teams get a 14-day free trial on the plan they choose; there is no free tier.",
       },
     ],
     related: [

@@ -34,7 +34,7 @@ const os = BUNDLES.find((b) => b.id === "business-os")!;
 function ctaFor(c: PricingCurrency, slug: string, trialHref: string) {
   return c === "usd"
     ? { href: `/contact?intent=usd-pricing&slug=${slug}`, label: "Talk to sales" }
-    : { href: trialHref, label: "Start 15-day free trial" };
+    : { href: trialHref, label: "Start 14-day free trial" };
 }
 
 /** Homepage pricing: industry switch (Traders / FMCG & Cosmetics), monthly/yearly, INR/USD. */
@@ -55,7 +55,7 @@ export function HomePricing() {
             Simple pricing for your industry.
           </h2>
           <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-muted">
-            Pick your industry to see your price. Every plan starts with a 15-day free trial and founder-led onboarding.
+            Pick your industry to see your price. Every plan starts with a 14-day free trial and founder-led onboarding.
           </p>
         </div>
 

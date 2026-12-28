@@ -8,7 +8,7 @@ const SCORECARD = [
   ["Stock is reserved when the order is confirmed", "High", "Two people cannot promise the same units"],
   ["Invoice comes from what was dispatched", "High", "No retyping by accounts"],
   ["Industry fit: batches and expiry, or BOM and production stages", "High", "Shown on screen, not on a slide"],
-  ["Accounts and CA plan agreed", "Medium", "What stays in Tally, what moves, who signs off"],
+  ["Accounts and CA plan agreed", "Medium", "What moves to the new books, what stays as archive, who signs off"],
   ["Roles, approvals and audit trail", "Medium", "Each user sees only their work; changes are logged"],
   ["Data migration scope and owner", "Medium", "Masters, opening stock and balances, named owner"],
   ["Data export and exit terms", "Medium", "You can take your data out in a usable format"],
@@ -43,8 +43,9 @@ export default function HowToChooseErpSoftwareChecklist() {
           to production and dispatch. One page each: who does what, on which document, and where it goes wrong today.
         </li>
         <li>
-          <strong>Decide what stays where.</strong> Many businesses should keep their books and CA in Tally and move
-          operations first. Decide this before the demos, so you judge each system against the right job.
+          <strong>Decide the cutover scope.</strong> If orders, stock and dispatch have outgrown the books, plan to
+          move operations and the books together. Past years can stay in Tally as a read-only archive. Decide this
+          before the demos, so you judge each system against the right job.
         </li>
         <li>
           <strong>Name an owner for the data.</strong> Item masters, parties, units, tax rates, opening stock and opening
@@ -141,13 +142,14 @@ export default function HowToChooseErpSoftwareChecklist() {
         stock at the right location, the warehouse picks against it, and the GST invoice is generated from what shipped.
         For FMCG and cosmetics it tracks batches with FIFO or FEFO; for manufacturers,{" "}
         <Link href="/ppic-software">PPIC</Link> checks raw and packing material against live stock before a date is
-        promised. If your CA wants to stay in Tally, a one-way export lets them open the books there. Zoveto is not a
-        like-for-like replacement of Tally for voucher-only accounting.
+        promised. Zoveto is a standalone Company Operating System, including the books. A one-way XML export can open
+        those books for a CA who still works in Tally. Zoveto is not a like-for-like replacement of Tally for
+        voucher-only accounting.
       </p>
       <p>
         Bring your own order to a <Link href="/contact#demo">founder-led walkthrough</Link> and score us with the same
         checklist. Related reading: <Link href="/blog/erp-for-msme-distributors-india">ERP for MSME distributors in
-        India</Link>, <Link href="/blog/order-to-cash-software-beside-tally">order to cash software</Link>,{" "}
+        India</Link>, <Link href="/blog/order-to-cash-software-for-msme-distributors">order to cash software</Link>,{" "}
         <Link href="/blog/inventory-software-small-business-buyers-guide">inventory software buyer&apos;s guide</Link>{" "}
         and <Link href="/migrate-from-tally">how to migrate from Tally</Link>.
       </p>
@@ -172,8 +174,9 @@ export default function HowToChooseErpSoftwareChecklist() {
         <details className="blog-faq__item">
           <summary className="blog-faq__question">Should we replace Tally when we buy an ERP?</summary>
           <p className="blog-faq__answer">
-            Not necessarily. Many businesses move operations such as orders, stock and dispatch first and keep the books
-            in Tally for their CA. Decide this before the demos so you judge each system against the right job.
+            If the business has outgrown voucher-only accounting, plan to move operations and the books onto one
+            system. Past years can stay in Tally as a read-only archive. Decide this before the demos so you judge each
+            system against the right job.
           </p>
         </details>
         <details className="blog-faq__item">

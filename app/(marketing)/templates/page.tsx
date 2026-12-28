@@ -42,12 +42,12 @@ const faqs = [
 export const metadata: Metadata = {
   title: "Free Excel Templates for Indian Distributors | Zoveto",
   description:
-    "Free Excel templates for Indian distributors: Tally vs godown stock reconciliation, dealer outstanding follow-up and dispatch vs GST invoice check.",
+    "Free Excel templates for Indian distributors: books vs godown stock reconciliation, dealer outstanding follow-up and dispatch vs GST invoice check.",
   alternates: { canonical: canonicalUrl(PATH) },
   openGraph: {
     title: "Free Excel Templates for Indian Distributors | Zoveto",
     description:
-      "Free Excel templates for Indian distributors: Tally vs godown stock reconciliation, dealer outstanding follow-up and dispatch vs GST invoice check.",
+      "Free Excel templates for Indian distributors: books vs godown stock reconciliation, dealer outstanding follow-up and dispatch vs GST invoice check.",
     url: canonicalUrl(PATH),
     images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Free Excel Templates for Indian Distributors | Zoveto",
     description:
-      "Free Excel templates for Tally vs godown stock, dealer outstanding follow-up, and dispatch vs GST invoice checks.",
+      "Free Excel templates for books vs godown stock, dealer outstanding follow-up, and dispatch vs GST invoice checks.",
     images: [{ url: "/og/zoveto-og-1200x630.png", width: 1200, height: 630, alt: "Zoveto: one operating system for distributors and manufacturers" }],
   },
 };
@@ -80,11 +80,11 @@ export default function TemplatesPage() {
           <Text variant="display-2" as="h1" className="mb-6 text-balance text-foreground">
             Free Excel Templates for Indian Distributors and Traders
           </Text>
-          <DirectAnswerLead text="These three Excel templates help Indian distributors, traders and spare parts businesses catch gaps between Tally, the godown, dealer credit and GST invoices. Each file is free to download and use, with no email or WhatsApp gate." />
+          <DirectAnswerLead text="These three Excel templates help Indian distributors, traders and spare parts businesses catch gaps between the books, the godown, dealer credit and GST invoices. Each file is free to download and use, with no email or WhatsApp gate." />
           <Text variant="body-lg" as="p" className="mx-auto max-w-2xl text-pretty text-muted">
-            Most Indian distributors, traders and spare parts businesses run their accounts in Tally and their daily
-            operations in Excel and WhatsApp. That works, until the godown count stops matching Tally, dealer payments
-            slip past their credit days, or goods leave the godown before the GST invoice is raised.
+            Most Indian distributors, traders and spare parts businesses currently keep their accounts in Tally and their
+            daily operations in Excel and WhatsApp. That works, until the godown count stops matching the books, dealer
+            payments slip past their credit days, or goods leave the godown before the GST invoice is raised.
           </Text>
           <Text variant="body-lg" as="p" className="mx-auto mt-4 max-w-2xl text-pretty text-muted">
             These three Excel templates help you catch those gaps with a simple, repeatable check. Each one comes with

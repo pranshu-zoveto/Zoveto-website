@@ -21,7 +21,7 @@ const PAIN_PROOF_CARDS = [
 const PROOF_STRIP_METRICS = [
   { value: "Live", label: "Revenue, stock, and cash on one dashboard" },
   { value: "One record", label: "Sales, warehouse, and ledger stay in sync" },
-  { value: "15 days", label: "Free trial on the plan you choose" },
+  { value: "14 days", label: "Free trial on the plan you choose" },
 ];
 
 export function HeardThisBeforeSection() {

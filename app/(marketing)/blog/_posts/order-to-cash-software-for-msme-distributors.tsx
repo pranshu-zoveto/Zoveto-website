@@ -1,4 +1,4 @@
-// /app/blog/_posts/order-to-cash-software-beside-tally.tsx
+// /app/blog/_posts/order-to-cash-software-for-msme-distributors.tsx
 
 import React from "react";
 import Link from "next/link";
@@ -12,7 +12,7 @@ const STEPS = [
   ["Finance and accounting", "Books updated after the day is closed", "Double-entry postings, P&L and GSTR data follow the same events"],
 ] as const;
 
-export default function OrderToCashSoftwareBesideTally() {
+export default function OrderToCashSoftwareForMsmeDistributors() {
   return (
     <article className="blog-prose">
       <p className="blog-lead">
@@ -133,8 +133,8 @@ export default function OrderToCashSoftwareBesideTally() {
       <h2>How to start</h2>
       <p>
         <Link href="/contact#demo">Book a founder-led walkthrough</Link> of about 20 minutes and bring one real order
-        from your business. There is a fit check before rollout. Qualified teams get a 15-day free trial on the plan
-        they choose. <Link href="/pricing">See pricing and the 15-day free trial</Link>.
+        from your business. There is a fit check before rollout. Qualified teams get a 14-day free trial on the plan
+        they choose. <Link href="/pricing">See pricing and the 14-day free trial</Link>.
       </p>
       <p>
         Related: <Link href="/erp-software-distributors-india">ERP software for distributors in India</Link>,{" "}
@@ -142,7 +142,9 @@ export default function OrderToCashSoftwareBesideTally() {
         <Link href="/gst-billing-software-india">GST billing software connected to inventory</Link>,{" "}
         <Link href="/ppic-software">PPIC software for production planning</Link>,{" "}
         <Link href="/blog/what-is-company-operating-system">what a Company Operating System is</Link> and{" "}
-        <Link href="/company-facts">company facts about Zoveto</Link>.
+        <Link href="/company-facts">company facts about Zoveto</Link>. If dispatch and the GST invoice still disagree,
+        or dealer outstanding lives in a separate sheet, start with the free{" "}
+        <Link href="/templates">dispatch and credit follow-up templates</Link>.
       </p>
 
       <h2>Frequently asked questions</h2>

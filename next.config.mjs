@@ -220,6 +220,21 @@ const nextConfig = {
       { source: "/modules/cosmetics", destination: "/industries/cosmetics-fmcg", permanent: true },
       // 404s reported in Search Console (Dec 2026).
       { source: "/blog/what-is-a-company-operating-system", destination: "/blog/what-is-company-operating-system", permanent: true },
+      {
+        source: "/blog/order-to-cash-software-beside-tally",
+        destination: "/blog/order-to-cash-software-for-msme-distributors",
+        permanent: true,
+      },
+      {
+        source: "/blog/covers/order-to-cash-software-beside-tally.jpg",
+        destination: "/blog/covers/order-to-cash-software-for-msme-distributors.jpg",
+        permanent: true,
+      },
+      {
+        source: "/templates/tally_vs_godown_stock_reconciliation_zoveto.xlsx",
+        destination: "/templates/books_vs_godown_stock_reconciliation_zoveto.xlsx",
+        permanent: true,
+      },
       { source: "/operational-proof/rock-tear-parts", destination: "/industries/stone-marble-tiles", permanent: true },
       {
         source: "/case-studies",

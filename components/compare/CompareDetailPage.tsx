@@ -169,7 +169,7 @@ function Phase1InternalLinks({ slug }: { slug: string }) {
         </li>
         {slug === "tally-vs-zoveto" ? (
           <li>
-            <Link href="/blog/order-to-cash-software-beside-tally" className="font-medium text-blue underline-offset-4 hover:underline">
+            <Link href="/blog/order-to-cash-software-for-msme-distributors" className="font-medium text-blue underline-offset-4 hover:underline">
               Order to cash software for Indian SMBs
             </Link>
           </li>

@@ -13,7 +13,8 @@ export type GuideLink = { href: string; label: string };
 export const GUIDE_LINKS = {
   distributors: { href: "/erp-software-distributors-india", label: "ERP software for distributors in India" },
   msmeDistributors: { href: "/blog/erp-for-msme-distributors-india", label: "ERP for MSME distributors in India" },
-  orderToCash: { href: "/blog/order-to-cash-software-for-msme-distributors", label: "Order to cash software for Indian SMBs" },
+  orderToCash: { href: "/order-to-cash-software-india", label: "Order to cash software for distributors" },
+  orderToCashGuide: { href: "/blog/order-to-cash-software-for-msme-distributors", label: "Order to cash process guide and checklist" },
   smallBusiness: { href: "/erp-software-small-business-india", label: "ERP for small businesses in India" },
   inventory: { href: "/inventory-management-software-india", label: "Inventory management software for India" },
   warehouse: { href: "/warehouse-management-system-india", label: "Warehouse management system (WMS) for India" },

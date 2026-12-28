@@ -100,29 +100,29 @@ const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
   ],
   "order-to-cash-software-for-msme-distributors": [
     {
-      question: "What is order to cash?",
+      question: "What are the steps in the order to cash process?",
       answer:
-        "Order to cash is the process from a customer's request to payment: quotation, sales order, stock allocation, picking, dispatch, invoice, receivable and collection.",
+        "Quotation, sales order, credit check, stock allocation, picking, dispatch, GST invoice, delivery confirmation, receivable, collection and reconciliation.",
     },
     {
-      question: "Is Zoveto a standalone system for order to cash?",
+      question: "Who owns each step in a distribution business?",
       answer:
-        "Yes. Zoveto is a Company Operating System. CRM and orders, inventory and production, dispatch, GST invoicing, and finance and accounting post to one record.",
+        "Sales or the order desk usually owns capture and the credit conversation. The warehouse owns allocation, picking and dispatch documents. Accounts owns the GST invoice, receivable and reconciliation. Collection is shared by sales and finance.",
     },
     {
-      question: "Does Zoveto reserve stock when an order is confirmed?",
+      question: "What documents are needed for dispatch?",
       answer:
-        "Yes. A sales order can reserve inventory, and the warehouse can pick against that reservation, so the same units are not promised twice.",
+        "The pick record, dispatched quantities, GST invoice, e-Way bill where it applies, LR or transporter reference, and proof of delivery against the same order.",
     },
     {
-      question: "Does the GST invoice use the dispatched quantity?",
+      question: "How do we track overdue dealers?",
       answer:
-        "Dispatch generates the GST invoice, and the e-invoice and e-way bill where a GSP is configured, from the goods that actually shipped. Zoveto prepares the documents; it does not file returns on the GST portal for you.",
+        "Keep open invoices on a customer list with due dates, overdue days and ageing buckets, then assign the next follow-up. A personal WhatsApp thread is not a receivables list.",
     },
     {
-      question: "How do we see overdue receivables?",
+      question: "How is this guide different from the software page?",
       answer:
-        "Receivables and overdue collections show up for finance and sales without a separate follow-up sheet, and alerts can flag overdue collections.",
+        "This guide explains the process and gives a checklist. The software page shows how Zoveto runs each step as order to cash software for distributors.",
     },
   ],
   "erp-for-msme-distributors-india": [

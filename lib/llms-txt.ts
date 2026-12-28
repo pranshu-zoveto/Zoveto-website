@@ -95,6 +95,7 @@ ${compares}
 - ${site}/company-facts
 - ${site}/blog
 - ${site}/templates
+- ${site}/order-to-cash-software-india
 - ${site}/reorder-point-calculator
 - ${site}/owner-dependency-score
 

@@ -27,7 +27,7 @@ const LINK_COLS: { title: string; links: { label: string; href: string }[] }[] =
     links: [
       { label: "Company OS", href: "/company-operating-system-india" },
       { label: "Tally alternative", href: "/tally-alternative-india" },
-      { label: "Order to cash software", href: "/blog/order-to-cash-software-for-msme-distributors" },
+      { label: "Order to cash software", href: "/order-to-cash-software-india" },
       { label: "Manufacturing", href: "/industries/manufacturing" },
       { label: "Cosmetics & FMCG", href: "/industries/cosmetics-fmcg" },
       { label: "PPIC software", href: "/ppic-software" },

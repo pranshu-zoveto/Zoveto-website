@@ -299,7 +299,7 @@ export default function CostOfDisconnectedSoftwareIndiaSmb() {
           ERP for MSME distributors in India
         </Link>{" "}
         and{" "}
-        <Link href="/blog/order-to-cash-software-for-msme-distributors" className="font-medium text-blue underline-offset-4 hover:underline">
+        <Link href="/order-to-cash-software-india" className="font-medium text-blue underline-offset-4 hover:underline">
           order to cash software
         </Link>{" "}
         keep those steps on one record. Start from{" "}

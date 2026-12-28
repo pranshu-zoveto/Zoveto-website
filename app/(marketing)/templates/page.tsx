@@ -163,6 +163,18 @@ export default function TemplatesPage() {
               </Link>
               <span className="text-muted">: see how much of the business still runs through the owner.</span>
             </li>
+            <li>
+              <Link href="/erp-software-distributors-india" className="font-medium text-blue underline-offset-4 hover:underline">
+                ERP for MSME distributors in India
+              </Link>
+              <span className="text-muted">: the standalone Company Operating System page for distributors and stockists.</span>
+            </li>
+            <li>
+              <Link href="/order-to-cash-software-india" className="font-medium text-blue underline-offset-4 hover:underline">
+                Order to cash software for distributors
+              </Link>
+              <span className="text-muted">: how orders, credit, dispatch, GST invoices and collections stay on one record.</span>
+            </li>
           </ul>
         </section>
 

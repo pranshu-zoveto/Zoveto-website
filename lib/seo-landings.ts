@@ -1061,15 +1061,15 @@ const landings: SeoLanding[] = [
   },
   {
     path: "/erp-software-distributors-india",
-    breadcrumbName: "Distributor ERP",
-    metaTitle: "ERP software distributors | Zoveto",
+    breadcrumbName: "ERP for MSME Distributors",
+    metaTitle: "ERP for MSME Distributors in India | Zoveto",
     metaDescription:
-      "ERP software for Indian distributors: depot stock, beat sales, credit limits, dispatch, GST billing, collections, and branch visibility in one OS. Demo.",
-    h1: "ERP software for distributors",
+      "ERP for MSME distributors in India: replace Tally, Excel and WhatsApp with one Company OS for orders, multi-godown stock, GST billing and collections.",
+    h1: "ERP for MSME distributors in India",
     directAnswer:
-      "Distributors need ERP that connects depot stock, orders, credit, dispatch, billing, and collections.\nZoveto gives distribution teams one operating record instead of branch sheets and delayed reports.",
+      "Zoveto is a standalone Company Operating System for Indian MSME distributors, stockists and traders.\nOrders, credit checks, multi-godown stock, dispatch, GST billing, collections and the books run on one posted record.",
     intro:
-      "ERP software for Indian distributors should reduce order tracking gaps, stock mismatch, delayed fulfillment, and credit confusion across depots, branches, and field teams.",
+      "ERP for MSME distributors in India should keep orders, credit, multi-godown stock, dispatch, GST billing and collections on one record instead of Tally vouchers, Excel sheets and WhatsApp threads.",
     sections: [
       {
         h2: "Distribution workflows to evaluate",

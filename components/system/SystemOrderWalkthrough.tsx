@@ -82,7 +82,7 @@ export function SystemOrderWalkthrough() {
         <p className={`mt-4 ${P}`}>
           One record pays off when several people touch each order: a sales team, a godown, a purchase desk and accounts.
           That is why Zoveto is built for{" "}
-          <Link href="/erp-software-distributors-india" className={LINK}>distributors</Link>, traders and{" "}
+          <Link href="/erp-software-distributors-india" className={LINK}>ERP for MSME distributors in India</Link>, traders and{" "}
           <Link href="/industries/manufacturing" className={LINK}>manufacturers</Link>. If one person sells, packs and
           bills from a single shop, a billing app is enough for now.
         </p>

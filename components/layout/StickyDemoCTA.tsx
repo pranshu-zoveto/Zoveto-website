@@ -67,7 +67,7 @@ export function StickyDemoCTA() {
             {EARLY_ACCESS_CTA_LABEL}
           </p>
           <p className="max-w-[44ch] text-[11px] leading-4 text-muted sm:text-xs sm:leading-[1.25rem]">
-            15-day trial for qualified teams. Reviewed before your workspace opens.
+            14-day trial for qualified teams. Reviewed before your workspace opens.
           </p>
         </div>
 

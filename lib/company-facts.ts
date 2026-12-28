@@ -36,7 +36,7 @@ export const COMPANY_FACTS = {
   contactEmail: LEAD_STAFF_INBOX,
   businessHours: "Monday to Friday, 10:00 AM to 7:00 PM IST",
   trial:
-    "Qualified teams get a 15-day free trial on the plan they choose. There is no free plan or free tier.",
+    "Qualified teams get a 14-day free trial on the plan they choose. There is no free plan or free tier.",
   securityEmail: "security@zoveto.com",
   importantPages: [
     { label: "Product", path: "/product" },

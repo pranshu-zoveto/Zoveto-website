@@ -164,7 +164,7 @@ describe("launch readiness static checks", () => {
     }
 
     const pricing = read("lib/pricing-plans.ts");
-    assert.ok(pricing.includes("Start 15-day free trial"), "paid pricing CTAs should offer the free trial");
+    assert.ok(pricing.includes("Start 14-day free trial"), "paid pricing CTAs should offer the free trial");
     assert.ok(pricing.includes('ctaHref: "/signup"'), "paid tiers should route to signup");
   });
 

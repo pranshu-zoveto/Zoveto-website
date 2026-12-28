@@ -119,7 +119,7 @@ export async function POST(req: NextRequest) {
       update: { name, companyName, phone, razorpayCustomerId },
     });
 
-    const startAt = Math.floor(Date.now() / 1000) + 15 * 24 * 60 * 60;
+    const startAt = Math.floor(Date.now() / 1000) + 14 * 24 * 60 * 60;
     const rzpSub = (await rzp.subscriptions.create({
       plan_id: razorpayPlanId,
       customer_notify: 1,

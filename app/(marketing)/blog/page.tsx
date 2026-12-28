@@ -91,7 +91,7 @@ export default async function BlogIndexPage({ searchParams }: { searchParams: { 
             See Zoveto in action for your business.
           </Text>
           <Text variant="body-lg" className="mb-8 text-muted">
-            Book a Demo and start a 15-day trial tailored to distributors, manufacturers, or spare parts dealers.
+            Book a Demo and start a 14-day trial tailored to distributors, manufacturers, or spare parts dealers.
           </Text>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href={EARLY_ACCESS_CTA_HREF}>

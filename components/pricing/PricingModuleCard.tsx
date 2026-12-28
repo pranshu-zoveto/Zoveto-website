@@ -43,7 +43,7 @@ export function PricingModuleCard({ mod, currency = "inr", className }: PricingM
         href={currency === "usd" ? `/contact?intent=usd-pricing&slug=${mod.id}` : `/signup?module=${mod.id.toUpperCase()}`}
         className={cn(buttonVariants({ variant: "blue-outline", size: "md" }), "mt-5 h-11 w-full")}
       >
-        {currency === "usd" ? "Talk to sales" : "Start 15-day free trial"}
+        {currency === "usd" ? "Talk to sales" : "Start 14-day free trial"}
       </Link>
 
       <ul className="mt-5 flex flex-col gap-2">

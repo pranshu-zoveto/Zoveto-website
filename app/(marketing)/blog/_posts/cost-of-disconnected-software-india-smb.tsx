@@ -74,7 +74,14 @@ export default function CostOfDisconnectedSoftwareIndiaSmb() {
         >
           inventory management software
         </Link>{" "}
-        keeps on-hand, reserved and available stock on one record.
+        keeps on-hand, reserved and available stock on one record. Until that record exists, the free{" "}
+        <Link
+          href="/templates"
+          className="font-medium text-blue underline-offset-4 hover:underline"
+        >
+          books vs godown stock reconciliation sheet
+        </Link>{" "}
+        shows where the count and the books already disagree.
       </p>
 
       <hr className="blog-rule" />
@@ -180,7 +187,14 @@ export default function CostOfDisconnectedSoftwareIndiaSmb() {
       <p>
         <strong>What a connected system does</strong>: Credit limits are checked at order entry,
         automatically. A salesperson on their mobile app sees the customer&apos;s outstanding, overdue
-        invoices, and available credit before confirming any order.
+        invoices, and available credit before confirming any order. If follow-up still lives in a notebook, the free{" "}
+        <Link
+          href="/templates"
+          className="font-medium text-blue underline-offset-4 hover:underline"
+        >
+          dealer credit outstanding tracker
+        </Link>{" "}
+        groups overdue balances by aging bucket.
       </p>
 
       <hr className="blog-rule" />
@@ -285,7 +299,7 @@ export default function CostOfDisconnectedSoftwareIndiaSmb() {
           ERP for MSME distributors in India
         </Link>{" "}
         and{" "}
-        <Link href="/blog/order-to-cash-software-beside-tally" className="font-medium text-blue underline-offset-4 hover:underline">
+        <Link href="/blog/order-to-cash-software-for-msme-distributors" className="font-medium text-blue underline-offset-4 hover:underline">
           order to cash software
         </Link>{" "}
         keep those steps on one record. Start from{" "}

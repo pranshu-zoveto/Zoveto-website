@@ -2,7 +2,7 @@
 
 ## Context
 
-You are working on the **Zoveto website** (`/Users/gourvanshraina/Zoveto-website`), a Next.js 14 App Router project. Razorpay Subscriptions with a 15-day trial are already wired up for two bundle plans (`operations-suite` → `plan_TG4U3e1WaCS7Z2`, `business-os` → `plan_TG4U3eHKvf6EW`).
+You are working on the **Zoveto website** (`/Users/gourvanshraina/Zoveto-website`), a Next.js 14 App Router project. Razorpay Subscriptions with a 14-day trial are already wired up for two bundle plans (`operations-suite` → `plan_TG4U3e1WaCS7Z2`, `business-os` → `plan_TG4U3eHKvf6EW`).
 
 We need to extend the signup and billing flow to support **individual module selection** (pick any 1–5 modules, pay only for those). This is a critical billing feature — implement it with zero mismapping, no edge-case leaks, and full type safety.
 
@@ -256,8 +256,8 @@ export async function POST(req: NextRequest) {
       update: { name, companyName, phone, razorpayCustomerId },
     });
 
-    // ── Create Razorpay Subscription (trial starts in 15 days) ───────────
-    const startAt = Math.floor(Date.now() / 1000) + 15 * 24 * 60 * 60;
+    // ── Create Razorpay Subscription (trial starts in 14 days) ───────────
+    const startAt = Math.floor(Date.now() / 1000) + 14 * 24 * 60 * 60;
 
     const rzpSub = await (razorpay as any).subscriptions.create({
       plan_id: razorpayPlanId,
@@ -706,7 +706,7 @@ export function SignupClient({ preSelectedModule }: Props = {}) {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         subscription_id: subData.subscriptionId,
         name: "Zoveto",
-        description: `${moduleLabel} — 15-day free trial`,
+        description: `${moduleLabel} — 14-day free trial`,
         image: "/logo.png",
         prefill: {
           name: name.trim(),
@@ -758,7 +758,7 @@ export function SignupClient({ preSelectedModule }: Props = {}) {
           <motion.div key="picker" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }}>
             <div className="signup-picker">
               <h2 className="signup-picker__title">Choose your modules</h2>
-              <p className="signup-picker__subtitle">Select what your business needs. Pay only for those. 15 days free.</p>
+              <p className="signup-picker__subtitle">Select what your business needs. Pay only for those. 14 days free.</p>
 
               {/* ── Mode toggle ── */}
               <div className="signup-picker__mode-toggle">
@@ -837,7 +837,7 @@ export function SignupClient({ preSelectedModule }: Props = {}) {
                       <>
                         <span className="modular-total__label">Your plan:</span>
                         <span className="modular-total__amount">{formatInr(modularTotal)}/month</span>
-                        <span className="modular-total__note">after 15-day free trial · ₹1 card verification now</span>
+                        <span className="modular-total__note">after 14-day free trial · ₹1 card verification now</span>
                       </>
                     )}
                   </div>
@@ -864,7 +864,7 @@ export function SignupClient({ preSelectedModule }: Props = {}) {
                           </li>
                         ))}
                       </ul>
-                      <p className="bundle-card__note">15 days free · ₹1 card check now</p>
+                      <p className="bundle-card__note">14 days free · ₹1 card check now</p>
                     </button>
                   ))}
                 </div>
@@ -880,7 +880,7 @@ export function SignupClient({ preSelectedModule }: Props = {}) {
               </button>
 
               <div className="signup-trust">
-                <Lock size={12} /> <span>Secure checkout · Cancel before 15 days — no charge</span>
+                <Lock size={12} /> <span>Secure checkout · Cancel before 14 days — no charge</span>
               </div>
             </div>
           </motion.div>
@@ -951,7 +951,7 @@ export function SignupClient({ preSelectedModule }: Props = {}) {
                 Start free trial — ₹1 card check <ShieldCheck size={14} />
               </button>
               <p className="signup-form__fine-print">
-                ₹1 is charged now to verify your card. Your first bill of {formatInr(displayTotal)} is on day 16. Cancel anytime before day 15 and pay nothing.
+                ₹1 is charged now to verify your card. Your first bill of {formatInr(displayTotal)} is on day 16. Cancel anytime before day 14 and pay nothing.
               </p>
             </form>
           </motion.div>
@@ -973,7 +973,7 @@ export function SignupClient({ preSelectedModule }: Props = {}) {
             <div className="signup-success">
               <div className="signup-success__icon">✅</div>
               <h2>Your workspace is being set up!</h2>
-              <p>Check <strong>{email}</strong> for your login credentials. Your 15-day free trial starts now.</p>
+              <p>Check <strong>{email}</strong> for your login credentials. Your 14-day free trial starts now.</p>
               <p className="signup-success__modules">
                 Modules activated: <strong>
                   {pickerMode === "bundle"
@@ -1005,7 +1005,7 @@ Find the `"Request early access"` CTA on each individual module card and update 
 ```typescript
 // For each module card, the CTA should be:
 <Link href={`/signup?module=${mod.key}`}>
-  Start 15-day free trial
+  Start 14-day free trial
 </Link>
 ```
 

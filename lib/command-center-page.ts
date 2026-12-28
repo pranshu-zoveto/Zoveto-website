@@ -73,7 +73,7 @@ export const COMMAND_CENTER_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How can we see it on our own data?",
-    a: "Book a founder-led walkthrough with your SKUs, order stages and roles. Qualified teams get a 15-day free trial on the plan they choose; there is no free tier.",
+    a: "Book a founder-led walkthrough with your SKUs, order stages and roles. Qualified teams get a 14-day free trial on the plan they choose; there is no free tier.",
   },
 ];
 

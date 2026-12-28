@@ -69,10 +69,10 @@ test("signup screen maps early access to Razorpay trial checkout", () => {
   const screen = readFileSync(join(process.cwd(), "app/(marketing)/signup/_SignupClient.tsx"), "utf8");
   const page = readFileSync(join(process.cwd(), "app/(marketing)/signup/page.tsx"), "utf8");
 
-  assert.match(screen, /15-day free trial/);
-  assert.match(screen, /Start your 15-day free trial/);
+  assert.match(screen, /14-day free trial/);
+  assert.match(screen, /Start your 14-day free trial/);
   assert.match(screen, /create-subscription|razorpay/i);
   assert.match(screen, /trial_started/);
   assert.doesNotMatch(screen, /accessToken|temporaryPassword|Create My System/);
-  assert.match(page, /Start 15-day free trial/);
+  assert.match(page, /Start 14-day free trial/);
 });

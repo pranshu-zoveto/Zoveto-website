@@ -38,7 +38,7 @@ Backend: POST /api/razorpay/verify-payment
   → Compare with razorpay_signature — return 400 if mismatch, never mark paid
 ```
 
-### Flow B — Subscription Checkout (recurring, 15-day trial) ← PRIMARY FLOW
+### Flow B — Subscription Checkout (recurring, 14-day trial) ← PRIMARY FLOW
 Used for the signup trial. The modal opens with `subscription_id` instead of `order_id`.
 
 ```
@@ -65,10 +65,10 @@ Backend: POST /api/razorpay/confirm
 
 This is the **Zoveto-website** codebase (Next.js 14, TypeScript, Prisma + PostgreSQL, Tailwind CSS).
 
-We are adding a **15-day free trial with Razorpay Subscription** to the signup flow. The current signup (`app/(marketing)/signup/_SignupClient.tsx`) is a lead-capture form that just sends an email. We need to transform it into a proper **plan selection + payment flow** that:
+We are adding a **14-day free trial with Razorpay Subscription** to the signup flow. The current signup (`app/(marketing)/signup/_SignupClient.tsx`) is a lead-capture form that just sends an email. We need to transform it into a proper **plan selection + payment flow** that:
 
 1. Lets the user pick a plan (Operations Suite ₹14,999/mo or Business OS ₹24,999/mo)
-2. Creates a Razorpay Subscription with `start_at` = 15 days from now (so first charge is after trial)
+2. Creates a Razorpay Subscription with `start_at` = 14 days from now (so first charge is after trial)
 3. Opens Razorpay Checkout to collect card details + charge ₹1 as authentication
 4. On success, stores the subscription in DB and calls the Zoveto backend to provision the tenant
 5. Shows a success screen
@@ -427,7 +427,7 @@ export async function POST(req: NextRequest) {
       update: { razorpayCustomerId, name, companyName: companyName ?? null, phone: phone ?? null },
     });
 
-    // Trial ends 15 days from now — first actual charge happens at start_at
+    // Trial ends 14 days from now — first actual charge happens at start_at
     const trialEndAt = new Date();
     trialEndAt.setDate(trialEndAt.getDate() + 15);
     const startAtUnix = Math.floor(trialEndAt.getTime() / 1000);
@@ -438,7 +438,7 @@ export async function POST(req: NextRequest) {
       customer_notify: 1,
       total_count: 12,        // 12 billing cycles
       quantity: 1,
-      start_at: startAtUnix, // First charge 15 days from now
+      start_at: startAtUnix, // First charge 14 days from now
       notes: {
         customer_email: email,
         plan_key: planKey,
@@ -796,7 +796,7 @@ declare global {
 }
 
 const BULLETS = [
-  "15-day free trial — no charge until day 15",
+  "14-day free trial — no charge until day 14",
   "₹1 card verification to ensure your card is valid",
   "Cancel anytime before trial ends — no questions asked",
 ] as const;
@@ -902,7 +902,7 @@ export default function SignupClient() {
         key: rzpKeyId,
         subscription_id: subscriptionId,
         name: "Zoveto",
-        description: `${planName} — 15-day free trial · ₹1 card verification`,
+        description: `${planName} — 14-day free trial · ₹1 card verification`,
         image: "https://www.zoveto.com/logo.png",
         prefill: { name: fullName, email, contact: phone },
         theme: { color: "#2563EB" },
@@ -988,13 +988,13 @@ export default function SignupClient() {
           <div className="order-2 text-center lg:order-1 lg:text-left">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue/20 bg-blue-light/80 px-3 py-1.5 text-xs font-semibold text-blue">
               <Sparkles className="h-3.5 w-3.5" aria-hidden />
-              15-day free trial
+              14-day free trial
             </div>
             <h1 className="mb-5 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-foreground sm:text-4xl md:text-[2.75rem]">
               Start your free trial
             </h1>
             <p className="mx-auto mb-8 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg lg:mx-0">
-              Pick your plan, verify your card with ₹1, and get 15 days free. After the trial,
+              Pick your plan, verify your card with ₹1, and get 14 days free. After the trial,
               you&apos;re automatically charged only if you choose to continue.
             </p>
             <ul className="mx-auto max-w-xl space-y-3.5 text-left sm:space-y-4 lg:mx-0">
@@ -1045,7 +1045,7 @@ export default function SignupClient() {
                         Trial started — you&apos;re in!
                       </h2>
                       <p className="mb-6 text-sm leading-relaxed text-muted">
-                        Your 15-day trial is active. We&apos;ll send login credentials to{" "}
+                        Your 14-day trial is active. We&apos;ll send login credentials to{" "}
                         <strong className="text-foreground">{email}</strong> within a few minutes.
                         Your card will only be charged after the trial ends.
                       </p>
@@ -1055,7 +1055,7 @@ export default function SignupClient() {
                         </p>
                         <p className="mt-2 text-sm leading-relaxed text-foreground">
                           Check your inbox for your workspace URL and login details.
-                          Your trial ends in 15 days — after that you&apos;re automatically billed for the plan you selected.
+                          Your trial ends in 14 days — after that you&apos;re automatically billed for the plan you selected.
                         </p>
                       </div>
                     </motion.div>
@@ -1071,7 +1071,7 @@ export default function SignupClient() {
                     >
                       <div className="mb-6">
                         <h2 className="mb-1 text-lg font-semibold text-foreground">Choose your plan</h2>
-                        <p className="text-sm text-muted-2">Both plans include a 15-day free trial.</p>
+                        <p className="text-sm text-muted-2">Both plans include a 14-day free trial.</p>
                       </div>
                       <div className="space-y-3">
                         {PLANS.map((plan) => (
@@ -1114,7 +1114,7 @@ export default function SignupClient() {
                         ))}
                       </div>
                       <p className="mt-4 text-center text-xs text-muted-2">
-                        ₹1 card verification · Cancel before day 15 to avoid charge
+                        ₹1 card verification · Cancel before day 14 to avoid charge
                       </p>
                     </motion.div>
 
@@ -1264,7 +1264,7 @@ export default function SignupClient() {
                         </button>
 
                         <p className="pt-1 text-center text-xs leading-relaxed text-muted-2">
-                          ₹1 verification charge now · Plan charge starts after 15-day trial
+                          ₹1 verification charge now · Plan charge starts after 14-day trial
                           <span className="my-2 block h-px w-full max-w-[16rem] mx-auto bg-border/80" aria-hidden />
                           By starting a trial you agree to our{" "}
                           <Link href="/terms" className="text-blue underline-offset-2 hover:underline">Terms</Link>

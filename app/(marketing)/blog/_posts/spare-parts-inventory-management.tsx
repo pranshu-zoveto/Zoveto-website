@@ -92,7 +92,9 @@ export default function SparePartsInventoryManagement() {
       </div>
       <p>
         To work out a reorder point for a fast mover, try the{" "}
-        <Link href="/reorder-point-calculator">reorder point calculator</Link>.
+        <Link href="/reorder-point-calculator">reorder point calculator</Link>. If branch counts already disagree with
+        the books, the free <Link href="/templates">books vs godown stock reconciliation sheet</Link> records each
+        difference before you adjust anything.
       </p>
 
       <h2>What to look for in spare parts software</h2>

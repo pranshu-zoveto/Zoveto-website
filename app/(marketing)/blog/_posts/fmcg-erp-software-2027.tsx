@@ -118,7 +118,8 @@ export default function FmcgErpSoftware2027() {
       <p>
         See the <Link href="/industries/cosmetics-fmcg">cosmetics and FMCG page</Link>, the{" "}
         <Link href="/industries/distribution">distribution page</Link>, or the FMCG &amp; Cosmetics plan on{" "}
-        <Link href="/pricing">pricing</Link>.
+        <Link href="/pricing">pricing</Link>. If depot stock, dispatch or dealer credit still need a spreadsheet check,
+        use the free <Link href="/templates">Excel templates</Link>.
       </p>
 
       <h2>Frequently asked questions</h2>

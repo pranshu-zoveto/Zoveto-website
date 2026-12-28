@@ -80,9 +80,9 @@ export const TALLY_PHASE1: Phase1CompareContent = {
         "Cloud ERP does not magically fix the warehouse; scan discipline and posted moves do. Zoveto treats WMS execution as first-class so pick, pack, and dispatch update the same availability your sales team quotes against, reducing the Excel and WhatsApp bridge many Tally-led ops teams still carry.",
     },
     {
-      question: "Can we keep Tally and add Zoveto?",
+      question: "Do we keep Tally after we start Zoveto?",
       answer:
-        "Architecture decisions belong to your rollout plan. Zoveto’s value proposition is consolidation of execution, not permanent dual maintenance. Many teams eventually want one operating record; discuss cutover scope with onboarding rather than assuming a specific coexistence pattern.",
+        "Zoveto is a standalone Company Operating System, including the books. Many teams currently keep accounts in Tally. After cutover, past years can stay in Tally as a read-only archive. Discuss cutover scope with onboarding rather than planning permanent dual maintenance.",
     },
     {
       question: "Who should stay on Tally?",

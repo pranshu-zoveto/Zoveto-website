@@ -32,10 +32,14 @@ This format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 ## [Unreleased]
 
 ### Added
-- templates: add `/templates` with direct free downloads of the Tally vs godown, dealer outstanding, and dispatch vs GST Excel workbooks.
+- templates: add `/templates` with direct free downloads of the books vs godown, dealer outstanding, and dispatch vs GST Excel workbooks.
 
 ### Changed
 - homepage: remove the GSAP pinned system-module animation; keep the heading and a static module grid.
+- copy: align public free-trial wording and Razorpay trial start to 14 days.
+- templates: rewrite workbook footers and the stock sheet title to standalone Company Operating System positioning.
+- blog: move `/blog/order-to-cash-software-beside-tally` to `/blog/order-to-cash-software-for-msme-distributors` with a permanent redirect.
+- blog: add contextual `/templates` links in posts about stock, reorder, dispatch and credit follow-up.
 
 ### Fixed
 - seo: align SoftwareApplication and pricing Offer JSON-LD with visible Operations Suite ₹14,999 monthly pricing; drop legacy Starter/Growth names and the MONTH/P1Y billing contradiction.

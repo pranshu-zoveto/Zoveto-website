@@ -126,9 +126,11 @@ export default function ErpImplementationChecklist() {
         and the first loop worth fixing. The team then sets up the core modules, roles and masters needed for a useful
         pilot, gives you templates and review support for items, customers, stock and ledgers, and trains each team on
         its daily views. The <Link href="/system">order-to-cash walkthrough</Link> shows what each team does on the same
-        order. Accounts can stay in Tally: Zoveto exports to it. If you are coming from spreadsheets or Tally,
-        see <Link href="/migrate-from-excel">moving from Excel</Link> and{" "}
-        <Link href="/migrate-from-tally">moving from Tally</Link>.
+        order. Zoveto runs as a standalone Company Operating System, including the books. A one-way XML export can open
+        those books for a CA. If you are coming from spreadsheets or Tally, see{" "}
+        <Link href="/migrate-from-excel">moving from Excel</Link> and{" "}
+        <Link href="/migrate-from-tally">moving from Tally</Link>. Before go-live, a physical count against the books
+        is easier with the free <Link href="/templates">stock reconciliation template</Link>.
       </p>
       <p>
         Read the full <Link href="/implementation">implementation approach</Link>, or{" "}

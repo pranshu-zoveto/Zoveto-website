@@ -91,7 +91,10 @@ export default function InventorySoftwareSmallBusinessBuyersGuide() {
         </li>
         <li>
           <strong>Reorder points from demand.</strong> Set them from what you actually sell, not gut feel. Our{" "}
-          <Link href="/reorder-point-calculator">reorder point calculator</Link> shows the formula.
+          <Link href="/reorder-point-calculator">reorder point calculator</Link> shows the formula. If you still count
+          stock against the books by hand, the free{" "}
+          <Link href="/templates">books vs godown stock reconciliation sheet</Link> records the quantity and rupee
+          difference.
         </li>
       </ol>
 
@@ -131,10 +134,11 @@ export default function InventorySoftwareSmallBusinessBuyersGuide() {
           </p>
         </details>
         <details className="blog-faq__item">
-          <summary className="blog-faq__question">Can inventory software work with Tally?</summary>
+          <summary className="blog-faq__question">What if our stock currently lives next to Tally?</summary>
           <p className="blog-faq__answer">
-            Many teams keep Tally for books and run operations in another system. Ask how stock and invoices reach
-            your accounts and how often. If you plan to move off Tally entirely, read{" "}
+            Many small businesses currently keep books in Tally and stock in a separate sheet. Ask whether the system
+            you buy becomes the operating record for stock and invoices, or only another place to retype them. If you
+            plan to move off Tally, read{" "}
             <Link href="/migrate-from-tally">how to migrate from Tally to an ERP</Link>.
           </p>
         </details>

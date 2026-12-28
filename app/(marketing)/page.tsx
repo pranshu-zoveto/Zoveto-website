@@ -22,7 +22,7 @@ const FinalCTASection = dynamic(() => import("@/components/sections/FinalCTASect
 export const metadata: Metadata = {
   title: "Zoveto: ERP for Distributors & Manufacturers in India",
   description:
-    "One operating system for Indian distributors, traders and manufacturers: inventory, warehouse, sales, GST billing, finance and HR. 15-day free trial.",
+    "One operating system for Indian distributors, traders and manufacturers: inventory, warehouse, sales, GST billing, finance and HR. 14-day free trial.",
   keywords: [
     "business operating system",
     "ZOVETO ERP",

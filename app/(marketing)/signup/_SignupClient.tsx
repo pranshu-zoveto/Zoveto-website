@@ -182,7 +182,7 @@ export default function SignupClient({ preSelectedModule = null }: Props) {
         key: subData.rzpKeyId,
         subscription_id: subData.subscriptionId,
         name: "Zoveto",
-        description: `${moduleLabel} - 15-day free trial`,
+        description: `${moduleLabel} - 14-day free trial`,
         prefill: {
           name: name.trim(),
           email: email.trim(),
@@ -265,18 +265,18 @@ export default function SignupClient({ preSelectedModule = null }: Props) {
       <div className="container mx-auto max-w-content px-4 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
           <section className="lg:pt-8">
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-2">15-day free trial</p>
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-2">14-day free trial</p>
             <h1 className="max-w-xl text-balance text-[clamp(2.25rem,4.2vw,3.5rem)] font-semibold leading-[1.08] tracking-tight text-foreground">
-              Start your 15-day free trial
+              Start your 14-day free trial
             </h1>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-base">
-              15 days free on the plan you choose. Add a payment method to activate your trial. Billing starts only
-              after day 15.
+              14 days free on the plan you choose. Add a payment method to activate your trial. Billing starts only
+              after day 14.
             </p>
 
             <ul className="mt-6 space-y-3">
               {[
-                "15 days free on every plan",
+                "14 days free on every plan",
                 "Secure checkout powered by Razorpay",
                 "Cancel anytime before your trial ends",
               ].map((line) => (
@@ -384,7 +384,7 @@ export default function SignupClient({ preSelectedModule = null }: Props) {
                                 {formatInr(modularTotal)}
                                 <span className="text-sm font-medium text-muted-2">/month</span>
                               </p>
-                              <p className="mt-1 text-xs text-muted-2">after 15-day free trial - ₹1 card verification now</p>
+                              <p className="mt-1 text-xs text-muted-2">after 14-day free trial - ₹1 card verification now</p>
                             </>
                           ) : (
                             <p className="text-sm text-muted-2">Select modules above to see your price.</p>
@@ -439,7 +439,7 @@ export default function SignupClient({ preSelectedModule = null }: Props) {
                     </button>
 
                     <p className="mt-4 inline-flex items-center gap-2 text-xs text-muted-2">
-                      <Lock className="h-3.5 w-3.5" /> Secure checkout - Cancel before 15 days for zero charge
+                      <Lock className="h-3.5 w-3.5" /> Secure checkout - Cancel before 14 days for zero charge
                     </p>
                   </div>
                 </motion.div>
@@ -526,7 +526,7 @@ export default function SignupClient({ preSelectedModule = null }: Props) {
                         disabled={isBusy}
                         className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-blue px-4 text-sm font-semibold text-white transition-colors hover:bg-blue-hover disabled:opacity-60"
                       >
-                        Start 15-day free trial - ₹1 card check <ShieldCheck className="h-4 w-4" />
+                        Start 14-day free trial - ₹1 card check <ShieldCheck className="h-4 w-4" />
                       </button>
                     </form>
                   </div>
@@ -552,7 +552,7 @@ export default function SignupClient({ preSelectedModule = null }: Props) {
                     </div>
                     <h2 className="text-xl font-semibold tracking-tight text-foreground">Your workspace is being set up</h2>
                     <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
-                      Check <strong>{email}</strong> for login credentials. Your 15-day free trial starts now.
+                      Check <strong>{email}</strong> for login credentials. Your 14-day free trial starts now.
                     </p>
                     <p className="mt-4 text-sm text-foreground">
                       Modules activated:{" "}

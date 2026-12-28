@@ -133,7 +133,8 @@ export default function ErpImplementation90DayPlan() {
         or employee data, and trains owners, sales, warehouse, finance and admins on their daily views. The first
         workflows are checked before a broader rollout. If you are coming from spreadsheets or Tally, see the guides
         for <Link href="/migrate-from-excel">moving from Excel</Link> and{" "}
-        <Link href="/migrate-from-tally">moving from Tally</Link>.
+        <Link href="/migrate-from-tally">moving from Tally</Link>. A first stock count against the books can start with
+        the free <Link href="/templates">stock reconciliation template</Link>.
       </p>
       <p>
         Read the full <Link href="/implementation">implementation approach</Link>, or{" "}

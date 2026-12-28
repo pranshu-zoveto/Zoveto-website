@@ -85,8 +85,8 @@ export const SYSTEM_FAQS = [
     a: "Yes. Access is role-based, so a picker, a salesperson and an accountant work on the same order but see the screens their role allows.",
   },
   {
-    q: "What if our accounts stay in Tally?",
-    a: "You can run sales, stock and dispatch in Zoveto and keep Tally as the statutory books, using the one-way export. Some companies move the books later; others never do.",
+    q: "What happens to Tally after we move?",
+    a: "Zoveto is a standalone Company Operating System, including the books. Past years can stay in Tally as a read-only archive, and a one-way XML export can open the books for a CA who still works there.",
   },
   {
     q: "Is Zoveto an ERP or a company operating system?",

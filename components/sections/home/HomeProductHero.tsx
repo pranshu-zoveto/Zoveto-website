@@ -40,7 +40,7 @@ export function HomeProductHero({ media }: HomeProductHeroProps) {
           >
             Book a 20-minute demo
           </Link>
-          <span className="text-sm text-muted-2 sm:ml-2">15-day free trial · Founder-led onboarding</span>
+          <span className="text-sm text-muted-2 sm:ml-2">14-day free trial · Founder-led onboarding</span>
         </div>
         <p id="product-explore-label" className="mt-10 hidden text-sm font-medium text-muted-2 sm:mt-12 sm:block">
           Explore the product: click a tab to switch module.

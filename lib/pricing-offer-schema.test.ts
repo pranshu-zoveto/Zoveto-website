@@ -51,7 +51,7 @@ describe("public pricing JSON-LD", () => {
 
     for (const offer of offers) {
       assertMonthlyOffer(offer as unknown as Record<string, unknown>, offer.name, Number(offer.price));
-      assert.match(offer.description, /15-day free trial/);
+      assert.match(offer.description, /14-day free trial/);
     }
   });
 
@@ -93,9 +93,9 @@ describe("public pricing JSON-LD", () => {
     assert.doesNotMatch(difference!.answer, /Starter|Growth/);
   });
 
-  it("homepage FAQ copy keeps Operations Suite at ₹14,999 and the 15-day free trial", () => {
+  it("homepage FAQ copy keeps Operations Suite at ₹14,999 and the 14-day free trial", () => {
     const src = readFileSync(join(process.cwd(), "components/sections/LandingFAQSection.tsx"), "utf8");
-    assert.match(src, /15-day free trial/);
+    assert.match(src, /14-day free trial/);
     assert.match(src, /Operations Suite at ₹14,999/);
     assert.doesNotMatch(src, /Starter|Growth plan/);
   });

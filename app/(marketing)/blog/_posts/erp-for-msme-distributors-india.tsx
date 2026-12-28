@@ -47,9 +47,8 @@ export default function ErpForMsmeDistributorsIndia() {
 
       <h2>Where Tally, Excel and WhatsApp start to break for a distributor</h2>
       <p>
-        Tally is a strong accounting system, and many distributors should keep it as the place their books and CA
-        live. The gap is usually not the ledger. It is everything that happens around an order before the voucher is
-        entered:
+        Tally is a strong accounting system, and many distributors currently keep their books and CA there. The gap is
+        usually not the ledger. It is everything that happens around an order before the voucher is entered:
       </p>
       <ul>
         <li>
@@ -169,7 +168,7 @@ export default function ErpForMsmeDistributorsIndia() {
       <p>
         <Link href="/contact#demo">Book a founder-led walkthrough</Link> of about 20 minutes with one real workflow
         from your business. There is a fit check before rollout. Zoveto is generally available, and qualified teams get
-        a 15-day free trial on the plan they choose. <Link href="/pricing">See pricing and the 15-day free trial</Link>.
+        a 14-day free trial on the plan they choose. <Link href="/pricing">See pricing and the 14-day free trial</Link>.
       </p>
       <p>
         For the deeper depot and route detail, read{" "}
@@ -177,9 +176,12 @@ export default function ErpForMsmeDistributorsIndia() {
         <Link href="/industries/distribution">distribution industry workflows</Link>. Related:{" "}
         <Link href="/warehouse-management-system-india">warehouse management system for India</Link>,{" "}
         <Link href="/gst-billing-software-india">GST billing software connected to inventory</Link>,{" "}
-        <Link href="/blog/order-to-cash-software-beside-tally">order to cash software</Link>,{" "}
+        <Link href="/blog/order-to-cash-software-for-msme-distributors">order to cash software</Link>,{" "}
         <Link href="/blog/cost-of-disconnected-software-india-smb">the cost of disconnected software for Indian SMBs</Link>{" "}
-        and <Link href="/company-facts">company facts about Zoveto</Link>.
+        and <Link href="/company-facts">company facts about Zoveto</Link>. If you still check stock, dispatch or dealer
+        credit in a spreadsheet, the free{" "}
+        <Link href="/templates">Excel templates for stock, dispatch and outstanding follow-up</Link> are a practical
+        starting check.
       </p>
 
       <h2>Frequently asked questions</h2>
@@ -193,12 +195,12 @@ export default function ErpForMsmeDistributorsIndia() {
           </p>
         </details>
         <details className="blog-faq__item">
-          <summary className="blog-faq__question">Can we keep using Tally?</summary>
+          <summary className="blog-faq__question">What happens to Tally if we move to Zoveto?</summary>
           <p className="blog-faq__answer">
-            Zoveto is not a like-for-like replacement of Tally for voucher-only accounting. It is aimed at the
-            operational work that usually sits in Excel and WhatsApp beside Tally: inventory, warehouse execution, dealer
-            follow-up and GST billing that follows what actually shipped. Discuss your current Tally setup on the
-            walkthrough so the fit is clear before rollout.
+            Zoveto is a standalone Company Operating System, including the books. Many distributors currently keep
+            accounts in Tally. After cutover, past years can stay in Tally as a read-only archive, and a one-way XML
+            export can open the books for your CA. Discuss your current Tally setup on the walkthrough so the fit is
+            clear before rollout.
           </p>
         </details>
         <details className="blog-faq__item">
@@ -219,7 +221,7 @@ export default function ErpForMsmeDistributorsIndia() {
           <summary className="blog-faq__question">How do we try Zoveto?</summary>
           <p className="blog-faq__answer">
             Zoveto is generally available. Book a founder-led walkthrough of about 20 minutes. Qualified teams get a
-            15-day free trial on the plan they choose.
+            14-day free trial on the plan they choose.
           </p>
         </details>
       </div>

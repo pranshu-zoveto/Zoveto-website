@@ -46,6 +46,7 @@ describe("sitemap buildSitemapEntries", () => {
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/erp-software-distributors-india"));
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/blog/erp-for-msme-distributors-india"));
     assert.ok(entries.some((e) => e.url === "https://zoveto.com/blog/order-to-cash-software-for-msme-distributors"));
+    assert.ok(entries.some((e) => e.url === "https://zoveto.com/order-to-cash-software-india"));
     assert.ok(!entries.some((e) => e.url === "https://zoveto.com/blog/order-to-cash-software-beside-tally"));
     assert.ok(!entries.some((e) => e.url === "https://zoveto.com/erp-for-msme-distributors-india"));
     assert.ok(!entries.some((e) => e.url === "https://zoveto.com/order-to-cash-software-for-msme-distributors"));

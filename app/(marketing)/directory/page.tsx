@@ -44,7 +44,8 @@ export default function DirectoryPage() {
             <ul className="grid gap-3 sm:grid-cols-2">
               {[
                 { href: "/blog/erp-for-msme-distributors-india", label: "ERP for MSME distributors in India" },
-                { href: "/blog/order-to-cash-software-for-msme-distributors", label: "Order to cash software for Indian SMBs" },
+                { href: "/order-to-cash-software-india", label: "Order to cash software for distributors" },
+                { href: "/blog/order-to-cash-software-for-msme-distributors", label: "Order to cash process guide and checklist" },
                 { href: "/erp-software-distributors-india", label: "ERP software for distributors in India" },
                 { href: "/tally-alternative-india", label: "Tally alternatives for growing Indian businesses" },
               ].map((guide) => (

@@ -149,7 +149,7 @@ export default function HowToChooseErpSoftwareChecklist() {
       <p>
         Bring your own order to a <Link href="/contact#demo">founder-led walkthrough</Link> and score us with the same
         checklist. Related reading: <Link href="/blog/erp-for-msme-distributors-india">ERP for MSME distributors in
-        India</Link>, <Link href="/blog/order-to-cash-software-for-msme-distributors">order to cash software</Link>,{" "}
+        India</Link>, <Link href="/order-to-cash-software-india">order to cash software</Link>,{" "}
         <Link href="/blog/inventory-software-small-business-buyers-guide">inventory software buyer&apos;s guide</Link>{" "}
         and <Link href="/migrate-from-tally">how to migrate from Tally</Link>.
       </p>

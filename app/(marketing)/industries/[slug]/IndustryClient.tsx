@@ -51,6 +51,26 @@ export function IndustryClient({ slug }: { slug: string }) {
 
       {slug === "spare-parts-trading" ? <SparePartsPhase1Sections /> : null}
 
+      {slug === "distribution" ? (
+        <section className="mb-12 md:mb-16" aria-labelledby="distribution-erp-heading">
+          <Text variant="heading-1" as="h2" id="distribution-erp-heading" className="mb-5 text-xl text-foreground md:text-2xl">
+            ERP software for distributors in India
+          </Text>
+          <Text variant="body-base" className="max-w-3xl text-pretty text-muted">
+            This page covers distribution workflows. For the commercial ERP page aimed at MSME distributors, stockists
+            and traders, read{" "}
+            <Link href="/erp-software-distributors-india" className="font-medium text-blue underline-offset-4 hover:underline">
+              ERP software for distributors in India
+            </Link>
+            . For the order-to-cash loop as software, read{" "}
+            <Link href="/order-to-cash-software-india" className="font-medium text-blue underline-offset-4 hover:underline">
+              order to cash software for distributors
+            </Link>
+            .
+          </Text>
+        </section>
+      ) : null}
+
       {data.depthSections?.map((section, idx) => (
         <section key={section.h2} className="mb-12 md:mb-16" aria-labelledby={`industry-depth-${idx}`}>
           <Text variant="heading-1" as="h2" id={`industry-depth-${idx}`} className="mb-5 text-xl text-foreground md:text-2xl">

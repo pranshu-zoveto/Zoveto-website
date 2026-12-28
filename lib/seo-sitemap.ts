@@ -51,6 +51,7 @@ export const INDEXABLE_STATIC_PAGES: readonly StaticSitemapPage[] = [
   { path: "/reorder-point-calculator", changeFrequency: "monthly", priority: 0.76 },
   { path: "/owner-dependency-score", changeFrequency: "monthly", priority: 0.82 },
   { path: "/templates", changeFrequency: "monthly", priority: 0.78 },
+  { path: "/order-to-cash-software-india", changeFrequency: "monthly", priority: 0.84 },
 
   { path: "/privacy", changeFrequency: "yearly", priority: 0.35 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.35 },

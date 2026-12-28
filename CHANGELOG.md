@@ -32,9 +32,11 @@ This format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 ## [Unreleased]
 
 ### Added
+- seo: add `/order-to-cash-software-india` as the commercial order-to-cash hub, linked to the educational guide at `/blog/order-to-cash-software-for-msme-distributors`.
 - templates: add `/templates` with direct free downloads of the books vs godown, dealer outstanding, and dispatch vs GST Excel workbooks.
 
 ### Changed
+- seo: upgrade `/erp-software-distributors-india` to a standalone Company Operating System pillar page for MSME distributors.
 - homepage: remove the GSAP pinned system-module animation; keep the heading and a static module grid.
 - copy: align public free-trial wording and Razorpay trial start to 14 days.
 - templates: rewrite workbook footers and the stock sheet title to standalone Company Operating System positioning.

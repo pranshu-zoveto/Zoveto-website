@@ -25,11 +25,11 @@ const COMMON_FAQ_TRIAL: SeoLandingFaq = {
 
 export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
   "/erp-software-distributors-india": {
-    metaTitle: "ERP Software for Distributors in India | Zoveto",
+    metaTitle: "ERP for MSME Distributors in India | Zoveto",
     metaDescription:
-      "Distributor ERP for Indian traders: depot stock, credit-checked orders, pick and dispatch, GST e-invoice and e-way bill, and collections in one system.",
-    h1: "ERP software for distributors in India",
-    eyebrow: "Distribution ERP",
+      "ERP for MSME distributors in India: replace Tally, Excel and WhatsApp with one Company OS for orders, multi-godown stock, GST billing and collections.",
+    h1: "ERP for MSME distributors in India",
+    eyebrow: "Standalone Company Operating System",
     sections: [
       {
         h2: "How an order moves through Zoveto",
@@ -246,8 +246,8 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/migrate-from-tally", label: "Migrate from Tally guide" },
       { href: "/blog/tally-vs-zoveto-cloud-erp-india", label: "Tally vs cloud ERP" },
       { href: "/gst-billing-software-india", label: "GST billing software" },
-      { href: "/erp-software-distributors-india", label: "ERP for distributors" },
-      { href: "/blog/order-to-cash-software-for-msme-distributors", label: "Order to cash software for Indian SMBs" },
+      { href: "/erp-software-distributors-india", label: "ERP for distributors and stockists" },
+      { href: "/order-to-cash-software-india", label: "Order to cash software for distributors" },
     ],
   },
 
@@ -268,7 +268,8 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/inventory-management-software-india", label: "Inventory management" },
       { href: "/implementation", label: "Implementation path" },
       { href: "/migrate-from-excel", label: "Migrate from Excel" },
-      { href: "/blog/order-to-cash-software-for-msme-distributors", label: "Order to cash software for Indian SMBs" },
+      { href: "/erp-software-distributors-india", label: "ERP for distributors and stockists" },
+      { href: "/order-to-cash-software-india", label: "Order to cash software for distributors" },
     ],
   },
 

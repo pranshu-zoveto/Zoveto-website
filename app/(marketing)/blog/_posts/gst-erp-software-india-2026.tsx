@@ -325,7 +325,11 @@ export default function GstErpSoftwareIndia2026() {
         <Link href="/contact" className="font-medium text-blue underline-offset-4 hover:underline">
           book a demo
         </Link>{" "}
-        to see your workflow.
+        to see your workflow. For the dispatch-to-ledger check, read{" "}
+        <Link href="/blog/gstr-1-e-invoice-e-way-bill-reconciliation-distributors-india">
+          GSTR-1, e-invoice and e-way bill reconciliation
+        </Link>
+        .
       </p>
 
       <hr className="blog-rule" />

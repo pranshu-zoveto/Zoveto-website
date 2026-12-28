@@ -64,8 +64,8 @@ export const MODULE_GUIDES: Record<string, GuideLink[]> = {
 
 /** Guides shown on /industries/[slug]: the software and industry pages a buyer in that industry reads next. */
 export const INDUSTRY_GUIDES: Record<string, GuideLink[]> = {
-  manufacturing: [G.ppic, G.inventory, G.indCosmetics, G.smallBusiness, G.hr],
-  distribution: [G.distributors, G.msmeDistributors, G.gst, G.warehouse, G.orderToCash],
+  manufacturing: [G.ppic, G.inventory, G.indCosmetics, G.smallBusiness, { href: "/blog/grn-qc-hold-batch-traceability-indian-manufacturers", label: "GRN, QC hold and batch traceability" }],
+  distribution: [G.distributors, G.msmeDistributors, G.gst, G.warehouse, { href: "/blog/partial-dispatch-backorder-management-distributors-india", label: "Partial dispatch and backorder management" }],
   "spare-parts-trading": [G.crm, G.inventory, G.distributors, G.stockMismatch, G.indStone],
   warehousing: [G.warehouse, G.inventory, G.reorder, G.indDistribution, G.indStone],
   "stone-marble-tiles": [G.inventory, G.gst, G.crm, G.indDistribution, G.indSpareParts],

@@ -115,7 +115,8 @@ export default function InventorySoftwareSmallBusinessBuyersGuide() {
         requests, GRNs tie to purchase orders, and GST invoices come from posted dispatch, so sales, the warehouse and
         finance read the same number. You can start with one location. See{" "}
         <Link href="/inventory-management-software-india">inventory management software</Link> or compare{" "}
-        <Link href="/pricing">plans and pricing</Link>.
+        <Link href="/pricing">plans and pricing</Link>. If books and godown counts disagree across locations, read{" "}
+        <Link href="/blog/multi-godown-inventory-reconciliation-india">multi-godown stock reconciliation</Link>.
       </p>
 
       <h2>Frequently asked questions</h2>

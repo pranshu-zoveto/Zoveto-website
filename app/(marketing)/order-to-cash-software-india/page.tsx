@@ -320,7 +320,15 @@ export default function OrderToCashSoftwareIndiaPage() {
               <Link href="/blog/erp-for-msme-distributors-india" className={LINK}>
                 ERP for MSME distributors in India
               </Link>{" "}
-              covers the same ICP in teaching form. If you run a single counter with a handful of SKUs and only need
+              covers the same ICP in teaching form. For short shipments and overdue dealers, read{" "}
+              <Link href="/blog/partial-dispatch-backorder-management-distributors-india" className={LINK}>
+                partial dispatch and backorder management
+              </Link>{" "}
+              and{" "}
+              <Link href="/blog/dealer-credit-limit-overdue-receivables-control-india" className={LINK}>
+                dealer credit limits and overdue receivables
+              </Link>
+              . If you run a single counter with a handful of SKUs and only need
               voucher accounting, a simpler billing tool will likely serve you better, and we will tell you that on
               the first call.
             </Text>

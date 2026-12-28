@@ -40,6 +40,12 @@ import ErpForMsmeDistributorsIndia from "@/app/(marketing)/blog/_posts/erp-for-m
 import OrderToCashSoftwareForMsmeDistributors from "@/app/(marketing)/blog/_posts/order-to-cash-software-for-msme-distributors";
 import ErpImplementation90DayPlan from "@/app/(marketing)/blog/_posts/erp-implementation-90-day-plan";
 import InventorySoftwareSmallBusinessBuyersGuide from "@/app/(marketing)/blog/_posts/inventory-software-small-business-buyers-guide";
+import MultiGodownInventoryReconciliationIndia from "@/app/(marketing)/blog/_posts/multi-godown-inventory-reconciliation-india";
+import PartialDispatchBackorderManagementDistributorsIndia from "@/app/(marketing)/blog/_posts/partial-dispatch-backorder-management-distributors-india";
+import DealerCreditLimitOverdueReceivablesControlIndia from "@/app/(marketing)/blog/_posts/dealer-credit-limit-overdue-receivables-control-india";
+import Gstr1EInvoiceEWayBillReconciliationDistributorsIndia from "@/app/(marketing)/blog/_posts/gstr-1-e-invoice-e-way-bill-reconciliation-distributors-india";
+import BusyMargTallyToUnifiedCompanyOsMigrationIndia from "@/app/(marketing)/blog/_posts/busy-marg-tally-to-unified-company-os-migration-india";
+import GrnQcHoldBatchTraceabilityIndianManufacturers from "@/app/(marketing)/blog/_posts/grn-qc-hold-batch-traceability-indian-manufacturers";
 import prisma from "@/lib/db";
 import { marked } from "marked";
 import { cmsPostSeo, faqsFromCmsHtml } from "@/lib/blog-seo";
@@ -49,6 +55,12 @@ import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 /** Maps slug → the corresponding content component. Add every new post here. */
 const POST_CONTENT_MAP: Record<string, ComponentType> = {
+  "multi-godown-inventory-reconciliation-india": MultiGodownInventoryReconciliationIndia,
+  "partial-dispatch-backorder-management-distributors-india": PartialDispatchBackorderManagementDistributorsIndia,
+  "dealer-credit-limit-overdue-receivables-control-india": DealerCreditLimitOverdueReceivablesControlIndia,
+  "gstr-1-e-invoice-e-way-bill-reconciliation-distributors-india": Gstr1EInvoiceEWayBillReconciliationDistributorsIndia,
+  "busy-marg-tally-to-unified-company-os-migration-india": BusyMargTallyToUnifiedCompanyOsMigrationIndia,
+  "grn-qc-hold-batch-traceability-indian-manufacturers": GrnQcHoldBatchTraceabilityIndianManufacturers,
   "how-to-choose-erp-software-checklist": HowToChooseErpSoftwareChecklist,
   "order-to-cash-software-for-msme-distributors": OrderToCashSoftwareForMsmeDistributors,
   "erp-for-msme-distributors-india": ErpForMsmeDistributorsIndia,
@@ -71,6 +83,168 @@ const POST_CONTENT_MAP: Record<string, ComponentType> = {
 };
 
 const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
+  "multi-godown-inventory-reconciliation-india": [
+    {
+      question: "Why do books and godown stock disagree in a multi-godown business?",
+      answer:
+        "The usual causes are late GRNs, transfers posted in only one location, sales promised from a combined total, short picks settled at the gate, returns without a credit note, and damage or samples issued without an adjustment. The count is often closer to the truth than the books.",
+    },
+    {
+      question: "How should a distributor reconcile physical stock across godowns?",
+      answer:
+        "Count by location and bin, separate saleable, QC hold, damaged and already picked stock, compare each count to the posted book quantity for that location, and give every variance a reason before posting an adjustment.",
+    },
+    {
+      question: "What should multi-godown inventory software in India record?",
+      answer:
+        "Stock by location, in-transit quantity on transfers, reservation at the godown that will pick, GRN against the purchase order, QC hold, short-pick quantities before invoicing, and cycle-count variances with a reason.",
+    },
+    {
+      question: "Can Excel still be used for the first reconciliation?",
+      answer:
+        "Yes. A location-wise sheet is a sound first check. It stops working as the daily record when several people move stock, transfers are frequent, and sales needs free-to-promise quantities during the day.",
+    },
+    {
+      question: "How do we try Zoveto on our own godowns?",
+      answer:
+        "Book a founder-led walkthrough of about 20 minutes and bring one SKU, two locations and a recent mismatch. Qualified teams get a 14-day free trial on the plan they choose.",
+    },
+  ],
+  "partial-dispatch-backorder-management-distributors-india": [
+    {
+      question: "What is partial dispatch in distribution?",
+      answer:
+        "Partial dispatch is shipping part of a confirmed sales order because full stock is not available, or because the dealer asked for a split delivery. The unshipped quantity stays pending on the same order.",
+    },
+    {
+      question: "What is a backorder for an Indian distributor?",
+      answer:
+        "A backorder is the accepted quantity you still owe after a partial shipment. It should stay on the original sales order until it is filled, cancelled or substituted with the dealer's agreement.",
+    },
+    {
+      question: "Should the GST invoice follow the order or the dispatch?",
+      answer:
+        "The invoice should follow what shipped on that dispatch. Billing the original order quantity when the godown sent less creates a stock mismatch and a tax document that does not match the goods.",
+    },
+    {
+      question: "How do we track pending sales orders without Excel or WhatsApp?",
+      answer:
+        "Keep ordered, dispatched and pending quantities on the sales order, update status at each shipment, allocate incoming stock to waiting lines, and review aged backorders on a weekly list owned by sales and the warehouse.",
+    },
+    {
+      question: "How do we try this on our own orders?",
+      answer:
+        "Book a founder-led walkthrough of about 20 minutes and bring one order you could only fill in part. Qualified teams get a 14-day free trial on the plan they choose.",
+    },
+  ],
+  "dealer-credit-limit-overdue-receivables-control-india": [
+    {
+      question: "What is a dealer credit limit?",
+      answer:
+        "A dealer credit limit is the maximum open exposure you will carry for that customer, usually combined with credit days. It should be checked before a new order is released, including outstanding and open orders already promised.",
+    },
+    {
+      question: "What is AR ageing for a distributor?",
+      answer:
+        "AR ageing splits unpaid invoices by how late they are, for example not yet due, 1 to 14 days, 16 to 30 days, 31 to 60 days, and over 60 days. Each bucket should drive a follow-up or a hold.",
+    },
+    {
+      question: "When should a dealer be put on credit hold?",
+      answer:
+        "Put a dealer on hold when a new order would exceed the rupee limit, when invoices are past agreed credit days, or when a promise to pay was missed. The warehouse should see the hold before picking.",
+    },
+    {
+      question: "Who should be allowed to release a credit hold?",
+      answer:
+        "In most MSME distribution teams the owner or finance releases a hold, not the salesperson who booked the order. The release should record the person, the reason and the date.",
+    },
+    {
+      question: "How do we try Zoveto on our dealer outstanding?",
+      answer:
+        "Book a founder-led walkthrough of about 20 minutes and bring one overdue dealer and one dealer near the credit limit. Qualified teams get a 14-day free trial on the plan they choose.",
+    },
+  ],
+  "gstr-1-e-invoice-e-way-bill-reconciliation-distributors-india": [
+    {
+      question: "What is GSTR-1 invoice mismatch for a distributor?",
+      answer:
+        "It is a difference between the outward supplies you will report and the invoices, credit notes, dispatches or e-invoice records behind them. Common causes are billing a quantity that did not ship, missing credit notes, and IRNs generated from a retyped copy.",
+    },
+    {
+      question: "Should the GST invoice be raised from the order or from dispatch?",
+      answer:
+        "From dispatch. The invoice, and the e-invoice and e-way bill where they apply, should carry the quantity that actually left. The sales order can stay open for any pending balance.",
+    },
+    {
+      question: "Does Zoveto file GSTR-1 on the GST portal?",
+      answer:
+        "No. Zoveto prepares filing-ready GSTR-1 and GSTR-3B packs from posted invoices, purchases and credit notes. You or your CA file on the portal.",
+    },
+    {
+      question: "When are e-invoice and e-way bill generated?",
+      answer:
+        "Where a GSP is configured, they are generated from the GST invoice that followed posted dispatch. Whether those documents apply to a given supply depends on current GST rules for your business.",
+    },
+    {
+      question: "How do we try this on our own dispatches?",
+      answer:
+        "Book a founder-led walkthrough of about 20 minutes and bring one dispatch day with the invoices and e-way bills. Qualified teams get a 14-day free trial on the plan they choose.",
+    },
+  ],
+  "busy-marg-tally-to-unified-company-os-migration-india": [
+    {
+      question: "Can we move from BUSY, Marg or Tally to one Company Operating System?",
+      answer:
+        "Yes. The cutover questions are the same: clean masters, opening stock by location, opening balances and open bills, GST settings, and one date after which new work is entered only in the new system.",
+    },
+    {
+      question: "What happens to the old Tally, BUSY or Marg company?",
+      answer:
+        "After cutover, past years can stay in the old package as a read-only historical archive for audit and reference. New orders, stock movements, invoices and books are posted in Zoveto. A one-way XML export can open the books for your CA.",
+    },
+    {
+      question: "Do we still need Excel and WhatsApp after the move?",
+      answer:
+        "WhatsApp can remain a channel for questions. Stock, pending orders, credit and outstanding should live on the posted record, so chat is not the system of record.",
+    },
+    {
+      question: "Will our CA be able to work with Zoveto?",
+      answer:
+        "Zoveto keeps double-entry books and prepares GSTR-1 and GSTR-3B packs from posted transactions. Your CA files on the GST portal. Data can be exported, including a one-way XML export of the books.",
+    },
+    {
+      question: "How do we start the migration conversation?",
+      answer:
+        "Book a founder-led walkthrough of about 20 minutes with your current package, godown list and one real order. Qualified teams get a 14-day free trial on the plan they choose.",
+    },
+  ],
+  "grn-qc-hold-batch-traceability-indian-manufacturers": [
+    {
+      question: "What is a GRN in manufacturing?",
+      answer:
+        "A goods receipt note records what actually arrived against a purchase order: item, quantity, batch or lot, date and receiver. It is the start of both inventory and traceability.",
+    },
+    {
+      question: "What does QC hold mean?",
+      answer:
+        "QC hold means the received lot is on site but cannot be issued to production, transferred as free stock, or treated as available until QC clears it or records a documented concession.",
+    },
+    {
+      question: "What is batch or lot traceability?",
+      answer:
+        "It is the ability to go backward from a finished batch to the raw material lots and GRNs behind it, and forward from a raw material lot to every batch and customer dispatch that used it.",
+    },
+    {
+      question: "When should lot numbers be assigned?",
+      answer:
+        "At GRN, using the supplier lot where one exists, or an internal lot if it does not. The same identifier should be used at QC, material issue, production and dispatch.",
+    },
+    {
+      question: "How do we try this on our own plant records?",
+      answer:
+        "Book a founder-led walkthrough of about 20 minutes and bring one inspected raw material and one finished batch. Qualified teams get a 14-day free trial on the plan they choose.",
+    },
+  ],
   "how-to-choose-erp-software-checklist": [
     {
       question: "How do I choose ERP software for a small business in India?",

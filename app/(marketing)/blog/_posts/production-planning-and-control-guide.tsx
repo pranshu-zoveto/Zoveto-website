@@ -119,7 +119,12 @@ export default function ProductionPlanningAndControlGuide() {
       </p>
       <p>
         See the nine-stage tracker on the <Link href="/ppic-software">PPIC software page</Link>, or the plant workspace
-        on the <Link href="/industries/manufacturing">manufacturing page</Link>.
+        on the <Link href="/industries/manufacturing">manufacturing page</Link>. For receiving, QC hold and lot
+        traceability, read{" "}
+        <Link href="/blog/grn-qc-hold-batch-traceability-indian-manufacturers">
+          GRN, QC hold and batch traceability
+        </Link>
+        .
       </p>
 
       <h2>Frequently asked questions</h2>

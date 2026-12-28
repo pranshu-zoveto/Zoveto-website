@@ -78,6 +78,8 @@ describe("excel templates page assets", () => {
       "erp-implementation-checklist.tsx",
       "erp-implementation-90-day-plan.tsx",
       "tally-vs-zoveto-cloud-erp-india.tsx",
+      "multi-godown-inventory-reconciliation-india.tsx",
+      "dealer-credit-limit-overdue-receivables-control-india.tsx",
     ];
     for (const file of posts) {
       const src = readFileSync(join(process.cwd(), "app/(marketing)/blog/_posts", file), "utf8");

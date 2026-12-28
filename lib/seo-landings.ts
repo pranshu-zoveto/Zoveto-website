@@ -422,6 +422,7 @@ const landings: SeoLanding[] = [
       { href: "/inventory-management-software-india", label: "Inventory software" },
       { href: "/whatsapp", label: "Zovi on WhatsApp" },
       { href: "/pricing", label: "Pricing and plans" },
+      { href: "/blog/grn-qc-hold-batch-traceability-indian-manufacturers", label: "GRN, QC hold and batch traceability" },
     ],
   },
   {

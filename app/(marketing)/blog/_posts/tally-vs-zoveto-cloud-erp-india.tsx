@@ -270,7 +270,12 @@ export default function TallyVsZovetoCloudErpIndia() {
         months) to validate data before fully switching. For the step-by-step version (what to export, which cutover
         date to pick and how to keep the invoice series clean), read the{" "}
         <a href="/migrate-from-tally">guide to migrating from Tally to an ERP</a>. For the full order to cash chain on one record, from CRM and orders through dispatch, GST invoicing and finance, read{" "}
-        <a href="/order-to-cash-software-india">order to cash software</a>.
+        <a href="/order-to-cash-software-india">order to cash software</a>. If the current stack is Tally, BUSY or Marg
+        plus Excel and WhatsApp, read{" "}
+        <a href="/blog/busy-marg-tally-to-unified-company-os-migration-india">
+          moving off that stack to one Company Operating System
+        </a>
+        .
       </p>
 
       <hr className="blog-rule" />

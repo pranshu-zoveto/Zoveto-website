@@ -181,7 +181,11 @@ export default function ErpForMsmeDistributorsIndia() {
         and <Link href="/company-facts">company facts about Zoveto</Link>. If you still check stock, dispatch or dealer
         credit in a spreadsheet, the free{" "}
         <Link href="/templates">Excel templates for stock, dispatch and outstanding follow-up</Link> are a practical
-        starting check.
+        starting check. Related operating guides:{" "}
+        <Link href="/blog/multi-godown-inventory-reconciliation-india">multi-godown stock reconciliation</Link>,{" "}
+        <Link href="/blog/partial-dispatch-backorder-management-distributors-india">partial dispatch and backorders</Link>{" "}
+        and{" "}
+        <Link href="/blog/dealer-credit-limit-overdue-receivables-control-india">dealer credit and overdue control</Link>.
       </p>
 
       <h2>Frequently asked questions</h2>

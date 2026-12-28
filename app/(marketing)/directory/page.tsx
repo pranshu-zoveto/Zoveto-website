@@ -48,6 +48,10 @@ export default function DirectoryPage() {
                 { href: "/blog/order-to-cash-software-for-msme-distributors", label: "Order to cash process guide and checklist" },
                 { href: "/erp-software-distributors-india", label: "ERP software for distributors in India" },
                 { href: "/tally-alternative-india", label: "Tally alternatives for growing Indian businesses" },
+                { href: "/blog/multi-godown-inventory-reconciliation-india", label: "Multi-godown stock reconciliation" },
+                { href: "/blog/gstr-1-e-invoice-e-way-bill-reconciliation-distributors-india", label: "GSTR-1, e-invoice and e-way bill reconciliation" },
+                { href: "/blog/busy-marg-tally-to-unified-company-os-migration-india", label: "Moving off Tally, BUSY or Marg" },
+                { href: "/blog/grn-qc-hold-batch-traceability-indian-manufacturers", label: "GRN, QC hold and batch traceability" },
               ].map((guide) => (
                 <li key={guide.href}>
                   <Link

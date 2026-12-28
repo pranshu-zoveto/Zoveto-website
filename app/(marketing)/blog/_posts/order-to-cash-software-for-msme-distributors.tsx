@@ -221,7 +221,15 @@ export default function OrderToCashSoftwareForMsmeDistributors() {
         <Link href="/gst-billing-software-india">GST billing software connected to inventory</Link>,{" "}
         <Link href="/ppic-software">PPIC software for production planning</Link>,{" "}
         <Link href="/blog/what-is-company-operating-system">what a Company Operating System is</Link> and{" "}
-        <Link href="/company-facts">company facts about Zoveto</Link>.
+        <Link href="/company-facts">company facts about Zoveto</Link>. For short shipments, overdue dealers and GST
+        documents from dispatch, read{" "}
+        <Link href="/blog/partial-dispatch-backorder-management-distributors-india">partial dispatch and backorders</Link>,{" "}
+        <Link href="/blog/dealer-credit-limit-overdue-receivables-control-india">dealer credit and overdue control</Link>{" "}
+        and{" "}
+        <Link href="/blog/gstr-1-e-invoice-e-way-bill-reconciliation-distributors-india">
+          GSTR-1, e-invoice and e-way bill reconciliation
+        </Link>
+        .
       </p>
 
       <h2>Frequently asked questions</h2>

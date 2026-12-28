@@ -450,7 +450,20 @@ export default function ErpSoftwareDistributorsIndiaPage() {
               <Link href="/blog/erp-for-msme-distributors-india" className={LINK}>
                 ERP for MSME distributors in India
               </Link>{" "}
-              covers the same operating problems in more teaching detail.
+              covers the same operating problems in more teaching detail. For location-wise counts, pending
+              balances and dealer holds, read{" "}
+              <Link href="/blog/multi-godown-inventory-reconciliation-india" className={LINK}>
+                multi-godown stock reconciliation
+              </Link>
+              ,{" "}
+              <Link href="/blog/partial-dispatch-backorder-management-distributors-india" className={LINK}>
+                partial dispatch and backorder management
+              </Link>{" "}
+              and{" "}
+              <Link href="/blog/dealer-credit-limit-overdue-receivables-control-india" className={LINK}>
+                dealer credit limits and overdue receivables
+              </Link>
+              .
             </Text>
           </section>
 

@@ -175,6 +175,18 @@ export default function TemplatesPage() {
               </Link>
               <span className="text-muted">: how orders, credit, dispatch, GST invoices and collections stay on one record.</span>
             </li>
+            <li>
+              <Link href="/blog/multi-godown-inventory-reconciliation-india" className="font-medium text-blue underline-offset-4 hover:underline">
+                Multi-godown stock reconciliation
+              </Link>
+              <span className="text-muted">: how to count by location and name every books vs godown variance.</span>
+            </li>
+            <li>
+              <Link href="/blog/dealer-credit-limit-overdue-receivables-control-india" className="font-medium text-blue underline-offset-4 hover:underline">
+                Dealer credit limits and overdue receivables
+              </Link>
+              <span className="text-muted">: credit hold, ageing and follow-up before the next dispatch.</span>
+            </li>
           </ul>
         </section>
 

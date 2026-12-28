@@ -77,6 +77,9 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/tally-alternative-india", label: "Tally alternative for traders" },
       { href: "/compare/tally-vs-zoveto", label: "Tally vs Zoveto" },
       { href: "/blog/erp-for-msme-distributors-india", label: "ERP for MSME distributors in India" },
+      { href: "/blog/multi-godown-inventory-reconciliation-india", label: "Multi-godown stock reconciliation" },
+      { href: "/blog/partial-dispatch-backorder-management-distributors-india", label: "Partial dispatch and backorders" },
+      { href: "/blog/dealer-credit-limit-overdue-receivables-control-india", label: "Dealer credit limits and overdue control" },
     ],
   },
 
@@ -98,6 +101,7 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/migrate-from-tally", label: "Migrate from Tally" },
       { href: "/migrate-from-excel", label: "Move stock off Excel" },
       { href: "/operational-proof/inventory-chaos", label: "Fixing stock mismatch between godown and system" },
+      { href: "/blog/multi-godown-inventory-reconciliation-india", label: "Multi-godown stock reconciliation" },
     ],
   },
 
@@ -119,6 +123,8 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/vision", label: "Zoveto Vision for warehouses (early access)" },
       { href: "/operational-proof/inventory-chaos", label: "Stock mismatch: causes and fixes" },
       { href: "/command-center", label: "Command Center for owners" },
+      { href: "/blog/multi-godown-inventory-reconciliation-india", label: "Multi-godown stock reconciliation" },
+      { href: "/blog/grn-qc-hold-batch-traceability-indian-manufacturers", label: "GRN, QC hold and batch traceability" },
     ],
   },
 
@@ -162,6 +168,7 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/tally-alternative-india", label: "Tally alternative" },
       { href: "/erp-software-distributors-india", label: "ERP for distributors" },
       { href: "/inventory-management-software-india", label: "Inventory management" },
+      { href: "/blog/gstr-1-e-invoice-e-way-bill-reconciliation-distributors-india", label: "GSTR-1, e-invoice and e-way bill reconciliation" },
     ],
   },
 
@@ -248,6 +255,7 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/gst-billing-software-india", label: "GST billing software" },
       { href: "/erp-software-distributors-india", label: "ERP for distributors and stockists" },
       { href: "/order-to-cash-software-india", label: "Order to cash software for distributors" },
+      { href: "/blog/busy-marg-tally-to-unified-company-os-migration-india", label: "Moving off Tally, BUSY or Marg" },
     ],
   },
 
@@ -270,6 +278,7 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/migrate-from-excel", label: "Migrate from Excel" },
       { href: "/erp-software-distributors-india", label: "ERP for distributors and stockists" },
       { href: "/order-to-cash-software-india", label: "Order to cash software for distributors" },
+      { href: "/blog/busy-marg-tally-to-unified-company-os-migration-india", label: "Moving off Tally, BUSY or Marg" },
     ],
   },
 
@@ -444,6 +453,8 @@ export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
       { href: "/system", label: "How the system fits together" },
       { href: "/product", label: "Product overview" },
       { href: "/erp-software-small-business-india", label: "ERP for small business" },
+      { href: "/blog/busy-marg-tally-to-unified-company-os-migration-india", label: "Moving off Tally, BUSY or Marg" },
+      { href: "/blog/grn-qc-hold-batch-traceability-indian-manufacturers", label: "GRN, QC hold and batch traceability" },
     ],
   },
 

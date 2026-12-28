@@ -21,6 +21,145 @@ export interface BlogPost {
 /** All published blog posts. Add new entries at the TOP of this array (newest first). */
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "multi-godown-inventory-reconciliation-india",
+    title: "How to Fix Multi-Godown Stock Mismatch Between Books and Warehouse in India",
+    seoTitle: "Multi-Godown Stock Reconciliation India",
+    subtitle:
+      "Count by location, name every variance, and keep transfers, GRNs and short picks on one posted record.",
+    excerpt:
+      "How Indian distributors fix books vs godown stock mismatch: location-wise counts, transfer checks, and multi-godown inventory on one record.",
+    date: "2026-12-28",
+    readingTime: "8 min read",
+    category: "Inventory",
+    tags: [
+      "multi-godown inventory software India",
+      "books vs godown stock mismatch",
+      "physical stock reconciliation",
+      "distributor warehouse stock",
+    ],
+    coverImage: "/blog/covers/multi-godown-inventory-reconciliation-india.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A location-wise stock card comparing book quantity and godown count for the main godown and a branch, with a variance reason of unposted transfer",
+  },
+  {
+    slug: "partial-dispatch-backorder-management-distributors-india",
+    title: "Partial Dispatch and Backorder Management for Indian MSME Distributors",
+    seoTitle: "Partial Dispatch and Backorder Guide",
+    subtitle:
+      "Keep ordered, shipped and pending quantities on the same sales order, and invoice only what left the godown.",
+    excerpt:
+      "Partial dispatch tracking for Indian distributors: pending sales order fulfilment, backorders, and GST invoices from what actually shipped.",
+    date: "2026-12-28",
+    readingTime: "8 min read",
+    category: "ERP Guide",
+    tags: [
+      "partial dispatch tracking",
+      "backorder management distributors India",
+      "pending sales order fulfillment",
+      "short shipment",
+    ],
+    coverImage: "/blog/covers/partial-dispatch-backorder-management-distributors-india.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A sales order for 40 cartons showing 28 dispatched and 12 pending, beside a GST invoice raised for the 28 cartons that shipped",
+  },
+  {
+    slug: "dealer-credit-limit-overdue-receivables-control-india",
+    title: "Dealer Credit Limits and Overdue Receivables Control for Indian Wholesale Distributors",
+    seoTitle: "Dealer Credit Limit and Overdue Control",
+    subtitle:
+      "Check limit, credit days and ageing before dispatch, and keep overdue follow-up on the same customer record.",
+    excerpt:
+      "Dealer credit limit software practice for Indian wholesale distributors: AR ageing, credit hold before dispatch, and overdue payment control.",
+    date: "2026-12-28",
+    readingTime: "8 min read",
+    category: "ERP Guide",
+    tags: [
+      "dealer credit limit software India",
+      "distributor overdue payment control",
+      "AR aging",
+      "credit hold",
+    ],
+    coverImage: "/blog/covers/dealer-credit-limit-overdue-receivables-control-india.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A dealer credit card showing limit, outstanding, overdue amount and a hold on further dispatch, beside an ageing list of open invoices",
+  },
+  {
+    slug: "gstr-1-e-invoice-e-way-bill-reconciliation-distributors-india",
+    title: "GSTR-1, E-Invoice, and E-Way Bill Reconciliation From Dispatch to Ledger",
+    seoTitle: "GSTR-1 E-Invoice E-Way Bill Reconciliation",
+    subtitle:
+      "Match posted dispatch, GST invoice, IRN, e-way bill and the GSTR-1 pack before you or your CA file.",
+    excerpt:
+      "GST billing with inventory for Indian distributors: reconcile GSTR-1, e-invoice and e-way bill from posted dispatch to the ledger.",
+    date: "2026-12-28",
+    readingTime: "8 min read",
+    category: "ERP Guide",
+    tags: [
+      "GST billing software with inventory India",
+      "GSTR-1 invoice mismatch",
+      "e-invoice reconciliation",
+      "e-way bill from dispatch",
+    ],
+    coverImage: "/blog/covers/gstr-1-e-invoice-e-way-bill-reconciliation-distributors-india.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A dispatch-to-ledger checklist matching 28 cartons shipped to the GST invoice, IRN and e-way bill for the same quantity",
+  },
+  {
+    slug: "busy-marg-tally-to-unified-company-os-migration-india",
+    title: "Moving Off BUSY, Marg, or Tally + Excel to One Company Operating System",
+    seoTitle: "Move Off Tally, BUSY or Marg to One OS",
+    subtitle:
+      "Replace desktop accounting plus Excel and WhatsApp with one posted record, and keep past years as a read-only archive.",
+    excerpt:
+      "How Indian MSMEs move from Tally, BUSY or Marg plus Excel and WhatsApp to one Company Operating System, with a clean cutover.",
+    date: "2026-12-28",
+    readingTime: "8 min read",
+    category: "ERP Guide",
+    tags: [
+      "Tally alternative India",
+      "BUSY alternative",
+      "Marg alternative",
+      "migrate from Tally",
+      "company operating system",
+    ],
+    coverImage: "/blog/covers/busy-marg-tally-to-unified-company-os-migration-india.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A cutover card showing masters, opening stock and open bills moving to one operating record, with past years marked as a read-only archive",
+  },
+  {
+    slug: "grn-qc-hold-batch-traceability-indian-manufacturers",
+    title: "GRN, QC Hold, and Batch Traceability for Indian MSME Manufacturers",
+    seoTitle: "GRN QC Hold and Batch Traceability",
+    subtitle:
+      "Receive against the purchase order, hold untested lots, and follow each batch from raw material to finished goods.",
+    excerpt:
+      "GRN to QC hold workflow for Indian manufacturers: batch and lot traceability from raw material receipt to finished goods dispatch.",
+    date: "2026-12-28",
+    readingTime: "8 min read",
+    category: "Industry",
+    tags: [
+      "GRN to QC hold workflow",
+      "batch and lot traceability manufacturing India",
+      "raw material to finished goods tracking",
+      "manufacturing inventory",
+    ],
+    coverImage: "/blog/covers/grn-qc-hold-batch-traceability-indian-manufacturers.jpg",
+    coverWidth: 1600,
+    coverHeight: 900,
+    coverImageAlt:
+      "A GRN card for a raw material lot on QC hold, beside a finished batch that traces back to that lot and forward to dispatch",
+  },
+  {
     slug: "how-to-choose-erp-software-checklist",
     title: "How to Choose ERP Software: A 12-Point Selection Checklist",
     seoTitle: "How to Choose ERP Software: 12-Point Checklist",

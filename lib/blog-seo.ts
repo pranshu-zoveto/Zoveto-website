@@ -18,9 +18,9 @@ export const BLOG_SEO_OVERRIDES: Record<string, BlogSeo> = {
   // GSC Sep-Dec 2026: "cheapest erp system" 1,178 impr at pos 3.5, "best erp for small business in india" 182 at 5.5,
   // "low cost erp for small business in india" 31 at 8.7. The post compares real costs, so say so.
   "best-erp-for-small-business-india-2026-honest-comparison-buying-guide": {
-    title: "Best & Cheapest ERP for Small Business in India (2026)",
+    title: "Best ERP for Small Business in India (2026): Costs Compared",
     description:
-      "Tally, Busy, Zoho, Odoo, SAP Business One and Zoveto compared for Indian SMBs: real yearly costs, hidden implementation fees, and how to pick the right ERP.",
+      "Best ERP for small business in India? Compare Tally, Busy, Zoho, Odoo and SAP Business One on yearly cost, implementation fees and fit.",
   },
   "how-to-replace-excel-with-erp-a-step-by-step-migration-guide-for-indian-smbs": {
     title: "Replace Excel with ERP: A Step-by-Step Guide (India)",

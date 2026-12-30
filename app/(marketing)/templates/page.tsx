@@ -207,6 +207,10 @@ export default function TemplatesPage() {
             inventory, warehouse, finance and GST in one place, so a sales order, a warehouse pick and a GST invoice can
             share the same posted record. It runs as a standalone Company Operating System, including the books.
           </Text>
+          <Text variant="body-md" as="p" className="mt-4 text-pretty text-muted">
+            Want us to check one of your products with you? Book a 20-minute demo:{" "}
+            <Link href="/contact#demo" className="font-medium text-blue underline-offset-4 hover:underline">/contact#demo</Link>
+          </Text>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link
               href={EARLY_ACCESS_CTA_HREF}

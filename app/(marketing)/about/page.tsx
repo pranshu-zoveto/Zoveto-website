@@ -5,9 +5,9 @@ import { canonicalUrl } from "@/lib/site";
 import AboutNarrativeClient from "./AboutNarrativeClient";
 
 export const metadata: Metadata = {
-  title: "About Zoveto | Operating System for Indian SMEs",
+  title: "About Zoveto Technologies LLP, Faridabad | Company Operating System",
   description:
-    "Zoveto was shaped by the mess operators know: stock in sheets, orders in chats, finance in another tool, and leaders waiting for the truth.",
+    "About Zoveto Technologies LLP in Faridabad: the team behind Zoveto, a Company Operating System for growing manufacturers, distributors and traders.",
   alternates: { canonical: canonicalUrl("/about") },
   openGraph: {
     title: "About Zoveto | Company OS built from shop-floor operating pain",

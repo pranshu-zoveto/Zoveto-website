@@ -264,10 +264,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "spare-parts-inventory-management",
     title: "Spare Parts Inventory: Part Numbers, Supersessions and Bins",
-    seoTitle: "Spare Parts Inventory Management Guide",
+    seoTitle: "Spare Parts Inventory Management: Part Numbers and Bins",
     subtitle: "How parts dealers keep thousands of look-alike part numbers under control: numbering, supersessions, bins, pick checks and reorder rules.",
     excerpt:
-      "How spare parts dealers and distributors keep look-alike part numbers under control: clean numbering, supersessions, bin locations, scan checks and reorder rules.",
+      "Spare parts inventory management for dealers: part number stocktaking, clean numbering, supersessions, bin locations and reorder rules that keep look-alike parts apart.",
     date: "2026-12-18",
     readingTime: "5 min read",
     category: "Inventory",
@@ -298,10 +298,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "production-planning-and-control-guide",
     title: "Production Planning and Control (PPC): A Practical Guide",
-    seoTitle: "Production Planning and Control (PPC) Guide",
+    seoTitle: "PPC Full Form: Production Planning and Control Steps",
     subtitle: "The steps, the documents, where PPC breaks in small plants, and a simple daily control routine.",
     excerpt:
-      "What production planning and control means on a real shop floor: the steps, the documents, common failures, and how small plants run PPC without spreadsheets.",
+      "PPC full form is production planning and control. See the PPC process step by step, the documents involved, and where small plants lose track.",
     date: "2026-12-15",
     readingTime: "6 min read",
     category: "Industry",
@@ -315,10 +315,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "fmcg-erp-software-2027",
     title: "FMCG ERP Software: What Manufacturers and Distributors Need in 2027",
-    seoTitle: "FMCG ERP Software: What to Check in 2027",
+    seoTitle: "FMCG ERP Software for Manufacturers and Distributors",
     subtitle: "Batches and expiry, multi-depot stock, credit control, production planning and GST: the features that matter for fast-moving goods.",
     excerpt:
-      "The features FMCG manufacturers and distributors should check in an ERP: batches and expiry, multi-depot stock, credit control, production planning and GST.",
+      "Choosing FMCG ERP software? What manufacturers and distributors should check: batch and expiry stock, multi-depot orders, credit control and dispatch.",
     date: "2026-12-14",
     readingTime: "6 min read",
     category: "Industry",
@@ -506,9 +506,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "what-is-company-operating-system",
     title: "What Is a Company Operating System?",
+    seoTitle: "What Is a Company Operating System (COS)? Meaning",
     subtitle: "The Next Evolution Beyond ERP. A Guide for SMBs.",
     excerpt:
-      "A Company Operating System unifies ERP, CRM, WMS, Finance, and HR into one data model. Here is why SMBs are switching, and what it actually means in practice.",
+      "A Company Operating System (COS) keeps orders, inventory, warehouse, billing and finance on one record. What it means for a growing Indian business, beyond ERP.",
     date: "2026-05-10",
     readingTime: "9 min read",
     category: "ERP Guide",

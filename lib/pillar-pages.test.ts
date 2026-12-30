@@ -58,7 +58,7 @@ function pageBodyWordCount(src: string): number {
 
 describe("standalone COS pillar pages", () => {
   it("keeps ERP and order-to-cash metadata on brief", () => {
-    assert.equal(ERP_DISTRIBUTORS_META_TITLE, "ERP for MSME Distributors in India | Zoveto");
+    assert.equal(ERP_DISTRIBUTORS_META_TITLE, "Distribution ERP Software for Distributors in India | Zoveto");
     assert.equal(ERP_DISTRIBUTORS_H1, "ERP for MSME distributors in India");
     assert.ok(ERP_DISTRIBUTORS_META_DESCRIPTION.length <= 155);
     assert.equal(ORDER_TO_CASH_META_TITLE, "Order to Cash Software for Distributors in India | Zoveto");

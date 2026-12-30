@@ -46,6 +46,11 @@ import DealerCreditLimitOverdueReceivablesControlIndia from "@/app/(marketing)/b
 import Gstr1EInvoiceEWayBillReconciliationDistributorsIndia from "@/app/(marketing)/blog/_posts/gstr-1-e-invoice-e-way-bill-reconciliation-distributors-india";
 import BusyMargTallyToUnifiedCompanyOsMigrationIndia from "@/app/(marketing)/blog/_posts/busy-marg-tally-to-unified-company-os-migration-india";
 import GrnQcHoldBatchTraceabilityIndianManufacturers from "@/app/(marketing)/blog/_posts/grn-qc-hold-batch-traceability-indian-manufacturers";
+import WhatsappOrderManagementDistributors from "@/app/(marketing)/blog/_posts/whatsapp-order-management-distributors";
+import StockManagementOnHandReservedAvailable from "@/app/(marketing)/blog/_posts/stock-management-on-hand-reserved-available";
+import GstBillingOrderDispatchInvoiceRecord from "@/app/(marketing)/blog/_posts/gst-billing-order-dispatch-invoice-record";
+import DistributorSoftwareIndiaBuyersChecklist from "@/app/(marketing)/blog/_posts/distributor-software-india-buyers-checklist";
+import MonthEndCleanRecordsForYourCa from "@/app/(marketing)/blog/_posts/month-end-clean-records-for-your-ca";
 import prisma from "@/lib/db";
 import { marked } from "marked";
 import { cmsPostSeo, faqsFromCmsHtml } from "@/lib/blog-seo";
@@ -55,6 +60,11 @@ import { EARLY_ACCESS_CTA_HREF } from "@/lib/marketing-cta";
 
 /** Maps slug → the corresponding content component. Add every new post here. */
 const POST_CONTENT_MAP: Record<string, ComponentType> = {
+  "whatsapp-order-management-distributors": WhatsappOrderManagementDistributors,
+  "stock-management-on-hand-reserved-available": StockManagementOnHandReservedAvailable,
+  "gst-billing-order-dispatch-invoice-record": GstBillingOrderDispatchInvoiceRecord,
+  "distributor-software-india-buyers-checklist": DistributorSoftwareIndiaBuyersChecklist,
+  "month-end-clean-records-for-your-ca": MonthEndCleanRecordsForYourCa,
   "multi-godown-inventory-reconciliation-india": MultiGodownInventoryReconciliationIndia,
   "partial-dispatch-backorder-management-distributors-india": PartialDispatchBackorderManagementDistributorsIndia,
   "dealer-credit-limit-overdue-receivables-control-india": DealerCreditLimitOverdueReceivablesControlIndia,
@@ -83,6 +93,48 @@ const POST_CONTENT_MAP: Record<string, ComponentType> = {
 };
 
 const POST_FAQS: Record<string, readonly FaqSchemaInput[]> = {
+  "whatsapp-order-management-distributors": [
+    {
+      "question": "Do my customers have to stop ordering on WhatsApp?",
+      "answer": "No. Customers can keep sending orders the way they do now. What changes is where the order goes after it arrives."
+    },
+    {
+      "question": "Can we do this with a shared spreadsheet?",
+      "answer": "Yes, for a small number of orders. A shared sheet with customer, items, quantity, confirmation and status is a good first step. It gets harder when several people update it, or when stock and invoices live somewhere else."
+    },
+    {
+      "question": "What should we check in a demo?",
+      "answer": "Ask to see one order from confirmation to dispatch to invoice, and ask where reserved stock is shown. If those steps are retyped between screens, the gaps will remain."
+    }
+  ],
+  "stock-management-on-hand-reserved-available": [
+    {
+      "question": "Is available stock the same as free stock?",
+      "answer": "Yes, in most businesses the terms mean the same thing: on hand minus what is already reserved for confirmed orders."
+    },
+    {
+      "question": "Should stock in transit count as available?",
+      "answer": "Usually it is shown separately. It may arrive in time for a future order, but it is not on the shelf today."
+    },
+    {
+      "question": "How often should we count stock?",
+      "answer": "Often enough to catch drift early. Many distributors count fast-moving items more often than slow ones, and reconcile the count with the books each time."
+    }
+  ],
+  "gst-billing-order-dispatch-invoice-record": [
+    {
+      "question": "Is a billing app enough for a distributor?",
+      "answer": "If you raise a few invoices a day from a counter, it may be. If invoices depend on what the godown actually picked, on customer credit or on returns, the errors usually come from gaps between tools."
+    },
+    {
+      "question": "Does connected billing remove the need for a CA?",
+      "answer": "No. It gives your CA cleaner records through the month, so month-end is less about matching files."
+    },
+    {
+      "question": "What should I ask in a demo?",
+      "answer": "Ask to follow one order from confirmation to dispatch, GST invoice, e-way bill where applicable, and payment receipt. Ask where a change to the order is recorded."
+    }
+  ],
   "multi-godown-inventory-reconciliation-india": [
     {
       question: "Why do books and godown stock disagree in a multi-godown business?",

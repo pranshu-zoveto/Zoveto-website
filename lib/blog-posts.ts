@@ -21,6 +21,66 @@ export interface BlogPost {
 /** All published blog posts. Add new entries at the TOP of this array (newest first). */
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "whatsapp-order-management-distributors",
+    title: "WhatsApp Order Management for Distributors: From Chat Thread to Confirmed Order",
+    seoTitle: "WhatsApp Order Management for Distributors in India",
+    subtitle: "How distributors confirm, queue and track orders that arrive on WhatsApp.",
+    excerpt:
+      "Orders arrive on WhatsApp and get lost in the thread. A simple way for distributors to confirm, queue and track WhatsApp orders without losing the chat.",
+    date: "2026-12-30",
+    readingTime: "5 min read",
+    category: "ERP Guide",
+    tags: ["whatsapp order management india", "whatsapp business erp india", "order tracking whatsapp india", "distributor order management"],
+  },
+  {
+    slug: "stock-management-on-hand-reserved-available",
+    title: "Stock Management for Distributors: On Hand, Reserved and Available Stock Explained",
+    seoTitle: "Stock Management Software India: On Hand vs Available",
+    subtitle: "The difference between on-hand, reserved and available stock, and how to keep all three accurate.",
+    excerpt:
+      "On hand is not what you can sell. How distributors separate on-hand, reserved and available stock, and why the difference causes wrong promises.",
+    date: "2026-12-30",
+    readingTime: "4 min read",
+    category: "Inventory",
+    tags: ["stock management software india", "inventory management software india", "manage inventory small business india", "available stock vs on hand"],
+  },
+  {
+    slug: "gst-billing-order-dispatch-invoice-record",
+    title: "GST Billing for Distributors: Keeping Orders, Dispatch and Invoices on One Record",
+    seoTitle: "GST Billing Software for MSME Distributors: Order to Invoice",
+    subtitle: "How to keep orders, dispatch, GST invoices and payments on one record.",
+    excerpt:
+      "GST billing errors often start before the invoice. How distributors keep orders, dispatch and GST invoices, e-invoices and e-way bills on one record.",
+    date: "2026-12-30",
+    readingTime: "4 min read",
+    category: "ERP Guide",
+    tags: ["gst billing software msme", "gst invoicing software india", "eway bill software", "e-invoice irn software india"],
+  },
+  {
+    slug: "distributor-software-india-buyers-checklist",
+    title: "Distributor Software in India: A Practical Buyer's Checklist",
+    seoTitle: "Distributor Software India: A Practical Buyer's Checklist",
+    subtitle: "Questions to ask when choosing software for a distribution or trading business.",
+    excerpt:
+      "Choosing distributor software in India? A practical checklist covering orders, stock, dispatch, GST billing, collections, pricing and a 14-day trial.",
+    date: "2026-12-30",
+    readingTime: "3 min read",
+    category: "ERP Guide",
+    tags: ["distributor software india", "distribution erp india", "erp for distributors", "erp software india small business"],
+  },
+  {
+    slug: "month-end-clean-records-for-your-ca",
+    title: "Month-End for Distributors: How to Give Your CA Clean Records",
+    seoTitle: "Month-End for Distributors: Clean Records for Your CA",
+    subtitle: "A daily, weekly and monthly routine for giving your CA clean records.",
+    excerpt:
+      "Why month-end turns into days of matching files, where the mismatches start, and a simple routine distributors can use to hand their CA clean records.",
+    date: "2026-12-30",
+    readingTime: "3 min read",
+    category: "ERP Guide",
+    tags: ["month-end reconciliation for distributors", "dealer outstanding follow-up", "books vs godown stock", "ca month end"],
+  },
+  {
     slug: "multi-godown-inventory-reconciliation-india",
     title: "How to Fix Multi-Godown Stock Mismatch Between Books and Warehouse in India",
     seoTitle: "Multi-Godown Stock Reconciliation India",

@@ -144,7 +144,26 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-border/70 pt-5 text-[12px] text-muted md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex">
+          <a
+            href="https://techproductindia.com/product/zoveto?ref=badge"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex max-w-full rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://techproductindia.com/api/badge/zoveto?type=featured&theme=light"
+              alt="Zoveto on TechProductIndia"
+              width={250}
+              height={54}
+              loading="lazy"
+              className="h-auto max-w-full"
+            />
+          </a>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-3 border-t border-border/70 pt-5 text-[12px] text-muted md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {LEGAL_ENTITY_NAME}. LLPIN {LEGAL_ENTITY_LLPIN}. Registered office: {LEGAL_ENTITY_REGISTERED_OFFICE}.
             All rights reserved.

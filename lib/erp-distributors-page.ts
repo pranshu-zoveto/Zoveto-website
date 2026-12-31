@@ -1,9 +1,9 @@
 import type { PillarFaq } from "@/lib/pillar-pages";
 import { ERP_DISTRIBUTORS_PATH } from "@/lib/pillar-pages";
 
-export const ERP_DISTRIBUTORS_META_TITLE = "ERP for MSME Distributors in India | Zoveto";
+export const ERP_DISTRIBUTORS_META_TITLE = "Distribution ERP Software for Distributors in India | Zoveto";
 export const ERP_DISTRIBUTORS_META_DESCRIPTION =
-  "ERP for MSME distributors in India: replace Tally, Excel and WhatsApp with one Company OS for orders, multi-godown stock, GST billing and collections.";
+  "Distribution ERP for Indian distributors and stockists: orders, multi-godown stock, dispatch, GST billing and collections in one Company Operating System.";
 export const ERP_DISTRIBUTORS_H1 = "ERP for MSME distributors in India";
 export const ERP_DISTRIBUTORS_OG_ALT = "Zoveto Company Operating System for MSME distributors in India";
 

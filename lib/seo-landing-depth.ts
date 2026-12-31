@@ -25,9 +25,9 @@ const COMMON_FAQ_TRIAL: SeoLandingFaq = {
 
 export const SEO_LANDING_DEPTH: Record<string, SeoLandingDepth> = {
   "/erp-software-distributors-india": {
-    metaTitle: "ERP for MSME Distributors in India | Zoveto",
+    metaTitle: "Distribution ERP Software for Distributors in India | Zoveto",
     metaDescription:
-      "ERP for MSME distributors in India: replace Tally, Excel and WhatsApp with one Company OS for orders, multi-godown stock, GST billing and collections.",
+      "Distribution ERP for Indian distributors and stockists: orders, multi-godown stock, dispatch, GST billing and collections in one Company Operating System.",
     h1: "ERP for MSME distributors in India",
     eyebrow: "Standalone Company Operating System",
     sections: [

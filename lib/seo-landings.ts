@@ -1063,9 +1063,9 @@ const landings: SeoLanding[] = [
   {
     path: "/erp-software-distributors-india",
     breadcrumbName: "ERP for MSME Distributors",
-    metaTitle: "ERP for MSME Distributors in India | Zoveto",
+    metaTitle: "Distribution ERP Software for Distributors in India | Zoveto",
     metaDescription:
-      "ERP for MSME distributors in India: replace Tally, Excel and WhatsApp with one Company OS for orders, multi-godown stock, GST billing and collections.",
+      "Distribution ERP for Indian distributors and stockists: orders, multi-godown stock, dispatch, GST billing and collections in one Company Operating System.",
     h1: "ERP for MSME distributors in India",
     directAnswer:
       "Zoveto is a standalone Company Operating System for Indian MSME distributors, stockists and traders.\nOrders, credit checks, multi-godown stock, dispatch, GST billing, collections and the books run on one posted record.",

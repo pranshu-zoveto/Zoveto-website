@@ -13,7 +13,7 @@ All screens were captured on 1 January 2027 from the demo company "Raina Testing
 | Geist-*.woff2 | `geist` npm package, the site's own typeface (SIL OFL) |
 
 Each is the whole browser page, captured in four quarters and joined; only the recording cursor in the empty
-bottom-right corner was painted out. The hub shows the same five screens (public/hub/screens).
+bottom-right corner was painted out. The hub shows them in its two films.
 
 Left out: stock and raw material screens, because their demo items are named "(Test)".
 Not used on purpose: any screen from a customer's workspace.

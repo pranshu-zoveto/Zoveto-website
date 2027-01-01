@@ -7,7 +7,7 @@ import { HUB_FILM } from "@/lib/hub/content";
 type NetworkInfo = { saveData?: boolean; effectiveType?: string };
 
 /**
- * Plays once when it comes into view, then rests on the finished order. The poster is that same last frame,
+ * Plays once when it comes into view, then rests on the whole product. The poster is that same last frame,
  * so with reduced motion, data saver or a slow network nothing is missing and the video isn't downloaded.
  */
 export function HubFilm() {
@@ -48,7 +48,7 @@ export function HubFilm() {
   const Icon = state === "playing" ? Pause : state === "ended" ? RotateCcw : Play;
 
   return (
-    <div>
+    <div className="relative bg-foreground lg:overflow-hidden lg:rounded-[20px]">
       <video
         ref={ref}
         className="block h-auto w-full"
@@ -68,9 +68,10 @@ export function HubFilm() {
       <button
         type="button"
         onClick={toggle}
-        className="mt-1 inline-flex h-11 items-center gap-2 rounded-xl pr-3 text-sm font-semibold text-muted transition-colors duration-150 hover:text-foreground"
+        aria-label={`${label} the film`}
+        className="absolute right-2.5 top-2.5 inline-flex h-11 w-11 items-center justify-center rounded-full text-white/75 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-white"
       >
-        <Icon size={16} aria-hidden /> {label}
+        <Icon size={18} aria-hidden />
       </button>
     </div>
   );

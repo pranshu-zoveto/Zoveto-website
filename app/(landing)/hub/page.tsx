@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { HubPage } from "@/components/hub/HubPage";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { HUB_PATH } from "@/lib/hub/campaigns";
@@ -9,6 +9,9 @@ import "./hub.css";
 
 /** Static on purpose: campaigns are read in the browser, so one cached page serves every QR code. */
 export const dynamic = "force-static";
+
+/** The phone's browser bar takes the page colour. */
+export const viewport: Viewport = { themeColor: "#eaefee" };
 
 const url = canonicalUrl(HUB_PATH);
 const images = [{ url: OG_IMAGE_PATH, width: 1200, height: 630, alt: OG_IMAGE_ALT }];

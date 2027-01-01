@@ -6,8 +6,9 @@ import {
   DEFAULT_HUB_CAMPAIGNS, HUB_INDUSTRY_KEYS, hubQrUrl, hubUtm, mergeHubCampaigns, parseHubAttribution, parseHubIndustry, parseHubRef,
 } from "@/lib/hub/campaigns";
 import {
-  HUB_FILM, HUB_IDENTITY, HUB_INDUSTRIES, HUB_LEGAL, HUB_LINKS, HUB_META, HUB_MODULES, HUB_RESOURCES, HUB_SCREENS, HUB_SOCIAL, HUB_VIDEOS, HUB_ZOVI,
+  HUB_FILM, HUB_INDUSTRIES, HUB_LEGAL, HUB_LINKS, HUB_META, HUB_MORE, HUB_OFFER, HUB_SOCIAL, HUB_VIDEOS,
 } from "@/lib/hub/content";
+import { HUB_PRICE } from "@/lib/hub/price";
 import { hubLeadAsWebsiteLead, hubLeadIntent, HUB_TRAP_FIELD, parseHubLead } from "@/lib/hub/lead";
 import { QR_PRESETS, QR_QUIET_MODULES, qrFile, qrPdf, qrPng, qrSvg, type QrPreset } from "@/lib/hub/qr";
 import { buildCompanyVcard, escapeVcardText } from "@/lib/hub/vcard";
@@ -38,40 +39,32 @@ test("every internal hub link opens a real page or file", () => {
   const hrefs = [
     HUB_LINKS.demo,
     HUB_LINKS.vcard,
-    HUB_ZOVI.href,
     "/signup",
-    ...HUB_SCREENS.map((s) => s.href),
-    ...HUB_MODULES.map((m) => m.href),
+    ...HUB_OFFER.map((o) => o.href),
     ...HUB_LEGAL.map((l) => l.href),
-    ...HUB_INDUSTRIES.flatMap((i) => [`/industries/${i.slug}`, ...i.modules.map((m) => m.href)]),
-    ...HUB_RESOURCES.flatMap((g) => g.items.map((i) => i.href)),
+    ...HUB_MORE.map((l) => l.href),
+    ...HUB_INDUSTRIES.map((i) => `/industries/${i.slug}`),
   ];
   for (const href of hrefs) assert.ok(routeExists(href), `dead hub link: ${href}`);
 });
 
 test("media files exist and stated sizes are right", () => {
   const size = (p: string) => statSync(join(root, "public", p)).size;
-  for (const p of [HUB_FILM.src, HUB_FILM.poster, ...HUB_SCREENS.map((s) => s.src), ...HUB_VIDEOS.flatMap((v) => [v.src, v.poster])]) {
+  for (const p of [HUB_FILM.src, HUB_FILM.poster, ...HUB_VIDEOS.flatMap((v) => [v.src, v.poster])]) {
     assert.ok(size(p) > 0, p);
   }
   for (const v of HUB_VIDEOS) assert.ok(Math.abs(size(v.src) / 1024 / 1024 - parseFloat(v.size)) < 0.06, `${v.src} is not ${v.size}`);
-  for (const item of HUB_RESOURCES.flatMap((g) => g.items)) {
-    if (!item.file) continue;
-    assert.ok(Math.abs(size(item.href) / 1024 - parseFloat(item.file.size)) < 1, `${item.href} is not ${item.file.size}`);
-    assert.equal(readFileSync(join(root, "public", item.href)).subarray(0, 5).toString(), "%PDF-");
-  }
-  assert.ok(size(HUB_FILM.src) < 250 * 1024, "the film in the page must stay light");
+  assert.ok(size(HUB_FILM.src) < 500 * 1024, "the film in the page must stay light");
 });
 
-test("all six live industries are listed once, with known videos", () => {
+test("all six live industries are listed once", () => {
   assert.deepEqual([...HUB_INDUSTRIES.map((i) => i.slug)].sort(), [...PUBLIC_INDUSTRY_SLUGS].sort());
-  for (const i of HUB_INDUSTRIES) if (i.video) assert.ok(HUB_VIDEOS.some((v) => v.id === i.video));
   for (const slug of Object.values(HUB_INDUSTRY_KEYS)) assert.ok(getIndustryBySlug(slug), slug);
 });
 
 test("trial wording matches the rest of the site", () => {
   const days = TRIAL_CTA_LABEL.match(/\d+-day/)![0];
-  assert.ok(HUB_IDENTITY.trust.includes(days));
+  assert.ok(HUB_PRICE.trial.includes(days));
   assert.ok(COMPANY_FACTS.trial.includes(days));
 });
 

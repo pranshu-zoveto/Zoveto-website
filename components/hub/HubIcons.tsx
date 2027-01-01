@@ -1,26 +1,3 @@
-import {
-  Banknote, BarChart3, BookOpen, Boxes, Factory, Gauge, Handshake, Layers, MessageSquareText, ReceiptIndianRupee,
-  Ship, ShoppingCart, Users, Warehouse, type LucideIcon,
-} from "lucide-react";
-import type { HubModuleIcon } from "@/lib/hub/content";
-
-export const MODULE_ICONS: Record<HubModuleIcon, LucideIcon> = {
-  erp: Layers,
-  crm: Handshake,
-  orders: ShoppingCart,
-  inventory: Boxes,
-  warehouse: Warehouse,
-  procurement: BookOpen,
-  production: Factory,
-  finance: Banknote,
-  gst: ReceiptIndianRupee,
-  hr: Users,
-  command: Gauge,
-  bi: BarChart3,
-  zovi: MessageSquareText,
-  export: Ship,
-};
-
 type P = { className?: string };
 const svg = (d: string) =>
   function Icon({ className }: P) {

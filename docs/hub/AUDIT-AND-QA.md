@@ -1,3 +1,19 @@
+# Short version of the hub, 2 January 2027
+
+Branch `feat/hub-v2`. The page was cut from about 9 sections to 5: what Zoveto is, what you get, price, trades, contact. It has its own tones and a new 10-second film.
+
+| Check | Result |
+|---|---|
+| Automated tests | 241 of 241 pass |
+| Typecheck, hub lint, production build | Pass |
+| 320, 360, 390, 430, 768, 1024, 1440 px | No sideways scroll. 4.1 screens long at 390x844 |
+| axe (WCAG 2.2 AA and best practice), page, form and film dialog | No violations |
+| Campaign on demo and trial links, trade from the address, form errors, both films, page without JavaScript | Work |
+| Lighthouse mobile, 3 runs | Performance 98, 98, 98. Accessibility, best practices, SEO 100. LCP 2.0 s, CLS 0 |
+| Lighthouse desktop | 100 in all four |
+
+Not repeated: saving an enquiry to the database, email, rate limit and staff pages, because that code did not change. Not tested: real phones. The results below are for the first version.
+
 # Hub audit and test results, 1 January 2027
 
 Branch `feat/hub`, based on `origin/main` at 58471d5. Production build, local Postgres 16, Chromium.

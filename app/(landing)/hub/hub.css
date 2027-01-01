@@ -1,7 +1,36 @@
-/* Only what utilities can't say. Colours come from app/globals.css. */
+/*
+ * The hub's own tones. Petrol ink on cool mist, with one warm apricot taken from the product's daylight theme.
+ * They replace the site tokens inside #hub only, so the shared components follow without being touched.
+ */
 #hub {
-  /* 3.5:1 on white, so a form field's edge is visible to everyone (WCAG 1.4.11). */
-  --hub-field: #8a8a90;
+  --hub-mist: #eaefee;
+  --hub-petrol: #0f2c33;
+  --hub-haze: #a9bfc2;
+  --hub-apricot: #f0b27c;
+  --background: var(--hub-mist);
+  --card: #f6f9f8;
+  --surface: #dde5e4;
+  --surface-hover: #d0dbda;
+  --foreground: var(--hub-petrol);
+  --muted: #4a6065;
+  --border: #c8d3d2;
+  --border-strong: #a9b9b8;
+  --blue: #1a5a69;
+  --blue-hover: #0f2c33;
+  --blue-active: #0f2c33;
+  /* 3:1 or more on every surface here, so a field's edge is visible to everyone (WCAG 1.4.11). */
+  --hub-field: #6d8084;
+  color: var(--foreground);
+}
+/* The logo keeps the brand's own blue dot. */
+#hub .hub-brand {
+  --blue: #4338ca;
+}
+/* The page colour also fills the overscroll area and the gap under a phone's toolbar. */
+html:has(#hub),
+body:has(#hub) {
+  background: #eaefee;
+  overflow-x: clip;
 }
 
 html:has(.hub-dialog[open]) {

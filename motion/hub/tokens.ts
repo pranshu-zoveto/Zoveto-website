@@ -10,5 +10,12 @@ export const C = {
   accent: "#4338ca",
   accentTint: "#eef0fd",
 } as const;
+/** The hub's own tones, from app/(landing)/hub/hub.css. */
+export const H = {
+  petrol: "#0f2c33",
+  white: "#ffffff",
+  haze: "#a9bfc2",
+  apricot: "#f0b27c",
+} as const;
 export const FPS = 30;
 export const FONT = "Geist";

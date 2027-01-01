@@ -30,7 +30,8 @@ Revert the merge commit and push, or promote the previous deployment in Vercel. 
 - [x] Titles. CEO (Pranshu Gupta) and CTO (Mehta Gourvansh Raina), set in `lib/team.ts` for the whole site, 1 January 2027.
 - [ ] Trial length. The live site says 14 days; the LinkedIn page said 15. The hub follows the site.
 - [ ] Stop visitor tracking before consent on the rest of the site. Every other page stores a visitor ID and logs page views in the internal database before the cookie choice, and after "Essential only".
-- [ ] Approve the two films for public use. They show the new design from the demo company.
+- [ ] Approve the two films and the public price.
+- [x] One QR code for both visiting cards, CEO and CTO: campaign `business-card`, 2 January 2027.
 - [ ] Update the rest of the website. The homepage and product pages still show the old product design, and so does `public/videos/product-demo.mp4`, which the hub no longer uses.
 - [ ] `security@zoveto.com`, listed elsewhere on the site, was reported bouncing in December. The hub does not show it.
 

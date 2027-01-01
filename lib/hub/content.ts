@@ -56,26 +56,37 @@ export const HUB_IDENTITY = {
   tagline: "Where system becomes one.",
 } as const;
 
+/** A real screen recording of the demo company. Cut by motion/hub/recording.py, which prints the caption times. */
 export const HUB_FILM = {
-  src: "/hub/film/become-one.mp4",
-  poster: "/hub/film/become-one.webp",
+  src: "/hub/film/product-close.mp4",
+  poster: "/hub/film/product-close.webp",
   width: 1080,
-  height: 1080,
+  height: 680,
+  captions: [
+    [0, "One dashboard"],
+    [3.7, "Your people"],
+    [6.4, "Your production"],
+    [9.6, "Every batch"],
+    [12, "Every order"],
+    [14.4, "Order to invoice"],
+    [18.3, "Light mode"],
+    [20.6, "Dark mode"],
+  ] as readonly (readonly [number, string])[],
   /** Same content in words, for screen readers and anyone who can't play video. */
-  alt: "Sales, stock, buying, production, billing and staff fall into one line, which becomes a real order in Zoveto. It is followed from order confirmed through planning, purchase, production and dispatch to invoiced. It ends on the words: One system.",
+  alt: "Screen recording of Zoveto. It opens on the dashboard, then shows people by department, the production workspace, the batch list, the order list, one order followed from confirmed to invoiced, and the switch from light to dark mode.",
 } as const;
 
 export type HubVideo = { id: string; title: string; text: string; src: string; poster: string; width: number; height: number; size: string };
 export const HUB_VIDEOS: readonly HubVideo[] = [
   {
     id: "product",
-    title: "Inside Zoveto",
-    text: "18 seconds. Command Center, one order from start to invoice, batches and GST invoices.",
-    src: "/hub/film/inside-zoveto.mp4",
-    poster: "/hub/film/inside-zoveto.webp",
-    width: 1280,
-    height: 912,
-    size: "1.2 MB",
+    title: "Zoveto, on screen",
+    text: "A real recording of the product.",
+    src: "/hub/film/product-whole.mp4",
+    poster: "/hub/film/product-whole.webp",
+    width: 1600,
+    height: 774,
+    size: "1.5 MB",
   },
 ];
 

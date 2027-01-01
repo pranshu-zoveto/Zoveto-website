@@ -29,9 +29,10 @@ function Hero() {
   const second =
     "flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-[14px] bg-surface text-base font-medium text-foreground transition-colors duration-150 hover:bg-surface-hover";
   return (
-    <div className="lg:mx-auto lg:grid lg:max-w-[1120px] lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:items-center lg:gap-16 lg:px-8 lg:pb-20 lg:pt-6">
-      <div className="px-5 pb-7 pt-6 lg:p-0">
-        <h1 className="text-balance text-[clamp(38px,11.8vw,50px)] font-medium leading-[0.98] tracking-[-0.052em] text-foreground lg:text-[72px]">
+    <div className="hub-light pb-20 lg:pb-32 lg:pt-10">
+      <div className="lg:mx-auto lg:grid lg:max-w-[1120px] lg:grid-cols-[minmax(0,1fr)_minmax(0,580px)] lg:items-center lg:gap-14 lg:px-8">
+      <div className="px-5 pb-9 pt-6 lg:p-0">
+        <h1 className="text-balance text-[clamp(38px,11.8vw,50px)] font-medium leading-[0.98] tracking-[-0.052em] text-foreground lg:text-[62px]">
           {HUB_IDENTITY.headline}
         </h1>
         <p className="mt-4 max-w-[40ch] text-[17px] leading-[1.42] text-muted lg:mt-6 lg:text-xl">{HUB_IDENTITY.description}</p>
@@ -40,7 +41,7 @@ function Hero() {
             href={HUB_LINKS.demo}
             data-hub-event="demo_booking_click"
             data-hub-label="top"
-            className="flex min-h-[56px] items-center justify-center rounded-[14px] bg-foreground px-5 text-[17px] font-medium text-white transition-colors duration-150 hover:bg-blue"
+            className="flex min-h-[56px] items-center justify-center rounded-[14px] bg-[var(--hub-jade)] px-5 text-[17px] font-medium text-[var(--hub-on-jade)] transition-colors duration-150 hover:bg-blue-hover"
           >
             Book a demo
           </a>
@@ -55,6 +56,7 @@ function Hero() {
         </div>
       </div>
       <HubFilm />
+      </div>
     </div>
   );
 }
@@ -62,7 +64,7 @@ function Hero() {
 function Offer() {
   const video = HUB_VIDEOS[0]!;
   return (
-    <section id="offer" aria-labelledby="offer-title" className={cn(wrap, "pb-14 pt-12 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16 lg:py-24")}>
+    <section id="offer" aria-labelledby="offer-title" className={cn(wrap, "pb-14 pt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16 lg:py-24")}>
       <div>
         <h2 id="offer-title" className={h2}>
           What you get
@@ -72,7 +74,7 @@ function Offer() {
           data-hub-video={video.id}
           className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-[17px] font-medium text-blue hover:text-foreground"
         >
-          <Play size={15} fill="currentColor" aria-hidden /> See the product, 18 seconds
+          <Play size={15} fill="currentColor" aria-hidden /> See the whole screen
         </a>
       </div>
       <ul className="mt-5 lg:mt-0">
@@ -84,7 +86,7 @@ function Offer() {
               data-hub-label={o.href}
               className="group flex items-center justify-between gap-5 py-3.5 lg:py-5"
             >
-              <span className="lg:grid lg:flex-1 lg:grid-cols-[212px_minmax(0,1fr)] lg:items-baseline">
+              <span className="lg:grid lg:flex-1 lg:grid-cols-[232px_minmax(0,1fr)] lg:items-baseline">
                 <span className="block text-[22px] font-medium leading-tight tracking-[-0.025em] text-foreground lg:text-2xl">{o.label}</span>
                 <span className="mt-0.5 block text-[15px] leading-snug text-muted lg:mt-0 lg:text-base">{o.text}</span>
               </span>
@@ -99,24 +101,24 @@ function Offer() {
 
 function Price() {
   return (
-    <section id="price" aria-labelledby="price-title" className="bg-foreground py-12 text-white lg:py-20">
+    <section id="price" aria-labelledby="price-title" className="hub-light hub-light-low border-t border-border pb-20 pt-12 text-white lg:pb-28 lg:pt-20">
       <div className={cn(wrap, "lg:grid lg:grid-cols-2 lg:items-end lg:gap-16")}>
         <div>
-          <h2 id="price-title" className="text-[17px] font-medium text-[var(--hub-haze)]">
+          <h2 id="price-title" className="text-[17px] font-medium text-muted">
             The whole system
           </h2>
           <p className="mt-2 text-[clamp(56px,18.5vw,76px)] font-medium leading-none tracking-[-0.06em] text-white lg:text-[120px]">{HUB_PRICE.amount}</p>
           <p className="mt-2 text-balance text-[22px] font-medium leading-tight tracking-[-0.025em] text-white lg:text-[28px]">a month. {HUB_PRICE.includes}</p>
         </div>
         <div className="mt-6 lg:mt-0">
-          <p className="text-[15px] leading-relaxed text-[var(--hub-haze)] lg:text-[17px]">
+          <p className="text-[15px] leading-relaxed text-muted lg:text-[17px]">
             {HUB_PRICE.trial} {HUB_PRICE.note}
           </p>
           <div className="mt-5 grid grid-cols-2 gap-2 lg:max-w-[440px]">
             <a
               href="/signup"
               data-hub-event="trial_click"
-              className="flex min-h-[52px] items-center justify-center rounded-[14px] bg-[var(--hub-apricot)] px-3 text-base font-medium text-foreground transition-colors duration-150 hover:bg-white focus-visible:outline-white"
+              className="flex min-h-[52px] items-center justify-center rounded-[14px] bg-white px-3 text-base font-medium text-[var(--hub-on-jade)] transition-colors duration-150 hover:bg-blue-hover focus-visible:outline-white"
             >
               Start free trial
             </a>
@@ -124,7 +126,7 @@ function Price() {
               href={VIEW_PRICING_CTA_HREF}
               data-hub-event="pricing_click"
               data-hub-label="price"
-              className="flex min-h-[52px] items-center justify-center rounded-[14px] bg-white/10 px-3 text-base font-medium text-white transition-colors duration-150 hover:bg-white/20 focus-visible:outline-white"
+              className="flex min-h-[52px] items-center justify-center rounded-[14px] bg-surface px-3 text-base font-medium text-white transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-white"
             >
               All prices
             </a>
@@ -149,7 +151,7 @@ function Trades() {
               data-industry={i.slug}
               data-hub-event="industry_selected"
               data-hub-label={i.slug}
-              className="flex h-full min-h-[72px] items-end rounded-[14px] bg-surface px-3.5 py-3 text-base font-medium leading-tight tracking-[-0.01em] text-foreground transition-colors duration-150 hover:bg-surface-hover data-[yours]:bg-foreground data-[yours]:text-white lg:min-h-[112px] lg:text-lg"
+              className="flex h-full min-h-[72px] items-end rounded-[14px] bg-surface px-3.5 py-3 text-base font-medium leading-tight tracking-[-0.01em] text-foreground transition-colors duration-150 hover:bg-surface-hover data-[yours]:bg-[var(--hub-jade)] data-[yours]:text-[var(--hub-on-jade)] lg:min-h-[112px] lg:text-lg"
             >
               {i.label}
             </a>
@@ -295,7 +297,7 @@ export function HubPage() {
       <header className="hub-brand mx-auto flex max-w-[1120px] items-center justify-between pb-1 pl-5 pr-2 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] lg:px-8 lg:py-5">
         <a href="/" aria-label="Zoveto home" className="inline-flex h-11 items-center gap-2" data-hub-event="website_click" data-hub-label="logo">
           <BrandIcon className="h-7 w-7 shrink-0 rounded-md" priority />
-          <BrandDotWordmark />
+          <BrandDotWordmark className="text-white" />
         </a>
         <HubShareButton url={canonicalUrl(HUB_PATH)} />
       </header>
@@ -307,7 +309,7 @@ export function HubPage() {
       <Foot />
 
       <div id="hub-bar" data-show="false" className="fixed inset-x-0 bottom-0 z-[90] flex gap-2 border-t border-border bg-background px-4 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] pt-2.5 lg:hidden">
-        <a href={HUB_LINKS.demo} data-hub-event="demo_booking_click" data-hub-label="bar" className="flex min-h-[52px] flex-1 items-center justify-center rounded-[14px] bg-foreground px-4 text-[17px] font-medium text-white">
+        <a href={HUB_LINKS.demo} data-hub-event="demo_booking_click" data-hub-label="bar" className="flex min-h-[52px] flex-1 items-center justify-center rounded-[14px] bg-[var(--hub-jade)] px-4 text-[17px] font-medium text-[var(--hub-on-jade)]">
           Book a demo
         </a>
         <a

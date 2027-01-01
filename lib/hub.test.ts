@@ -54,7 +54,7 @@ test("media files exist and stated sizes are right", () => {
     assert.ok(size(p) > 0, p);
   }
   for (const v of HUB_VIDEOS) assert.ok(Math.abs(size(v.src) / 1024 / 1024 - parseFloat(v.size)) < 0.06, `${v.src} is not ${v.size}`);
-  assert.ok(size(HUB_FILM.src) < 500 * 1024, "the film in the page must stay light");
+  assert.ok(size(HUB_FILM.src) < 2.2 * 1024 * 1024, "the film in the page must stay light");
 });
 
 test("all six live industries are listed once", () => {

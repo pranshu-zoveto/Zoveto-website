@@ -16,9 +16,7 @@ export type HubCampaign = { ref: string; label: string; industry?: HubIndustryKe
 
 /** Campaigns that always exist. Staff can add more in the dashboard. */
 export const DEFAULT_HUB_CAMPAIGNS: readonly HubCampaign[] = [
-  { ref: "business-card", label: "Company business card" },
-  { ref: "founder-ceo", label: "Founder card, CEO" },
-  { ref: "founder-cto", label: "Founder card, CTO" },
+  { ref: "business-card", label: "Visiting cards, CEO and CTO" },
   { ref: "exhibition", label: "Exhibition stall" },
   { ref: "brochure", label: "Brochure" },
   { ref: "sales-team", label: "Sales team" },

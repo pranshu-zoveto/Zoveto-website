@@ -14,7 +14,7 @@ One page for every QR code: cards, stalls, brochures, slides. Static, served fro
 | Address, legal name | `lib/legal-entity.ts` |
 | Founder names, roles, photos, LinkedIn | `lib/team.ts` |
 | Campaigns and QR codes | Dashboard, `/dashboard/hub`. No deploy needed |
-| Films | `motion/hub/` (raea source), then copy the export to `public/hub/film/` |
+| Films | `motion/hub/recording.py`, then copy the result to `public/hub/film/` |
 
 Run `npm test` after an edit. `lib/hub.test.ts` fails on a dead link, a missing file, a wrong file size or trial wording that differs from the site.
 
@@ -53,4 +53,4 @@ Consent: accepted sends the normal GA4, Meta and internal events. Not answered y
 
 ## Films
 
-`motion/hub/become-one.tsx` and `motion/hub/real-screens.tsx`, rendered with raea 0.3.1 (`raea render become-one.tsx out/become-one.mp4`). Web versions are H.264, CRF 25 to 27, no audio. `real-screens.tsx` becomes `public/hub/film/inside-zoveto.mp4`. When a picture or film changes, give the file a new name, or phones and the image cache may keep showing the old one. Sources: `motion/hub/assets/SOURCES.md`. The website does not load raea.
+Both are cut from one real screen recording of the demo company by `motion/hub/recording.py`. `product-close.mp4` plays in the page and moves in close enough to read on a phone; `product-whole.mp4` opens in the dialog and shows the whole screen. No sound. Captions are page text, timed in `HUB_FILM.captions`. When a film changes, give the file a new name, or phones may keep showing the old one.

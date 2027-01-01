@@ -11,7 +11,7 @@ import "./hub.css";
 export const dynamic = "force-static";
 
 /** The phone's browser bar takes the page colour. */
-export const viewport: Viewport = { themeColor: "#eaefee" };
+export const viewport: Viewport = { themeColor: "#070908" };
 
 const url = canonicalUrl(HUB_PATH);
 const images = [{ url: OG_IMAGE_PATH, width: 1200, height: 630, alt: OG_IMAGE_ALT }];

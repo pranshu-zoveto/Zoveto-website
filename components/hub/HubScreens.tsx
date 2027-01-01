@@ -68,7 +68,7 @@ export function HubScreens() {
           aria-label={`Enlarge the ${screen.label.toLowerCase()} screen`}
           className="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-border bg-surface transition-colors duration-150 hover:border-[var(--border-strong)]"
         >
-          <span className="flex aspect-[16/10] w-full items-center">
+          <span className="flex aspect-[2000/1178] w-full items-center">
             <Image
               key={screen.id}
               src={screen.src}

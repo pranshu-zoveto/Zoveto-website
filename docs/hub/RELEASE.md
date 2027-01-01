@@ -30,7 +30,8 @@ Revert the merge commit and push, or promote the previous deployment in Vercel. 
 - [ ] Titles. `/team` says Pranshu is "Founder" and Gourvansh "Co-founder". The brief says CEO and CTO. The hub shows what `/team` shows; change `lib/team.ts` for both.
 - [ ] Trial length. The live site says 14 days; the LinkedIn page said 15. The hub follows the site.
 - [ ] Stop visitor tracking before consent on the rest of the site. Every other page stores a visitor ID and logs page views in the internal database before the cookie choice, and after "Essential only".
-- [ ] Approve the two films and six screens for public use.
+- [ ] Approve the two films and five screens for public use. They show the new design from the demo company.
+- [ ] Update the rest of the website. The homepage and product pages still show the old product design, and so does `public/videos/product-demo.mp4`, which the hub no longer uses.
 - [ ] `security@zoveto.com`, listed elsewhere on the site, was reported bouncing in December. The hub does not show it.
 
 ## Content still missing
@@ -45,8 +46,7 @@ Nothing below is shown or linked on the hub.
 | Manufacturing brochure | PDF |
 | Distribution and trading brochure | PDF |
 | Public product documentation | A page or PDF |
-| Clean screens: Command Center, Finance and GST, HR and payroll, Zovi, inventory | From the demo company, full page, no recording overlay. The website's current finance screen shows internal test names, and its screens have a dark fade baked in |
-| Dark mode screens | None exist outside the unreleased redesign |
+| Clean screens: stock, raw materials, HR and payroll, Zovi | From the demo company, in the new design. Its stock and material items are named "(Test)"; rename them first |
 | Hindi text | A reviewed translation |
 | Founder contact cards | Approved public phone and email for each |
 

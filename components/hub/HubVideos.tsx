@@ -11,7 +11,7 @@ export function HubVideoDialog({ video, onClose }: { video: HubVideo | null; onC
   return (
     <HubDialog open={video !== null} onClose={onClose} title={video?.title ?? "Product video"}>
       {video ? (
-        <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto bg-surface">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-surface">
           {failed ? (
             <p role="alert" className="p-6 text-base text-foreground">
               The video did not load. Check your connection, then close this and try again.
@@ -19,7 +19,7 @@ export function HubVideoDialog({ video, onClose }: { video: HubVideo | null; onC
           ) : (
             <video
               key={video.id}
-              className="mx-auto block max-h-full w-full object-contain"
+              className="block h-auto min-h-0 w-full shrink object-contain"
               width={video.width}
               height={video.height}
               poster={video.poster}
@@ -33,7 +33,7 @@ export function HubVideoDialog({ video, onClose }: { video: HubVideo | null; onC
               <source src={video.src} type="video/mp4" onError={() => setFailed(true)} />
             </video>
           )}
-          <p className="px-5 py-4 text-sm text-muted">{video.text} No sound. Shown with demonstration data.</p>
+          <p className="shrink-0 px-5 py-4 text-sm text-muted">{video.text} No sound. Shown with demonstration data.</p>
         </div>
       ) : null}
     </HubDialog>

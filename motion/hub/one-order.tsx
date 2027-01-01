@@ -1,6 +1,7 @@
 // "One order, every team": the order card travels down the company and each team posts to the same record.
-// Facts come from the demo-company recording (yc-demo-2027, tenant "Raina Testing Cosmetics", synthetic data):
-// SO/00010, GlowCare Retail, Vitamin C Face Serum, 150 pcs, RM/PM 100% ready, pilot QC passed.
+// Facts come from a finished order in the demo company ("Raina Testing Cosmetics", made-up data, seen 1 Jan 2027):
+// SO/00012, Glow Naturals Pvt Ltd, Vitamin C Face Serum 30 ml, 60 pcs, every stage done; batches 00010 to 00012
+// completed; invoice 26-27/INV/00009 posted for 12,744 rupees.
 // Render: raea render one-order.tsx out/one-order.mp4
 import { easeInOut, easeOut, film, mix, ramp, useFrame } from "raea";
 import { For } from "solid-js";
@@ -16,14 +17,14 @@ const ROW = 98;
 const SPINE = 74;
 
 const STAGES = [
-  ["Lead", "GlowCare Retail asks for 150 pcs"],
-  ["Sales order", "SO/00010 confirmed"],
-  ["Planning", "Materials checked, 100% ready"],
-  ["Procurement", "No shortage, nothing to buy"],
-  ["Production", "Batch made from the saved formula"],
-  ["Quality control", "Pilot batch passed"],
-  ["Dispatch", "Picked and packed on the order"],
-  ["Invoice", "GST bill from the same order"],
+  ["Lead", "Glow Naturals asks for 60 pcs"],
+  ["Sales order", "SO/00012 confirmed"],
+  ["Planning", "Raw and packing material checked"],
+  ["Procurement", "Material lots received"],
+  ["Production", "Batches 00010 to 00012 made"],
+  ["Quality control", "Batches cleared for filling"],
+  ["Dispatch", "60 pcs sent"],
+  ["Invoice", "INV/00009, \u20b912,744 with GST"],
 ] as const;
 
 const START = 0.7; // first stage posts
@@ -75,10 +76,10 @@ function OneOrder() {
   return (
     <div style={{ position: "absolute", inset: 0, background: C.bg }}>
       <div style={abs({ left: "44px", top: "40px", "font-size": "27px", "font-weight": "500", color: C.accent })}>
-        SO/00010
+        SO/00012
       </div>
       <div style={abs({ left: "44px", top: "76px", "font-size": "42px", "font-weight": "600", color: C.ink, "letter-spacing": "-1.2px" })}>
-        Vitamin C Face Serum, 150 pcs
+        Vitamin C Face Serum, 60 pcs
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
         <rect x={44} y={148} width={W - 88} height={2} fill={C.line} />

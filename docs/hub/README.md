@@ -52,4 +52,4 @@ Consent: accepted sends the normal GA4, Meta and internal events. Not answered y
 
 ## Films
 
-`motion/hub/one-order.tsx` and `motion/hub/real-screens.tsx`, rendered with raea 0.3.1 (`raea render one-order.tsx out/one-order.mp4`). Web versions are H.264, CRF 24 and 25, no audio. Sources and what was cropped: `motion/hub/assets/SOURCES.md`. The website does not load raea.
+`motion/hub/one-order.tsx` and `motion/hub/real-screens.tsx`, rendered with raea 0.3.1 (`raea render one-order.tsx out/one-order.mp4`). Web versions are H.264, CRF 25, no audio. `real-screens.tsx` becomes `public/hub/film/inside-zoveto.mp4`. When a picture or film changes, give the file a new name, or phones and the image cache may keep showing the old one. Sources: `motion/hub/assets/SOURCES.md`. The website does not load raea.

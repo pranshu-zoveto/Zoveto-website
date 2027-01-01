@@ -42,12 +42,16 @@ Typeface: Geist, already self-hosted. Wordmark and icon: the site's own componen
 | Bad campaign, size or format in a QR request | Refused (400) |
 | Existing pages (home, contact, signup, pricing, whatsapp, get-a-demo, FMCG) | No script errors, Razorpay still loads |
 
+## After the change to the new product design
+
+Re-run on this version: automated tests, typecheck, build, lint of hub files, axe (page, screen and film dialogs at 390, 844 and 1280 px), screens and film at 390, 820, 844 and 1280 px, and Lighthouse. The enquiry, consent, QR and staff-page checks above were not repeated, because that code did not change. Two faults were found and fixed: the film's top edge was cut off in its desktop dialog, and a replaced picture could stay in the image cache.
+
 ## Lighthouse, local production build
 
 | | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
-| Hub, mobile, 3 runs | 97, 98, 98 | 100 | 100 | 100 | 1.4 s | 0 | 160 to 180 ms |
-| Hub, desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | 30 ms |
+| Hub, mobile, 3 runs | 91, 99, 99 | 100 | 100 | 100 | 1.4 s | 0 | 130 to 380 ms |
+| Hub, desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | 10 ms |
 
 Simulated mid-range phone on slow 4G. Google's own tags could not load in the test network, so expect a little more script once a visitor accepts cookies. Field LCP and INP need real traffic.
 

@@ -33,11 +33,11 @@ describe("website fix pack (28 Nov 2026) regressions", () => {
     assert.ok(!/twitter\.com\/zoveto|X \(Twitter\)/.test(buildLlmsTxt()));
   });
 
-  it("team shows Pranshu as CEO and Gourvansh Raina as CTO, no typo", () => {
+  it("team shows Pranshu as CEO and Mehta Gourvansh Raina as CTO, full name on the privacy page too", () => {
     const names = TEAM_MEMBERS.map((m) => `${m.name}|${m.role}`);
     assert.ok(names.includes("Pranshu Gupta|CEO, Zoveto"));
-    assert.ok(names.includes("Gourvansh Raina|CTO, Zoveto"));
-    assert.ok(!read("app/(marketing)/privacy/page.tsx").includes("Mehta"));
+    assert.ok(names.includes("Mehta Gourvansh Raina|CTO, Zoveto"));
+    assert.ok(read("app/(marketing)/privacy/page.tsx").includes("Mehta Gourvansh Raina"));
   });
 
   it("footer and Organization schema carry the official phone", () => {

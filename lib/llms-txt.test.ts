@@ -34,7 +34,7 @@ describe("llms.txt", () => {
     assert.match(txt, /no free plan or free tier/i);
     assert.match(txt, /Business hours: Monday to Friday, 10:00 AM to 7:00 PM IST/);
     assert.match(txt, /Pranshu Gupta, CEO/);
-    assert.match(txt, /Gourvansh Raina, CTO/);
+    assert.match(txt, /Mehta Gourvansh Raina, CTO/);
     assert.match(txt, /https:\/\/x\.com\/ZOVETOofficial/);
     assert.doesNotMatch(txt, /twitter\.com\/zoveto(?:\s|$)|x\.com\/zoveto(?:\s|$)/i);
     assert.doesNotMatch(txt, /generally available|89%|94%|₹\s?\d/i);

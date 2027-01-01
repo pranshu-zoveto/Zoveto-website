@@ -61,7 +61,7 @@ export const DEFAULT_TEAM_IMAGE_OBJECT_CLASS = "object-[50%_22%]" as const;
 export const TEAM_MEMBERS: readonly TeamMember[] = [
   {
     id: "gourvansh-raina",
-    name: "Gourvansh Raina",
+    name: "Mehta Gourvansh Raina",
     role: "CTO, Zoveto",
     image: "/team/gourvansh-raina.jpg",
     imageObjectClass: "object-[50%_20%]",

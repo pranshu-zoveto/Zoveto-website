@@ -5,7 +5,7 @@ import { canonicalUrl } from "@/lib/site";
 import TeamPageClient from "./TeamPageClient";
 
 export const metadata: Metadata = {
-  title: "Zoveto Team: Pranshu Gupta & Gourvansh Raina",
+  title: "Zoveto Team: Pranshu Gupta & Mehta Gourvansh Raina",
   description:
     "Meet the operators building Zoveto: a company OS for inventory, sales, finance, and people workflows, shipped close to the floor.",
   alternates: { canonical: canonicalUrl("/team") },

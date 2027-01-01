@@ -5,6 +5,7 @@
     ".next/**",
     ".next-dev/**",
     "node_modules/**",
+    "motion/**",
     "test-prisma.js",
     "test2.js"
   ]

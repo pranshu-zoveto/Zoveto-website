@@ -41,6 +41,5 @@
     "node_modules",
     "archive",
     ".next",
-    ".next-dev"
-  ]
+    ".next-dev", "motion"]
 }

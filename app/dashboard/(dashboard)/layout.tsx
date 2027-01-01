@@ -2,7 +2,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { Zap, Users, FileText, Settings, LogOut, Target, Activity, DollarSign, Sparkles, Bell } from "lucide-react";
+import { Zap, Users, FileText, Settings, LogOut, Target, Activity, DollarSign, Sparkles, Bell, QrCode } from "lucide-react";
 
 export default async function AdminDashboardLayout({
   children,
@@ -29,6 +29,10 @@ export default async function AdminDashboardLayout({
           <Link href="/dashboard/leads" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-zinc-900 hover:text-zinc-100">
             <Users className="h-4 w-4" />
             Leads CRM
+          </Link>
+          <Link href="/dashboard/hub" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-zinc-900 hover:text-zinc-100">
+            <QrCode className="h-4 w-4" />
+            Hub &amp; QR Codes
           </Link>
           <Link href="/dashboard/traffic" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-zinc-900 hover:text-zinc-100">
             <Zap className="h-4 w-4 text-blue-400" />

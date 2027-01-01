@@ -7,6 +7,8 @@ import {
 import { buildLeadSmtpPayload } from "@/lib/lead-intake-mail";
 import { sendFormNotificationEmail } from "@/lib/server-mail";
 import prisma from "@/lib/db";
+import { isHubLeadBody } from "@/lib/hub/lead";
+import { receiveHubLead } from "@/lib/hub/receive-lead";
 
 const COS_FORWARD_TIMEOUT_MS = 8000;
 
@@ -35,6 +37,8 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ message: "Invalid request body." }, { status: 400 });
   }
+
+  if (isHubLeadBody(body)) return receiveHubLead(body, req.headers.get("referer"));
 
   const email = str(body, "email");
   if (!email || !email.includes("@")) {

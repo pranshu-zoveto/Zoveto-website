@@ -32,6 +32,7 @@ This format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 ## [Unreleased]
 
 ### Added
+- hub: add `/hub`, one page for every QR code, with campaign tracking, enquiry form, company vCard, and QR downloads in `/dashboard/hub`. See `docs/hub/README.md`.
 - seo: publish six high-intent blog guides on multi-godown reconciliation, partial dispatch, dealer credit, GSTR-1 reconciliation, Tally/BUSY/Marg migration, and GRN/QC/batch traceability.
 - seo: add `/order-to-cash-software-india` as the commercial order-to-cash hub, linked to the educational guide at `/blog/order-to-cash-software-for-msme-distributors`.
 - templates: add `/templates` with direct free downloads of the books vs godown, dealer outstanding, and dispatch vs GST Excel workbooks.

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const GRIEVANCE_OFFICER = {
-  name: "Gourvansh Raina",
+  name: "Mehta Gourvansh Raina",
   role: "Grievance Officer",
   email: "privacy@zoveto.com",
   address: "ZOVETO TECHNOLOGIES LLP, 457A, Sector 15, Faridabad, Haryana 121007",

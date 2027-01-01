@@ -61,8 +61,8 @@ export const DEFAULT_TEAM_IMAGE_OBJECT_CLASS = "object-[50%_22%]" as const;
 export const TEAM_MEMBERS: readonly TeamMember[] = [
   {
     id: "gourvansh-raina",
-    name: "Gourvansh Raina",
-    role: "Co-founder, Zoveto",
+    name: "Mehta Gourvansh Raina",
+    role: "CTO, Zoveto",
     image: "/team/gourvansh-raina.jpg",
     imageObjectClass: "object-[50%_20%]",
     cardTagline: "Engineers reliable customer-facing systems.",
@@ -75,7 +75,7 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
   {
     id: "pranshu-gupta",
     name: "Pranshu Gupta",
-    role: "Founder, Zoveto",
+    role: "CEO, Zoveto",
     image: "/team/pranshu-gupta.jpg",
     imageObjectClass: "object-[50%_20%]",
     cardTagline: "Runs product and keeps workflows close to the floor.",

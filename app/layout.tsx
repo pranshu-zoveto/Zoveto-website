@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
+import { RazorpayCheckoutScript } from "@/components/layout/RazorpayCheckoutScript";
 import { ZOVETO_ORGANIZATION_DESCRIPTION, ZOVETO_SITE_DEFAULT_TITLE } from "@/lib/brand-entity";
 import { LEGAL_ENTITY_NAME } from "@/lib/legal-entity";
 import { BRAND_LOGO_ICON } from "@/lib/branding";
@@ -108,7 +108,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         {children}
-        <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
+        <RazorpayCheckoutScript />
       </body>
     </html>
   );

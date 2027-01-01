@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { CalendarDays, CheckCircle2 } from "lucide-react";
 import { trackEvent, trackMarketingEvent } from "@/lib/tracking";
+import { HUB_UTM_SOURCE } from "@/lib/hub/campaigns";
+import { getStoredUtm, readUtmFromSearchParams } from "@/lib/utm";
 import { FormToast } from "@/components/ui/FormToast";
 import { PhoneInputWithCountry } from "@/components/forms/PhoneInputWithCountry";
 import {
@@ -112,6 +114,10 @@ export function DemoBookingForm() {
       trackEvent("generate_lead", {
         method: "demo_booking_form",
       });
+      const arrivedWith = new URLSearchParams(window.location.search);
+      if (arrivedWith.get("utm_source") === HUB_UTM_SOURCE || getStoredUtm().utm_source === HUB_UTM_SOURCE) {
+        trackMarketingEvent("demo_booking_completed", readUtmFromSearchParams(arrivedWith));
+      }
     } catch (err) {
       setStatus("error");
       setError(err instanceof Error ? err.message : "Something went wrong.");

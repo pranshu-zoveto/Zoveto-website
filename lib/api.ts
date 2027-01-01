@@ -2,6 +2,7 @@
 
 import { readErrorMessageFromResponse } from "@/lib/http-json";
 import { LEAD_STAFF_INBOX } from "@/lib/lead-intake-mail";
+import { readUtmFromSearchParams } from "@/lib/utm";
 
 export const WEBSITE_FORM_NOTIFICATION_EMAIL = LEAD_STAFF_INBOX;
 
@@ -16,7 +17,9 @@ function attachUtm(payload: Record<string, unknown>): Record<string, unknown> {
   } catch {
     // localStorage may be unavailable in some contexts
   }
-  return payload;
+  // Nothing stored (no cookie choice yet, or declined): use the campaign in this page's own address.
+  const fromAddress = readUtmFromSearchParams(new URLSearchParams(window.location.search));
+  return Object.keys(fromAddress).length > 0 ? { ...payload, utm: fromAddress } : payload;
 }
 
 // ── TYPES ───────────────────────────────────────────────────

@@ -33,10 +33,10 @@ describe("website fix pack (28 Nov 2026) regressions", () => {
     assert.ok(!/twitter\.com\/zoveto|X \(Twitter\)/.test(buildLlmsTxt()));
   });
 
-  it("team shows Pranshu as Founder and Gourvansh Raina as Co-founder, no typo", () => {
+  it("team shows Pranshu as Founder & CEO and Gourvansh Raina as Co-founder & CTO, no typo", () => {
     const names = TEAM_MEMBERS.map((m) => `${m.name}|${m.role}`);
-    assert.ok(names.includes("Pranshu Gupta|Founder, Zoveto"));
-    assert.ok(names.includes("Gourvansh Raina|Co-founder, Zoveto"));
+    assert.ok(names.includes("Pranshu Gupta|Founder & CEO, Zoveto"));
+    assert.ok(names.includes("Gourvansh Raina|Co-founder & CTO, Zoveto"));
     assert.ok(!read("app/(marketing)/privacy/page.tsx").includes("Mehta"));
   });
 

@@ -119,7 +119,7 @@ export function CookieConsentBar() {
               "sm:max-w-xl lg:max-w-3xl",
             )}
           >
-            <div className="rounded-2xl border border-border/90 bg-card/98 shadow-[0_12px_48px_-16px_rgba(29,29,31,0.22)] backdrop-blur-xl supports-[backdrop-filter]:bg-card/94">
+            <div className="rounded-2xl border border-border bg-card shadow-[0_12px_48px_-16px_rgba(29,29,31,0.22)]">
               <div className="p-3.5 sm:p-5">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
                   <div className="flex min-w-0 gap-3 lg:flex-1 lg:max-w-[62ch]">

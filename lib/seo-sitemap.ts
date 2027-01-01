@@ -44,6 +44,7 @@ export const INDEXABLE_STATIC_PAGES: readonly StaticSitemapPage[] = [
   { path: "/operational-proof", changeFrequency: "monthly", priority: 0.82 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.75 },
   { path: "/faq", changeFrequency: "weekly", priority: 0.82 },
+  { path: "/hub", changeFrequency: "monthly", priority: 0.7 },
   { path: "/company-facts", changeFrequency: "monthly", priority: 0.7 },
   { path: "/directory", changeFrequency: "monthly", priority: 0.68 },
   { path: "/compare", changeFrequency: "weekly", priority: 0.75 },

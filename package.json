@@ -27,7 +27,8 @@
     "razorpay:setup": "node scripts/setup-razorpay-test.mjs",
     "razorpay:test": "node scripts/run-razorpay-test.mjs",
     "sitemap:lastmod": "node scripts/generate-sitemap-lastmod.mjs",
-    "indexnow": "node scripts/indexnow-submit.mjs"
+    "indexnow": "node scripts/indexnow-submit.mjs",
+    "hub:qr": "node --import tsx scripts/export-hub-qr.ts"
   },
   "dependencies": {
     "@google-analytics/data": "^6.0.0",
@@ -61,6 +62,7 @@
     "nodemailer": "^7.0.13",
     "pg": "^8.22.0",
     "posthog-js": "^1.413.2",
+    "qrcode": "^1.5.4",
     "razorpay": "^2.9.8",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -75,6 +77,7 @@
     "@types/node": "20.19.39",
     "@types/nodemailer": "^8.0.0",
     "@types/pg": "^8.20.4",
+    "@types/qrcode": "^1.5.5",
     "@types/react": "18.3.28",
     "@types/react-dom": "^18",
     "@types/three": "^0.185.4",

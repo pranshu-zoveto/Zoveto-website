@@ -33,6 +33,7 @@ export type MarketingEventName =
   | "access_request_submit"
   | "contact_form_submit"
   | "demo_schedule_click"
+  | "demo_booking_completed"
   | "pricing_view"
   | "compare_page_view"
   | "whatsapp_click"

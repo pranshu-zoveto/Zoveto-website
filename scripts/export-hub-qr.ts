@@ -10,8 +10,6 @@ import { QR_FORMATS, QR_PRESETS, qrFile, type QrPreset } from "@/lib/hub/qr";
 /** Which size each standard campaign needs. Anything else gets every size. */
 const FOR: Record<string, QrPreset[]> = {
   "business-card": ["visiting-card"],
-  "founder-ceo": ["visiting-card"],
-  "founder-cto": ["visiting-card"],
   "sales-team": ["visiting-card"],
   exhibition: ["standee"],
   brochure: ["brochure"],

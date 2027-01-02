@@ -11,8 +11,8 @@ import { persistUtmIfPresent } from "@/lib/utm";
 const CARRY_CAMPAIGN_TO = ["/contact", "/signup"];
 
 /**
- * The page is plain server HTML and works without this. It adds: campaign on form links, the industry from
- * the address, click tracking for anything with data-hub-event, and the phone action bar.
+ * The page is plain server HTML and works without this. It adds: campaign on form links, the visitor's
+ * industry marked, click tracking for anything with data-hub-event, and the phone action bar.
  */
 export function HubRuntime() {
   useEffect(() => {
@@ -44,8 +44,7 @@ export function HubRuntime() {
     remember();
 
     if (a.industry) {
-      const item = root.querySelector<HTMLDetailsElement>(`details[data-industry="${a.industry}"]`);
-      if (item) item.open = true;
+      root.querySelector(`a[data-industry="${a.industry}"]`)?.setAttribute("data-yours", "");
     }
 
     const onClick = (e: MouseEvent) => {
@@ -55,28 +54,14 @@ export function HubRuntime() {
     };
     root.addEventListener("click", onClick);
 
-    // `toggle` does not bubble, so listen while it is captured. Skip the one opened from the address.
-    let skip = a.industry;
-    const onToggle = (e: Event) => {
-      const el = e.target as HTMLDetailsElement;
-      const slug = el.dataset?.industry;
-      if (!slug || !el.open) return;
-      if (skip === slug) {
-        skip = null;
-        return;
-      }
-      trackHub("industry_selected", { label: slug });
-    };
-    root.addEventListener("toggle", onToggle, true);
-
-    // Action bar: only once the main buttons are gone, never over the form or an unanswered cookie question.
+    // Action bar: only once the main buttons are gone, never over the contact section or an unanswered cookie question.
     const bar = document.getElementById("hub-bar");
     const main = document.getElementById("hub-actions");
-    const form = document.getElementById("enquiry");
+    const contact = document.getElementById("contact");
     let past = false;
-    let atForm = false;
+    let atContact = false;
     const paint = () => {
-      const show = past && !atForm && readConsentClient() !== null;
+      const show = past && !atContact && readConsentClient() !== null;
       if (!bar) return;
       bar.dataset.show = String(show);
       bar.inert = !show;
@@ -84,12 +69,12 @@ export function HubRuntime() {
     const io = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.target === main) past = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-        if (entry.target === form) atForm = entry.isIntersecting;
+        if (entry.target === contact) atContact = entry.isIntersecting;
       }
       paint();
     });
     if (main) io.observe(main);
-    if (form) io.observe(form);
+    if (contact) io.observe(contact);
     const onConsent = () => {
       remember();
       paint();
@@ -99,7 +84,6 @@ export function HubRuntime() {
 
     return () => {
       root.removeEventListener("click", onClick);
-      root.removeEventListener("toggle", onToggle, true);
       window.removeEventListener(CONSENT_CHANGED_EVENT, onConsent);
       io.disconnect();
     };

@@ -1,26 +1,20 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import {
-  ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, CirclePlay, Clock, Compass, Download, FileText, Globe, Mail,
-  MapPin, MonitorSmartphone, Phone, Tag, UserPlus, type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone, Play, Plus, UserPlus, type LucideIcon } from "lucide-react";
 import { BrandDotWordmark } from "@/components/brand/BrandDotWordmark";
 import { BrandIcon } from "@/components/brand/BrandLogos";
 import { HubCookieButton } from "@/components/hub/HubCookieButton";
 import { HubEnquiryForm } from "@/components/hub/HubEnquiryForm";
 import { HubFilm } from "@/components/hub/HubFilm";
-import { MODULE_ICONS, SOCIAL_ICONS, WhatsAppIcon } from "@/components/hub/HubIcons";
+import { SOCIAL_ICONS, WhatsAppIcon } from "@/components/hub/HubIcons";
 import { HubRuntime } from "@/components/hub/HubRuntime";
-import { HubScreens } from "@/components/hub/HubScreens";
 import { HubShareButton } from "@/components/hub/HubShareButton";
 import { HubVideoHost } from "@/components/hub/HubVideoHost";
-import { COMPANY_FACTS } from "@/lib/company-facts";
 import { HUB_PATH } from "@/lib/hub/campaigns";
 import {
-  HUB_CONTACT, HUB_FILM, HUB_IDENTITY, HUB_INDUSTRIES, HUB_LEGAL, HUB_LINKS, HUB_MODULES, HUB_RESOURCES, HUB_SECTIONS,
-  HUB_SOCIAL, HUB_VIDEOS, HUB_ZOVI,
+  HUB_CONTACT, HUB_IDENTITY, HUB_INDUSTRIES, HUB_LEGAL, HUB_LINKS, HUB_MORE, HUB_OFFER, HUB_SOCIAL, HUB_VIDEOS,
 } from "@/lib/hub/content";
-import { getIndustryBySlug } from "@/lib/industries";
+import { HUB_PRICE } from "@/lib/hub/price";
 import { LEGAL_ENTITY_NAME } from "@/lib/legal-entity";
 import { VIEW_PRICING_CTA_HREF } from "@/lib/marketing-cta";
 import { canonicalUrl } from "@/lib/site";
@@ -28,503 +22,294 @@ import { TEAM_MEMBERS, teamLinkedInSmartPath } from "@/lib/team";
 import { cn } from "@/lib/utils";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+const wrap = "mx-auto max-w-[1120px] px-5 lg:px-8";
+const h2 = "text-balance text-[32px] font-medium leading-[1.05] tracking-[-0.04em] text-foreground lg:text-[44px]";
 
-function Section({ id, title, text, children, className }: { id: string; title: string; text?: string; children: ReactNode; className?: string }) {
+function Hero() {
+  const second =
+    "flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-[14px] bg-surface text-base font-medium text-foreground transition-colors duration-150 hover:bg-surface-hover";
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn("scroll-mt-4 border-t border-border py-10 lg:py-16", className)}>
-      <h2 id={`${id}-title`} className="text-balance text-[26px] font-semibold leading-tight tracking-[-0.025em] text-foreground lg:text-[30px]">
-        {title}
-      </h2>
-      {text ? <p className="mt-2 max-w-[56ch] text-base text-muted">{text}</p> : null}
-      <div className="mt-6">{children}</div>
-    </section>
-  );
-}
-
-function QuickLink({ href, icon: Icon, label, event, eventLabel, video }: { href: string; icon: LucideIcon; label: string; event?: string; eventLabel?: string; video?: string }) {
-  return (
-    <li className="border-b border-border odd:border-r [&:nth-last-child(-n+2)]:border-b-0">
-      <a
-        href={href}
-        data-hub-event={event}
-        data-hub-label={eventLabel}
-        data-hub-video={video}
-        className="flex min-h-[52px] items-center gap-2.5 whitespace-nowrap px-3.5 text-[15px] font-medium leading-tight max-[359px]:gap-1.5 max-[359px]:px-2 max-[359px]:text-[13px] text-foreground transition-colors duration-150 hover:bg-surface active:bg-surface-hover"
-      >
-        <Icon size={18} strokeWidth={1.75} className="shrink-0 text-muted" aria-hidden />
-        {label}
-      </a>
-    </li>
-  );
-}
-
-function Identity() {
-  const secondary =
-    "flex min-h-[50px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-border bg-card px-2 text-[15px] font-semibold max-[359px]:gap-1.5 max-[359px]:text-[13.5px] text-foreground transition-colors duration-150 hover:bg-surface active:bg-surface-hover";
-  return (
-    <div className="md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-end">
-      <div className="px-5 pt-5 lg:px-0 lg:pt-8">
-        <h1 className="text-balance text-[34px] font-semibold leading-[1.06] tracking-[-0.035em] text-foreground lg:text-[40px]">
+    <div className="hub-light pb-20 lg:pb-32 lg:pt-10">
+      <div className="lg:mx-auto lg:grid lg:max-w-[1120px] lg:grid-cols-[minmax(0,1fr)_minmax(0,580px)] lg:items-center lg:gap-14 lg:px-8">
+      <div className="px-5 pb-9 pt-6 lg:p-0">
+        <h1 className="text-balance text-[clamp(38px,11.8vw,50px)] font-medium leading-[0.98] tracking-[-0.052em] text-foreground lg:text-[62px]">
           {HUB_IDENTITY.headline}
         </h1>
-        <p className="mt-3 text-[15px] leading-[1.5] text-muted lg:text-base">{HUB_IDENTITY.description}</p>
-
-        <div id="hub-actions" className="mt-5">
+        <p className="mt-4 max-w-[40ch] text-[17px] leading-[1.42] text-muted lg:mt-6 lg:text-xl">{HUB_IDENTITY.description}</p>
+        <div id="hub-actions" className="mt-6 max-w-[440px] lg:mt-9">
           <a
             href={HUB_LINKS.demo}
             data-hub-event="demo_booking_click"
             data-hub-label="top"
-            className="flex min-h-[54px] items-center justify-center gap-2 rounded-xl bg-blue px-5 text-base font-semibold text-white transition-colors duration-150 hover:bg-[var(--blue-active)]"
+            className="flex min-h-[56px] items-center justify-center rounded-[14px] bg-[var(--hub-jade)] px-5 text-[17px] font-medium text-[var(--hub-on-jade)] transition-colors duration-150 hover:bg-blue-hover"
           >
-            <CalendarDays size={19} aria-hidden /> Book a personalised demo
+            Book a demo
           </a>
-          <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-            <a href={HUB_LINKS.whatsappPlain} {...ext} data-hub-whatsapp data-hub-event="whatsapp_click" data-hub-label="top" className={secondary}>
-              <WhatsAppIcon className="h-[18px] w-[18px] shrink-0 text-[#25D366]" /> Chat with sales
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <a href={HUB_LINKS.whatsappPlain} {...ext} data-hub-whatsapp data-hub-event="whatsapp_click" data-hub-label="top" className={second}>
+              <WhatsAppIcon className="h-[18px] w-[18px]" /> WhatsApp
             </a>
-            <a href={HUB_LINKS.vcard} data-hub-event="vcard_download" data-hub-label="top" className={secondary}>
-              <UserPlus size={18} aria-hidden /> Save contact
+            <a href={HUB_LINKS.vcard} data-hub-event="vcard_download" data-hub-label="top" className={second}>
+              <UserPlus size={18} strokeWidth={1.9} aria-hidden /> Save contact
             </a>
           </div>
         </div>
       </div>
-
-      <nav aria-label="Quick links" className="px-5 pt-5 lg:px-0">
-        <ul className="grid grid-cols-2 overflow-hidden rounded-xl border border-border">
-          <QuickLink href="#product" icon={Compass} label="Explore product" event="product_explore" eventLabel="quick_link" />
-          <QuickLink href={HUB_VIDEOS[0]!.src} icon={CirclePlay} label="Watch demo" video={HUB_VIDEOS[0]!.id} />
-          <QuickLink href={VIEW_PRICING_CTA_HREF} icon={Tag} label="View pricing" event="pricing_click" eventLabel="quick_link" />
-          <QuickLink href="/signup" icon={MonitorSmartphone} label="Start free trial" event="trial_click" />
-          <QuickLink href="#resources" icon={FileText} label="Resources" />
-          <QuickLink href="/" icon={Globe} label="Visit website" event="website_click" />
-        </ul>
-        <p className="mt-3 text-sm text-muted">{HUB_IDENTITY.trust}</p>
-      </nav>
+      <HubFilm />
+      </div>
     </div>
   );
 }
 
-function Industries() {
+function Offer() {
+  const video = HUB_VIDEOS[0]!;
   return (
-    <div className="border-t border-border">
-      {HUB_INDUSTRIES.map((item) => {
-        const page = getIndustryBySlug(item.slug);
-        if (!page) return null;
-        return (
-          <details key={item.slug} name="hub-industry" data-industry={item.slug} className="group border-b border-border last:border-b-0">
-            <summary className="flex min-h-[72px] cursor-pointer items-center justify-between gap-4 py-3">
-              <span>
-                <span className="block text-[17px] font-semibold leading-snug tracking-[-0.01em] text-foreground">{item.label}</span>
-                <span className="block text-[15px] leading-snug text-muted">{item.text}</span>
-              </span>
-              <ChevronDown size={20} className="shrink-0 text-muted transition-transform duration-150 group-open:rotate-180" aria-hidden />
-            </summary>
-            <div className="pb-6">
-              <ul className="grid gap-x-6 gap-y-1.5 border-l-2 border-blue pl-4 sm:grid-cols-2">
-                {page.homepageFeatures.map((point) => (
-                  <li key={point} className="text-[15px] leading-snug text-foreground">
-                    {point}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 flex flex-wrap items-center gap-x-5">
-                <a
-                  href={`/industries/${item.slug}`}
-                  data-hub-event="resource_open"
-                  data-hub-label={`industry_${item.slug}`}
-                  className="inline-flex h-11 items-center gap-1.5 text-[15px] font-semibold text-blue hover:text-blue-hover"
-                >
-                  See how it works <ArrowRight size={16} aria-hidden />
-                </a>
-                {item.video ? (
-                  <a
-                    href={HUB_VIDEOS.find((v) => v.id === item.video)!.src}
-                    data-hub-video={item.video}
-                    className="inline-flex h-11 items-center text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
-                  >
-                    Watch the demo
-                  </a>
-                ) : null}
-                {item.modules.map((m) => (
-                  <a
-                    key={m.href}
-                    href={m.href}
-                    data-hub-event="product_explore"
-                    data-hub-label={m.href}
-                    className="inline-flex h-11 items-center text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
-                  >
-                    {m.label}
-                  </a>
-                ))}
-                <a
-                  href={VIEW_PRICING_CTA_HREF}
-                  data-hub-event="pricing_click"
-                  data-hub-label={`industry_${item.slug}`}
-                  className="inline-flex h-11 items-center text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
-                >
-                  Pricing
-                </a>
-                <a
-                  href={HUB_LINKS.demo}
-                  data-hub-event="demo_booking_click"
-                  data-hub-label={`industry_${item.slug}`}
-                  className="inline-flex h-11 items-center text-[15px] font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
-                >
-                  Book a demo
-                </a>
-              </div>
-            </div>
-          </details>
-        );
-      })}
-    </div>
-  );
-}
-
-function Modules() {
-  return (
-    <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-3">
-      {HUB_MODULES.map((m) => {
-        const Icon = MODULE_ICONS[m.icon];
-        return (
-          <li key={m.label} className="border-t border-border">
+    <section id="offer" aria-labelledby="offer-title" className={cn(wrap, "pb-14 pt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16 lg:py-24")}>
+      <div>
+        <h2 id="offer-title" className={h2}>
+          What you get
+        </h2>
+        <a
+          href={video.src}
+          data-hub-video={video.id}
+          className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-[17px] font-medium text-blue hover:text-foreground"
+        >
+          <Play size={15} fill="currentColor" aria-hidden /> See the whole screen
+        </a>
+      </div>
+      <ul className="mt-5 lg:mt-0">
+        {HUB_OFFER.map((o) => (
+          <li key={o.label} className="border-t border-border last:border-b">
             <a
-              href={m.href}
+              href={o.href}
               data-hub-event="product_explore"
-              data-hub-label={m.href}
-              className="group flex min-h-[56px] items-center gap-3 text-[15px] font-medium leading-tight text-foreground transition-colors duration-150 hover:text-blue"
+              data-hub-label={o.href}
+              className="group flex items-center justify-between gap-5 py-3.5 lg:py-5"
             >
-              <Icon size={19} strokeWidth={1.6} className="shrink-0 text-muted transition-colors duration-150 group-hover:text-blue" aria-hidden />
-              {m.label}
+              <span className="lg:grid lg:flex-1 lg:grid-cols-[232px_minmax(0,1fr)] lg:items-baseline">
+                <span className="block text-[22px] font-medium leading-tight tracking-[-0.025em] text-foreground lg:text-2xl">{o.label}</span>
+                <span className="mt-0.5 block text-[15px] leading-snug text-muted lg:mt-0 lg:text-base">{o.text}</span>
+              </span>
+              <ArrowRight size={18} strokeWidth={1.75} className="shrink-0 text-muted transition-transform duration-150 motion-safe:group-hover:translate-x-1" aria-hidden />
             </a>
           </li>
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
+    </section>
   );
 }
 
-function Zovi() {
+function Price() {
   return (
-    <section id="zovi" aria-labelledby="zovi-title" className="-mx-5 scroll-mt-4 bg-foreground px-5 py-12 text-white lg:mx-0 lg:rounded-2xl lg:p-10">
-      <div className="grid gap-8 md:grid-cols-2 md:items-center">
+    <section id="price" aria-labelledby="price-title" className="hub-light hub-light-low border-t border-border pb-20 pt-12 text-white lg:pb-28 lg:pt-20">
+      <div className={cn(wrap, "lg:grid lg:grid-cols-2 lg:items-end lg:gap-16")}>
         <div>
-          <h2 id="zovi-title" className="text-balance text-[26px] font-semibold leading-tight tracking-[-0.025em] text-white lg:text-[30px]">
-            {HUB_ZOVI.headline}
+          <h2 id="price-title" className="text-[17px] font-medium text-muted">
+            The whole system
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-white/75">{HUB_ZOVI.text}</p>
-          <a
-            href={HUB_ZOVI.href}
-            data-hub-event="product_explore"
-            data-hub-label="zovi"
-            className="mt-5 inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-white px-5 text-[15px] font-semibold text-foreground transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-white"
-          >
-            {HUB_ZOVI.cta} <ArrowRight size={16} aria-hidden />
-          </a>
+          <p className="mt-2 text-[clamp(56px,18.5vw,76px)] font-medium leading-none tracking-[-0.06em] text-white lg:text-[120px]">{HUB_PRICE.amount}</p>
+          <p className="mt-2 text-balance text-[22px] font-medium leading-tight tracking-[-0.025em] text-white lg:text-[28px]">a month. {HUB_PRICE.includes}</p>
         </div>
-        <figure>
-          <ol className="flex flex-col gap-2" aria-label={HUB_ZOVI.caption}>
-            {HUB_ZOVI.chat.map((m, i) => (
-              <li
-                key={i}
-                className={cn(
-                  "max-w-[86%] rounded-xl px-3.5 py-2.5 text-[15px] leading-snug text-[#111b21]",
-                  m.from === "owner" ? "self-end rounded-br-[4px] bg-[#d9fdd3]" : "self-start rounded-bl-[4px] bg-white",
-                )}
-              >
-                <span className="sr-only">{m.from === "owner" ? "Owner: " : "Zovi: "}</span>
-                <span className={m.list ? "font-semibold" : undefined}>{m.text}</span>
-                {m.list ? (
-                  <ol className="mt-1.5 list-decimal space-y-1 pl-5">
-                    {m.list.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ol>
-                ) : null}
-              </li>
-            ))}
-          </ol>
-          <figcaption className="mt-3 text-sm text-white/70">{HUB_ZOVI.caption}</figcaption>
-        </figure>
+        <div className="mt-6 lg:mt-0">
+          <p className="text-[15px] leading-relaxed text-muted lg:text-[17px]">
+            {HUB_PRICE.trial} {HUB_PRICE.note}
+          </p>
+          <div className="mt-5 grid grid-cols-2 gap-2 lg:max-w-[440px]">
+            <a
+              href="/signup"
+              data-hub-event="trial_click"
+              className="flex min-h-[52px] items-center justify-center rounded-[14px] bg-white px-3 text-base font-medium text-[var(--hub-on-jade)] transition-colors duration-150 hover:bg-blue-hover focus-visible:outline-white"
+            >
+              Start free trial
+            </a>
+            <a
+              href={VIEW_PRICING_CTA_HREF}
+              data-hub-event="pricing_click"
+              data-hub-label="price"
+              className="flex min-h-[52px] items-center justify-center rounded-[14px] bg-surface px-3 text-base font-medium text-white transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-white"
+            >
+              All prices
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-function Resources() {
+function Trades() {
   return (
-    <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2 sm:gap-y-9">
+    <section id="industries" aria-labelledby="industries-title" className={cn(wrap, "py-12 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16 lg:py-24")}>
+      <h2 id="industries-title" className={h2}>
+        Made for your trade
+      </h2>
+      <ul className="mt-5 grid grid-cols-2 gap-2 lg:mt-0 lg:grid-cols-3">
+        {HUB_INDUSTRIES.map((i) => (
+          <li key={i.slug}>
+            <a
+              href={`/industries/${i.slug}`}
+              data-industry={i.slug}
+              data-hub-event="industry_selected"
+              data-hub-label={i.slug}
+              className="flex h-full min-h-[72px] items-end rounded-[14px] bg-surface px-3.5 py-3 text-base font-medium leading-tight tracking-[-0.01em] text-foreground transition-colors duration-150 hover:bg-surface-hover data-[yours]:bg-[var(--hub-jade)] data-[yours]:text-[var(--hub-on-jade)] lg:min-h-[112px] lg:text-lg"
+            >
+              {i.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Reach({ href, icon, label, value, event, external }: { href: string; icon: ReactNode; label: string; value: string; event: string; external?: boolean }) {
+  return (
+    <li className="border-t border-border">
+      <a
+        href={href}
+        {...(external ? ext : {})}
+        data-hub-event={event}
+        data-hub-label="contact"
+        {...(event === "whatsapp_click" ? { "data-hub-whatsapp": "" } : {})}
+        className="flex min-h-[60px] items-center gap-4 py-2.5 text-foreground hover:text-blue"
+      >
+        {icon}
+        <span className="min-w-0">
+          <span className="block text-[17px] font-medium leading-snug">{label}</span>
+          <span className="block text-[15px] leading-snug text-muted">{value}</span>
+        </span>
+      </a>
+    </li>
+  );
+}
+const glyph = (Icon: LucideIcon) => <Icon size={20} strokeWidth={1.75} className="shrink-0" aria-hidden />;
+
+function Contact() {
+  const LinkedIn = SOCIAL_ICONS.linkedin;
+  return (
+    <section id="contact" aria-labelledby="contact-title" className={cn(wrap, "pb-12 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16 lg:pb-24")}>
       <div>
-        <h3 className="text-base font-semibold text-foreground">Watch</h3>
-        <ul className="mt-1">
-          {HUB_VIDEOS.map((v) => (
-            <li key={v.id} className="border-b border-border last:border-b-0">
-              <a href={v.src} data-hub-video={v.id} className="group flex items-center gap-3.5 py-3">
-                <span className="relative block h-[50px] w-20 shrink-0 overflow-hidden rounded-md border border-border bg-surface">
-                  <Image src={v.poster} alt="" fill sizes="80px" className="object-cover object-top" />
+        <h2 id="contact-title" className={h2}>
+          Talk to us
+        </h2>
+        <ul className="mt-5 grid grid-cols-2 gap-2">
+          {[...TEAM_MEMBERS].reverse().map((m) => (
+            <li key={m.id}>
+              <span className="relative block aspect-[4/5] overflow-hidden rounded-[14px] bg-surface">
+                <Image src={m.image} alt={`Portrait of ${m.name}`} fill sizes="(min-width: 1024px) 210px, 50vw" className={cn("object-cover grayscale", m.imageObjectClass)} />
+              </span>
+              <span className="mt-2.5 flex items-start justify-between gap-1">
+                <span className="min-w-0">
+                  <span className="block text-base font-medium leading-tight tracking-[-0.01em] text-foreground">{m.name}</span>
+                  <span className="mt-0.5 block text-[15px] text-muted">{m.role.replace(/, Zoveto$/, "")}</span>
                 </span>
-                <span>
-                  <span className="block text-[15px] font-medium text-foreground group-hover:text-blue">{v.title}</span>
-                  <span className="block text-sm leading-snug text-muted">
-                    {v.text} {v.size}
-                  </span>
-                </span>
-              </a>
+                {m.linkedinUrl ? (
+                  <a
+                    href={teamLinkedInSmartPath(m.id)}
+                    {...ext}
+                    data-hub-event="social_click"
+                    data-hub-label={`linkedin_${m.id}`}
+                    aria-label={`${m.name} on LinkedIn`}
+                    className="-mr-2 -mt-2.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-surface"
+                  >
+                    <LinkedIn className="h-[18px] w-[18px]" />
+                  </a>
+                ) : null}
+              </span>
             </li>
           ))}
         </ul>
       </div>
-      {HUB_RESOURCES.map((group) => (
-        <div key={group.title}>
-          <h3 className="text-base font-semibold text-foreground">{group.title}</h3>
-          <ul className="mt-1">
-            {group.items.map((item) => (
-              <li key={item.href} className="flex items-center border-b border-border last:border-b-0">
-                <a
-                  href={item.href}
-                  {...(item.file ? ext : {})}
-                  data-hub-event={item.href === VIEW_PRICING_CTA_HREF ? "pricing_click" : "resource_open"}
-                  data-hub-label={item.href}
-                  className="group flex min-h-[48px] min-w-0 flex-1 flex-col justify-center sm:py-3"
-                >
-                  <span className="block text-[15px] font-medium text-foreground group-hover:text-blue">
-                    {item.label}
-                    {item.file ? <span className="font-normal text-muted">, {item.file.type} {item.file.size}</span> : null}
-                  </span>
-                  <span className="hidden text-sm leading-snug text-muted sm:block">{item.text}</span>
-                </a>
-                {item.file ? (
-                  <a
-                    href={item.href}
-                    download
-                    aria-label={`Download ${item.label}, ${item.file.type}, ${item.file.size}`}
-                    data-hub-event="brochure_download"
-                    data-hub-label={item.href}
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-muted transition-colors duration-150 hover:bg-surface hover:text-foreground"
-                  >
-                    <Download size={18} aria-hidden />
-                  </a>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function ContactCard() {
-  const row = "flex min-h-[56px] items-center gap-3.5 border-b border-border py-2.5";
-  const icon = "shrink-0 text-muted";
-  return (
-    <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-      <div>
-        <p className="text-[17px] font-semibold text-foreground">Zoveto Technologies LLP</p>
-        <ul className="mt-2 text-[15px]">
-          <li>
-            <a href={HUB_LINKS.phone} data-hub-event="phone_click" data-hub-label="contact" className={cn(row, "font-medium text-foreground hover:text-blue")}>
-              <Phone size={18} className={icon} aria-hidden /> {HUB_CONTACT.phoneDisplay}
-            </a>
-          </li>
-          <li>
-            <a href={HUB_LINKS.whatsappPlain} {...ext} data-hub-whatsapp data-hub-event="whatsapp_click" data-hub-label="contact" className={cn(row, "font-medium text-foreground hover:text-blue")}>
-              <WhatsAppIcon className="h-[18px] w-[18px] shrink-0 text-[#25D366]" /> WhatsApp, same number
-            </a>
-          </li>
-          <li>
-            <a href={HUB_LINKS.email} data-hub-event="email_click" data-hub-label="contact" className={cn(row, "font-medium text-foreground hover:text-blue")}>
-              <Mail size={18} className={icon} aria-hidden /> {HUB_CONTACT.email}
-            </a>
-          </li>
-          <li>
-            <a href="/" data-hub-event="website_click" data-hub-label="contact" className={cn(row, "font-medium text-foreground hover:text-blue")}>
-              <Globe size={18} className={icon} aria-hidden /> zoveto.com
-            </a>
-          </li>
-          <li className={cn(row, "text-foreground")}>
-            <Clock size={18} className={icon} aria-hidden /> {COMPANY_FACTS.businessHours}
-          </li>
-          <li className={cn(row, "text-foreground")}>
-            <MapPin size={18} className={icon} aria-hidden />
-            <span>
-              {HUB_CONTACT.address}{" "}
-              <a href={HUB_LINKS.directions} {...ext} data-hub-event="directions_click" className="whitespace-nowrap font-semibold text-blue">
-                Directions
-              </a>
-            </span>
-          </li>
-        </ul>
-        <a
-          href={HUB_LINKS.vcard}
-          data-hub-event="vcard_download"
-          data-hub-label="contact"
-          className="mt-5 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl border border-foreground px-5 text-[15px] font-semibold text-foreground transition-colors duration-150 hover:bg-foreground hover:text-white sm:w-auto"
-        >
-          <UserPlus size={18} aria-hidden /> Save contact
-        </a>
-      </div>
-
-      {HUB_SECTIONS.founders ? (
-        <div>
-          <p className="text-[17px] font-semibold text-foreground">Founders</p>
-          <ul className="mt-2">
-            {[...TEAM_MEMBERS].reverse().map((m) => (
-              <li key={m.id} className="flex items-center gap-4 border-b border-border py-4 last:border-b-0">
-                <span className="relative block h-[72px] w-[60px] shrink-0 overflow-hidden rounded-lg bg-surface">
-                  <Image src={m.image} alt={`Portrait of ${m.name}`} fill sizes="60px" className={cn("object-cover", m.imageObjectClass)} />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-base font-semibold text-foreground">{m.name}</span>
-                  <span className="block text-sm text-muted">{m.role}</span>
-                  {m.linkedinUrl ? (
-                    <a
-                      href={teamLinkedInSmartPath(m.id)}
-                      {...ext}
-                      data-hub-event="social_click"
-                      data-hub-label={`linkedin_${m.id}`}
-                      aria-label={`${m.name} on LinkedIn`}
-                      className="inline-flex min-h-[32px] items-center gap-1 text-sm font-semibold text-blue"
-                    >
-                      LinkedIn <ArrowUpRight size={14} aria-hidden />
-                    </a>
-                  ) : null}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-function HubFooter() {
-  return (
-    <footer className="border-t border-border pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] pt-8 lg:pb-12">
-      {HUB_SECTIONS.social ? (
-        <ul className="flex gap-1" aria-label="Zoveto on social media">
-          {HUB_SOCIAL.map((s) => {
-            const Icon = SOCIAL_ICONS[s.id];
-            return (
-              <li key={s.id} className="first:-ml-3">
-                <a
-                  href={s.href}
-                  {...ext}
-                  aria-label={`Zoveto on ${s.label}`}
-                  data-hub-event="social_click"
-                  data-hub-label={s.id}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-foreground transition-colors duration-150 hover:bg-surface"
-                >
-                  <Icon className="h-5 w-5" />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      ) : null}
-      <ul className="mt-3 flex flex-wrap items-center gap-x-5 text-sm text-muted">
-        {HUB_LEGAL.map((l) => (
-          <li key={l.href}>
-            <a href={l.href} className="inline-flex h-11 items-center hover:text-foreground">
-              {l.label}
-            </a>
-          </li>
-        ))}
-        <li>
-          <HubCookieButton />
+      <ul className="mt-7 border-b border-border lg:mt-0 lg:self-start">
+        <Reach href={HUB_LINKS.phone} icon={glyph(Phone)} label="Call" value={HUB_CONTACT.phoneDisplay} event="phone_click" />
+        <Reach href={HUB_LINKS.whatsappPlain} icon={<WhatsAppIcon className="h-5 w-5 shrink-0" />} label="WhatsApp" value="Same number" event="whatsapp_click" external />
+        <Reach href={HUB_LINKS.email} icon={glyph(Mail)} label="Email" value={HUB_CONTACT.email} event="email_click" />
+        <Reach href={HUB_LINKS.directions} icon={glyph(MapPin)} label="Visit" value={HUB_CONTACT.address} event="directions_click" external />
+        <li className="border-t border-border">
+          <details id="enquiry" className="group">
+            <summary className="flex min-h-[60px] cursor-pointer items-center gap-4 py-2.5 text-foreground hover:text-blue">
+              <Plus size={20} strokeWidth={1.75} className="shrink-0 transition-transform duration-150 group-open:rotate-45" aria-hidden />
+              <span>
+                <span className="block text-[17px] font-medium leading-snug">Write to us</span>
+                <span className="block text-[15px] leading-snug text-muted">Sales, partnership, support or investment</span>
+              </span>
+            </summary>
+            <div className="pb-6 pt-3">
+              <HubEnquiryForm phoneDisplay={HUB_CONTACT.phoneDisplay} phoneHref={HUB_LINKS.phone} />
+            </div>
+          </details>
         </li>
       </ul>
-      <p className="mt-2 text-sm text-muted">{LEGAL_ENTITY_NAME}</p>
+    </section>
+  );
+}
+
+function Foot() {
+  return (
+    <footer className="bg-surface pb-[calc(1.75rem+env(safe-area-inset-bottom,0px))] pt-8">
+      <div className={wrap}>
+        <ul className="grid grid-cols-2 text-[15px] font-medium text-foreground lg:flex lg:flex-wrap lg:gap-x-8">
+          {HUB_MORE.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} data-hub-event={l.href === "/" ? "website_click" : "resource_open"} data-hub-label={l.href} className="inline-flex min-h-[44px] items-center hover:text-blue">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 flex items-center justify-between gap-4 border-t border-border pt-4">
+          <p className="whitespace-nowrap text-sm font-medium text-foreground">{HUB_IDENTITY.tagline}</p>
+          <ul className="-mr-3 flex" aria-label="Zoveto on social media">
+            {HUB_SOCIAL.map((s) => {
+              const Icon = SOCIAL_ICONS[s.id];
+              return (
+                <li key={s.id}>
+                  <a href={s.href} {...ext} aria-label={`Zoveto on ${s.label}`} data-hub-event="social_click" data-hub-label={s.id} className="inline-flex h-11 w-9 items-center justify-center rounded-full text-foreground hover:text-blue">
+                    <Icon className="h-[18px] w-[18px]" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <ul className="flex flex-wrap gap-x-5 text-sm text-muted">
+          {HUB_LEGAL.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} className="inline-flex h-11 items-center hover:text-foreground">
+                {l.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <HubCookieButton />
+          </li>
+        </ul>
+        <p className="text-sm text-muted">{LEGAL_ENTITY_NAME}</p>
+      </div>
     </footer>
   );
 }
 
+/** What Zoveto is, what you get, what it costs, who it's for and how to reach us. Nothing else. */
 export function HubPage() {
-  const url = canonicalUrl(HUB_PATH);
   return (
-    <div id="hub" className="relative bg-background">
-      <div className="mx-auto max-w-[1160px] lg:grid lg:grid-cols-[348px_minmax(0,1fr)] lg:gap-[72px] lg:px-8">
-        {/* Who we are and what to do next. On a desktop it stays put while the rest scrolls. */}
-        <div className="lg:sticky lg:top-0 lg:max-h-screen lg:self-start lg:overflow-y-auto lg:pb-8 lg:pt-6 lg:[scrollbar-width:none]">
-          <header className="flex h-[60px] items-center justify-between border-b border-border pl-5 pr-2 pt-[env(safe-area-inset-top,0px)] lg:border-0 lg:px-0">
-            <a href="/" aria-label="Zoveto home" className="inline-flex h-11 items-center gap-2" data-hub-event="website_click" data-hub-label="logo">
-              <BrandIcon className="h-7 w-7 shrink-0 rounded-md" priority />
-              <BrandDotWordmark />
-            </a>
-            <HubShareButton url={url} />
-          </header>
-          <Identity />
-        </div>
+    <div id="hub" className="bg-background">
+      <header className="hub-brand mx-auto flex max-w-[1120px] items-center justify-between pb-1 pl-5 pr-2 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] lg:px-8 lg:py-5">
+        <a href="/" aria-label="Zoveto home" className="inline-flex h-11 items-center gap-2" data-hub-event="website_click" data-hub-label="logo">
+          <BrandIcon className="h-7 w-7 shrink-0 rounded-md" priority />
+          <BrandDotWordmark className="text-white" />
+        </a>
+        <HubShareButton url={canonicalUrl(HUB_PATH)} />
+      </header>
+      <Hero />
+      <Offer />
+      <Price />
+      <Trades />
+      <Contact />
+      <Foot />
 
-        <div className="mt-10 min-w-0 px-5 lg:mt-0 lg:px-0 lg:pt-8">
-          {HUB_SECTIONS.film ? (
-            <section id="product" aria-labelledby="product-title" className="scroll-mt-4 border-t border-border pt-10 lg:border-0 lg:pt-4">
-              <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] sm:items-center sm:gap-10">
-                <div>
-                  <h2 id="product-title" className="text-balance text-[26px] font-semibold leading-tight tracking-[-0.025em] text-foreground lg:text-[30px]">
-                    {HUB_FILM.title}
-                  </h2>
-                  <p className="mt-2 text-base text-muted">{HUB_FILM.text}</p>
-                </div>
-                <HubFilm />
-              </div>
-            </section>
-          ) : null}
-
-          {HUB_SECTIONS.screens ? (
-            <Section id="screens" title="Look inside Zoveto" text="Real screens with demonstration data." className="mt-8 lg:mt-12">
-              <HubScreens />
-            </Section>
-          ) : null}
-
-          {HUB_SECTIONS.industries ? (
-            <Section id="industries" title="Solutions for your business">
-              <Industries />
-            </Section>
-          ) : null}
-
-          {HUB_SECTIONS.modules ? (
-            <Section id="modules" title="Everything it covers" text="Start with one module or run the whole company on it.">
-              <Modules />
-            </Section>
-          ) : null}
-
-          {HUB_SECTIONS.zovi ? <Zovi /> : null}
-
-          {HUB_SECTIONS.resources ? (
-            <Section id="resources" title="Resources" className="border-t-0">
-              <Resources />
-            </Section>
-          ) : null}
-
-          {HUB_SECTIONS.contact ? (
-            <Section id="contact" title="Contact">
-              <ContactCard />
-            </Section>
-          ) : null}
-
-          {HUB_SECTIONS.enquiry ? (
-            <Section id="enquiry" title="Send an enquiry" text="For sales, partnerships, resellers, investors and existing customers. The team replies by email in business hours.">
-              <HubEnquiryForm phoneDisplay={HUB_CONTACT.phoneDisplay} phoneHref={HUB_LINKS.phone} />
-            </Section>
-          ) : null}
-
-          <HubFooter />
-        </div>
-      </div>
-
-      <div
-        id="hub-bar"
-        data-show="false"
-        className="fixed inset-x-0 bottom-0 z-[90] flex gap-2.5 border-t border-border bg-card px-4 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] pt-2.5 lg:hidden"
-      >
-        <a
-          href={HUB_LINKS.demo}
-          data-hub-event="demo_booking_click"
-          data-hub-label="bar"
-          className="flex min-h-[48px] flex-1 items-center justify-center rounded-xl bg-blue px-4 text-base font-semibold text-white"
-        >
+      <div id="hub-bar" data-show="false" className="fixed inset-x-0 bottom-0 z-[90] flex gap-2 border-t border-border bg-background px-4 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] pt-2.5 lg:hidden">
+        <a href={HUB_LINKS.demo} data-hub-event="demo_booking_click" data-hub-label="bar" className="flex min-h-[52px] flex-1 items-center justify-center rounded-[14px] bg-[var(--hub-jade)] px-4 text-[17px] font-medium text-[var(--hub-on-jade)]">
           Book a demo
         </a>
         <a
@@ -533,10 +318,10 @@ export function HubPage() {
           data-hub-whatsapp
           data-hub-event="whatsapp_click"
           data-hub-label="bar"
-          aria-label="Chat with sales on WhatsApp"
-          className="flex min-h-[48px] w-14 items-center justify-center rounded-xl border border-border bg-card"
+          aria-label="Chat on WhatsApp"
+          className="flex min-h-[52px] w-[60px] items-center justify-center rounded-[14px] bg-surface text-foreground"
         >
-          <WhatsAppIcon className="h-6 w-6 text-[#25D366]" />
+          <WhatsAppIcon className="h-6 w-6" />
         </a>
       </div>
 
@@ -545,4 +330,3 @@ export function HubPage() {
     </div>
   );
 }
-

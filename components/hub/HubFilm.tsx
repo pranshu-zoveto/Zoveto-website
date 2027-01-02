@@ -7,12 +7,13 @@ import { HUB_FILM } from "@/lib/hub/content";
 type NetworkInfo = { saveData?: boolean; effectiveType?: string };
 
 /**
- * Plays once when it comes into view, then rests on the finished order. The poster is that same last frame,
- * so with reduced motion, data saver or a slow network nothing is missing and the video isn't downloaded.
+ * Plays once, without sound, when it comes into view. With reduced motion, data saver or a slow network it waits
+ * for a tap and isn't downloaded. The captions are page text, so they stay sharp and the page's light shows through.
  */
 export function HubFilm() {
   const ref = useRef<HTMLVideoElement>(null);
   const started = useRef(false);
+  const [caption, setCaption] = useState(0);
   const [state, setState] = useState<"still" | "playing" | "paused" | "ended">("still");
 
   useEffect(() => {
@@ -36,6 +37,18 @@ export function HubFilm() {
     return () => io.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (state !== "playing") return;
+    let id = 0;
+    const follow = () => {
+      const now = ref.current?.currentTime ?? 0;
+      setCaption(Math.max(0, HUB_FILM.captions.findLastIndex(([from]) => now >= from)));
+      id = requestAnimationFrame(follow);
+    };
+    follow();
+    return () => cancelAnimationFrame(id);
+  }, [state]);
+
   const toggle = () => {
     const video = ref.current;
     if (!video) return;
@@ -48,10 +61,23 @@ export function HubFilm() {
   const Icon = state === "playing" ? Pause : state === "ended" ? RotateCcw : Play;
 
   return (
-    <div>
+    <div className="px-3 max-lg:landscape:max-w-[calc(66svh*1.588+24px)] lg:px-0">
+      <div className="flex items-center justify-between pl-2">
+        <p key={caption} aria-hidden className="hub-caption text-[32px] font-medium leading-none tracking-[-0.045em] text-foreground lg:text-[40px]">
+          {HUB_FILM.captions[caption]![1]}
+        </p>
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={`${label} the recording`}
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors duration-150 hover:bg-surface"
+        >
+          <Icon size={18} aria-hidden />
+        </button>
+      </div>
       <video
         ref={ref}
-        className="block h-auto w-full"
+        className="mt-2.5 block h-auto w-full rounded-[14px] lg:mt-4 lg:rounded-[18px]"
         width={HUB_FILM.width}
         height={HUB_FILM.height}
         poster={HUB_FILM.poster}
@@ -65,13 +91,6 @@ export function HubFilm() {
       >
         <source src={HUB_FILM.src} type="video/mp4" />
       </video>
-      <button
-        type="button"
-        onClick={toggle}
-        className="mt-1 inline-flex h-11 items-center gap-2 rounded-xl pr-3 text-sm font-semibold text-muted transition-colors duration-150 hover:text-foreground"
-      >
-        <Icon size={16} aria-hidden /> {label}
-      </button>
     </div>
   );
 }

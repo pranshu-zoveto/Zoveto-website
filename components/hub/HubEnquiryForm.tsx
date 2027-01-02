@@ -181,7 +181,7 @@ export function HubEnquiryForm({ phoneDisplay, phoneHref }: { phoneDisplay: stri
         <button
           type="submit"
           aria-disabled={status === "sending"}
-          className="min-h-[52px] w-full rounded-xl bg-foreground px-6 text-base font-semibold text-white transition-colors duration-150 hover:bg-blue aria-disabled:cursor-progress aria-disabled:opacity-70 sm:w-auto"
+          className="min-h-[52px] w-full rounded-xl bg-[var(--hub-jade)] px-6 text-base font-semibold text-[var(--hub-on-jade)] transition-colors duration-150 hover:bg-blue-hover aria-disabled:cursor-progress aria-disabled:opacity-70 sm:w-auto"
         >
           {status === "sending" ? "Sending" : "Send enquiry"}
         </button>

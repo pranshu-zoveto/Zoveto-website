@@ -1,7 +1,85 @@
-/* Only what utilities can't say. Colours come from app/globals.css. */
+/*
+ * The hub's own tones: near-black, deep emerald and a soft jade light. They replace the site tokens inside #hub
+ * only, so the shared components follow without being touched.
+ */
 #hub {
-  /* 3.5:1 on white, so a form field's edge is visible to everyone (WCAG 1.4.11). */
-  --hub-field: #8a8a90;
+  --hub-black: #070908;
+  --hub-deep: #264731;
+  --hub-mid: #5b8c6b;
+  --hub-jade: #9fd0b1;
+  --hub-on-jade: #07120c;
+  --background: var(--hub-black);
+  --card: #0e1411;
+  --surface: #121a16;
+  --surface-hover: #1b2721;
+  --foreground: #f4f8f5;
+  --muted: #a3b3a9;
+  --border: #212c26;
+  --border-strong: #33433a;
+  --blue: var(--hub-jade);
+  --blue-hover: #c2e4cf;
+  --blue-active: #c2e4cf;
+  --red: #ff9d90;
+  --danger-dim: rgba(255, 157, 144, 0.1);
+  /* 3:1 or more on every surface here, so a field's edge is visible to everyone (WCAG 1.4.11). */
+  --hub-field: #6f8277;
+  color: var(--foreground);
+  color-scheme: dark;
+}
+/* The logo keeps the brand's own blue dot. */
+#hub .hub-brand {
+  --blue: #4338ca;
+}
+/* The page colour also fills the overscroll area and the gap under a phone's toolbar. */
+html:has(#hub),
+body:has(#hub) {
+  background: #070908;
+  overflow-x: clip;
+}
+
+/* One beam of light, rising from the lower left. The grain keeps the long fade from banding. */
+.hub-light {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.hub-light::before,
+.hub-light::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.hub-light::before {
+  left: -50%;
+  bottom: -20%;
+  width: 190%;
+  height: 84%;
+  transform: rotate(-26deg);
+  background:
+    radial-gradient(34% 34% at 38% 56%, rgb(159 208 177 / 1), rgb(121 171 138 / 0.86) 34%, rgb(91 140 107 / 0.4) 66%, transparent 100%),
+    radial-gradient(50% 50% at 55% 50%, rgb(91 140 107 / 0.95), rgb(38 71 49 / 0.85) 46%, rgb(12 25 18 / 0.5) 74%, transparent 100%);
+}
+.hub-light::after {
+  inset: 0;
+  background: linear-gradient(transparent 80%, var(--hub-black) 100%), url("/hub/grain.png") 0 0 / 100px;
+}
+/* Price: the same beam, lower, so the figure above it stays on black. */
+.hub-light-low::before {
+  bottom: -46%;
+  height: 86%;
+}
+@media (min-width: 1024px) {
+  .hub-light::before {
+    left: -12%;
+    bottom: -62%;
+    width: 124%;
+    height: 150%;
+    transform: rotate(-18deg);
+  }
+  .hub-light-low::before {
+    bottom: -118%;
+  }
 }
 
 html:has(.hub-dialog[open]) {
@@ -29,7 +107,7 @@ html:has(.hub-dialog[open]) {
   max-height: inherit;
 }
 .hub-dialog::backdrop {
-  background: rgba(10, 10, 12, 0.6);
+  background: rgba(0, 0, 0, 0.72);
 }
 
 /* Phone: a sheet that rises from the bottom and leaves the page visible behind it. */
@@ -45,6 +123,9 @@ html:has(.hub-dialog[open]) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .hub-caption {
+    animation: hub-rise 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
   .hub-dialog[open] {
     animation: hub-rise 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }

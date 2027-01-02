@@ -14,24 +14,10 @@ import type { HubIndustrySlug } from "@/lib/hub/campaigns";
 export const HUB_LOCALES = { en: { label: "English", dir: "ltr", htmlLang: "en-IN" } } as const;
 export type HubLocale = keyof typeof HUB_LOCALES;
 
-/** Switch a section off without touching components. */
-export const HUB_SECTIONS = {
-  film: true,
-  screens: true,
-  industries: true,
-  modules: true,
-  zovi: true,
-  resources: true,
-  contact: true,
-  founders: true,
-  enquiry: true,
-  social: true,
-} as const;
-
 export const HUB_META = {
   title: "Zoveto Business Hub | Explore, Connect and Book a Demo",
   description:
-    "Everything about Zoveto in one place: see the product, find your industry, book a demo, chat on WhatsApp or save our contact.",
+    "Sales, stock, buying, production, billing and staff on one system. See the product and the price, book a demo, or save our contact.",
 } as const;
 
 export const HUB_SHARE_TEXT =
@@ -64,239 +50,74 @@ export const HUB_CONTACT = {
 } as const;
 
 export const HUB_IDENTITY = {
-  headline: "Where system becomes one.",
+  headline: "Run your whole company on one system.",
   description:
-    "One operating system for distributors, traders and manufacturers. Connect your sales, inventory, procurement, production, finance, HR and business intelligence.",
-  trust: "Founder-led onboarding. 14-day free trial for qualified teams.",
+    "Sales, stock, buying, production, billing and staff, all in one place. Built for distributors, traders and manufacturers.",
+  tagline: "Where system becomes one.",
 } as const;
 
+/** A real screen recording of the demo company. Cut by motion/hub/recording.py, which prints the caption times. */
 export const HUB_FILM = {
-  title: "One order, every team",
-  text: "Each team adds its step to the same order, so nobody types it again or calls to ask where it is.",
-  src: "/hub/film/one-order.mp4",
-  poster: "/hub/film/one-order.webp",
-  width: 900,
-  height: 980,
+  src: "/hub/film/product-close.mp4",
+  poster: "/hub/film/product-close.webp",
+  width: 1080,
+  height: 680,
+  captions: [
+    [0, "One dashboard"],
+    [3.7, "Your people"],
+    [6.4, "Your production"],
+    [9.6, "Every batch"],
+    [12, "Every order"],
+    [14.4, "Order to invoice"],
+    [18.3, "Light mode"],
+    [20.6, "Dark mode"],
+  ] as readonly (readonly [number, string])[],
   /** Same content in words, for screen readers and anyone who can't play video. */
-  alt: "One sample order, SO/00012, moves through eight steps on a single record: lead, sales order, planning, procurement, production, quality control, dispatch and invoice.",
+  alt: "Screen recording of Zoveto. It opens on the dashboard, then shows people by department, the production workspace, the batch list, the order list, one order followed from confirmed to invoiced, and the switch from light to dark mode.",
 } as const;
 
 export type HubVideo = { id: string; title: string; text: string; src: string; poster: string; width: number; height: number; size: string };
 export const HUB_VIDEOS: readonly HubVideo[] = [
   {
     id: "product",
-    title: "Inside Zoveto",
-    text: "18 seconds. Command Center, one order from start to invoice, batches and GST invoices.",
-    src: "/hub/film/inside-zoveto.mp4",
-    poster: "/hub/film/inside-zoveto.webp",
-    width: 1280,
-    height: 912,
-    size: "1.2 MB",
+    title: "Zoveto, on screen",
+    text: "A real recording of the product.",
+    src: "/hub/film/product-whole.mp4",
+    poster: "/hub/film/product-whole.webp",
+    width: 1600,
+    height: 774,
+    size: "1.5 MB",
   },
 ];
 
-export type HubScreen = { id: string; label: string; src: string; width: number; height: number; text: string; alt: string; href: string; hrefLabel: string };
-/** Real product screens with demonstration data only. Sources: motion/hub/assets/SOURCES.md. */
-export const HUB_SCREENS: readonly HubScreen[] = [
-  {
-    id: "orders",
-    label: "Order tracker",
-    src: "/hub/screens/order-tracker-day.webp",
-    width: 2000,
-    height: 1178,
-    text: "See which stage an order has reached and what is still waiting.",
-    alt: "Order SO/00012 for Glow Naturals, 60 pieces of Vitamin C Face Serum, with every stage from order confirmed to dispatch ticked and the order marked invoiced.",
-    href: "/ppic-software",
-    hrefLabel: "Manufacturing and PPIC",
-  },
-  {
-    id: "command",
-    label: "Command Center",
-    src: "/hub/screens/command-center.webp",
-    width: 2000,
-    height: 1178,
-    text: "Start the day with dues, cash, stock and the orders that need a decision.",
-    alt: "Command Center with overdue receivables, sales this month, cash position, open orders, items to reorder, and a list of problems that hold up orders.",
-    href: "/command-center",
-    hrefLabel: "Command Center",
-  },
-  {
-    id: "batches",
-    label: "Batches",
-    src: "/hub/screens/batches.webp",
-    width: 2000,
-    height: 1178,
-    text: "Trace any batch to its product, production run and order.",
-    alt: "Batch vault listing pilot and master batches with batch number, product, production order, sales order, status and date.",
-    href: "/industries/cosmetics-fmcg",
-    hrefLabel: "FMCG and cosmetics",
-  },
-  {
-    id: "invoices",
-    label: "Invoices",
-    src: "/hub/screens/invoices.webp",
-    width: 2000,
-    height: 1178,
-    text: "Post GST invoices and see what has been billed.",
-    alt: "Sales invoice register with two posted invoices, their taxable value, grand total and e-invoice status.",
-    href: "/modules/finance",
-    hrefLabel: "Finance and accounting",
-  },
-  {
-    id: "night",
-    label: "Night mode",
-    src: "/hub/screens/order-tracker-night.webp",
-    width: 2000,
-    height: 1178,
-    text: "The same work, easier on the eyes late in the day.",
-    alt: "The same order tracker page for SO/00012 in the dark Night appearance.",
-    href: "/product",
-    hrefLabel: "See the product",
-  },
+/** What a customer gets, in the words an owner would use. Every line is covered by the page it opens. */
+export const HUB_OFFER: readonly { label: string; text: string; href: string }[] = [
+  { label: "Sales", text: "Enquiries, quotes, orders and follow-ups.", href: "/modules/crm" },
+  { label: "Stock", text: "What you have, where it is, what to reorder.", href: "/modules/inventory" },
+  { label: "Buying", text: "Requests, purchase orders, goods received.", href: "/modules/procurement" },
+  { label: "Production", text: "Plans, batches, quality and shortages.", href: "/ppic-software" },
+  { label: "Billing and accounts", text: "GST invoices, dues, payments and books.", href: "/modules/finance" },
+  { label: "Staff", text: "Attendance, leave and payroll.", href: "/modules/hrms" },
+  { label: "Zovi, on WhatsApp", text: "Ask about cash, stock or dues in chat.", href: "/whatsapp" },
 ];
 
-/**
- * Order and short labels for the six live industry pages. The points shown come from lib/industries.ts, so the
- * hub can't claim something the industry page doesn't.
- */
-export const HUB_INDUSTRIES: readonly { slug: HubIndustrySlug; label: string; text: string; modules: readonly { label: string; href: string }[]; video?: string }[] = [
-  {
-    slug: "cosmetics-fmcg",
-    label: "FMCG and cosmetics",
-    text: "From formula and sample to batch, packaging and dispatch.",
-    modules: [
-      { label: "PPIC", href: "/ppic-software" },
-      { label: "Procurement", href: "/modules/procurement" },
-    ],
-    video: "product",
-  },
-  {
-    slug: "manufacturing",
-    label: "Manufacturing",
-    text: "Planning, materials, production, quality and finished goods.",
-    modules: [
-      { label: "PPIC", href: "/ppic-software" },
-      { label: "Inventory", href: "/modules/inventory" },
-    ],
-    video: "product",
-  },
-  {
-    slug: "distribution",
-    label: "Distribution and trading",
-    text: "Orders, stock, billing, credit and collections.",
-    modules: [
-      { label: "Order to cash", href: "/order-to-cash-software-india" },
-      { label: "Sales and CRM", href: "/modules/crm" },
-    ],
-  },
-  {
-    slug: "spare-parts-trading",
-    label: "Automotive and spare parts",
-    text: "Part numbers, dealer quotes, stock across branches and picking.",
-    modules: [
-      { label: "Inventory", href: "/modules/inventory" },
-      { label: "Warehouse", href: "/modules/wms" },
-    ],
-  },
-  {
-    slug: "warehousing",
-    label: "Warehousing",
-    text: "Goods in, bins, picking and dispatch.",
-    modules: [
-      { label: "Warehouse", href: "/modules/wms" },
-      { label: "Inventory", href: "/modules/inventory" },
-    ],
-  },
-  {
-    slug: "stone-marble-tiles",
-    label: "Marble, granite and tiles",
-    text: "Enquiries, quotes, yard stock, loading and collections.",
-    modules: [
-      { label: "Sales and CRM", href: "/modules/crm" },
-      { label: "Inventory", href: "/modules/inventory" },
-    ],
-  },
+export const HUB_INDUSTRIES: readonly { slug: HubIndustrySlug; label: string }[] = [
+  { slug: "cosmetics-fmcg", label: "FMCG and cosmetics" },
+  { slug: "manufacturing", label: "Manufacturing" },
+  { slug: "distribution", label: "Distribution and trading" },
+  { slug: "spare-parts-trading", label: "Auto and spare parts" },
+  { slug: "warehousing", label: "Warehousing" },
+  { slug: "stone-marble-tiles", label: "Marble and tiles" },
 ];
 
-export type HubModuleIcon =
-  | "erp" | "crm" | "orders" | "inventory" | "warehouse" | "procurement" | "production"
-  | "finance" | "gst" | "hr" | "command" | "bi" | "zovi" | "export";
-export const HUB_MODULES: readonly { label: string; href: string; icon: HubModuleIcon }[] = [
-  { label: "ERP", href: "/product", icon: "erp" },
-  { label: "CRM", href: "/modules/crm", icon: "crm" },
-  { label: "Sales and orders", href: "/order-to-cash-software-india", icon: "orders" },
-  { label: "Inventory", href: "/modules/inventory", icon: "inventory" },
-  { label: "Warehouse", href: "/modules/wms", icon: "warehouse" },
-  { label: "Procurement", href: "/modules/procurement", icon: "procurement" },
-  { label: "Manufacturing, PPIC", href: "/ppic-software", icon: "production" },
-  { label: "Finance, accounting", href: "/modules/finance", icon: "finance" },
-  { label: "GST and invoicing", href: "/gst-billing-software-india", icon: "gst" },
-  { label: "HR and payroll", href: "/modules/hrms", icon: "hr" },
-  { label: "Command Center", href: "/command-center", icon: "command" },
-  { label: "Business intelligence", href: "/modules/analytics", icon: "bi" },
-  { label: "Zovi AI", href: "/whatsapp", icon: "zovi" },
-  { label: "Export operations", href: "/modules/export", icon: "export" },
-];
-
-/** Lines from the sample conversation already published on /whatsapp (ZoviPhoneDemo). */
-export const HUB_ZOVI = {
-  headline: "Run your company from WhatsApp.",
-  text: "Zovi answers from the figures recorded in Zoveto. Ask about cash, stock, orders and dues, or give work to your team. Nothing is sent or changed until you reply YES.",
-  href: "/whatsapp",
-  cta: "Meet Zovi",
-  caption: "Sample conversation with a demo company",
-  chat: [
-    { from: "owner", text: "Plan" },
-    {
-      from: "zovi",
-      text: "Today's to-dos, biggest impact first",
-      list: [
-        "Collect ₹3,72,992 overdue from 3 customers",
-        "Get 3 stuck orders worth ₹7,50,980 out the door",
-        "Win back 3 customers who stopped ordering",
-      ],
-    },
-    { from: "owner", text: "1. Collect overdue" },
-    { from: "zovi", text: "Drafted payment reminders for 3 customers. Send from your company number?" },
-    { from: "owner", text: "YES" },
-  ] as readonly { from: "owner" | "zovi"; text: string; list?: readonly string[] }[],
-} as const;
-
-export type HubResource = { label: string; text: string; href: string; /** Set for files in /public. */ file?: { type: "PDF"; size: string } };
-export const HUB_RESOURCES: readonly { title: string; items: readonly HubResource[] }[] = [
-  {
-    title: "Decide",
-    items: [
-      { label: "Pricing and plans", text: "Current prices in rupees and dollars", href: "/pricing" },
-      { label: "Comparison guides", text: "Zoveto beside Tally, Zoho, Odoo and others", href: "/compare" },
-      { label: "Owner Dependency Index", text: "Score how much your company depends on you", href: "/owner-dependency-score" },
-      { label: "Frequently asked questions", text: "Fit, rollout, data and support", href: "/faq" },
-    ],
-  },
-  {
-    title: "Move to Zoveto",
-    items: [
-      { label: "Moving from Tally", text: "What to bring across and in what order", href: "/migrate-from-tally" },
-      { label: "Moving from Excel", text: "Clean the sheets before you import them", href: "/migrate-from-excel" },
-      { label: "Implementation guide", text: "How onboarding runs, step by step", href: "/implementation" },
-      {
-        label: "ERP implementation checklist",
-        text: "Print it for your project team",
-        href: "/downloads/zoveto-erp-implementation-checklist.pdf",
-        file: { type: "PDF", size: "107 KB" },
-      },
-    ],
-  },
-  {
-    title: "Check us",
-    items: [
-      { label: "Company profile", text: "Registration, office, hours and profiles", href: "/company-facts" },
-      { label: "Security", text: "Access, audit trail and data handling", href: "/security" },
-      { label: "Service levels", text: "Support hours and response times", href: "/sla" },
-      { label: "Excel templates", text: "Free stock, credit and dispatch workbooks", href: "/templates" },
-    ],
-  },
-];
+export const HUB_MORE = [
+  { label: "Common questions", href: "/faq" },
+  { label: "Security", href: "/security" },
+  { label: "Moving from Tally", href: "/migrate-from-tally" },
+  { label: "Compare with others", href: "/compare" },
+  { label: "Company profile", href: "/company-facts" },
+  { label: "Website", href: "/" },
+] as const;
 
 export const HUB_SOCIAL = [
   { id: "linkedin", label: "LinkedIn", href: LINKEDIN_COMPANY_URL },

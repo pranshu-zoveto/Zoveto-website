@@ -6,14 +6,15 @@ One page for every QR code: cards, stalls, brochures, slides. Static, served fro
 
 | To change | Edit |
 |---|---|
-| Copy, links, screens, videos, resources, modules, social, section on/off | `lib/hub/content.ts` |
+| Copy, links, what you get, trades, films, social | `lib/hub/content.ts` |
+| Price | `lib/pricing-modules.ts`, read through `lib/hub/price.ts` |
+| Colours | `app/(landing)/hub/hub.css`, top of the file. They apply to /hub only |
 | Phone, WhatsApp number | `lib/whatsapp-float.ts` |
 | Email | `lib/lead-intake-mail.ts` |
 | Address, legal name | `lib/legal-entity.ts` |
-| Industry points | `lib/industries.ts` (`homepageFeatures`) |
 | Founder names, roles, photos, LinkedIn | `lib/team.ts` |
 | Campaigns and QR codes | Dashboard, `/dashboard/hub`. No deploy needed |
-| Films | `motion/hub/` (raea source), then copy the export to `public/hub/film/` |
+| Films | `motion/hub/recording.py`, then copy the result to `public/hub/film/` |
 
 Run `npm test` after an edit. `lib/hub.test.ts` fails on a dead link, a missing file, a wrong file size or trial wording that differs from the site.
 
@@ -21,7 +22,7 @@ To add a language: add it to `HUB_LOCALES` with its direction, give each text in
 
 ## Campaign links
 
-`/hub?ref=CODE` marks the campaign. `&via=qr` is added only to generated QR codes, so only those visits count as scans. `&industry=fmcg` opens that industry first. Keys: fmcg, cosmetics, manufacturing, distribution, trading, automotive, spare-parts, warehousing, tiles, marble.
+`/hub?ref=CODE` marks the campaign. `&via=qr` is added only to generated QR codes, so only those visits count as scans. `&industry=fmcg` marks that trade and fills it in on the form. Keys: fmcg, cosmetics, manufacturing, distribution, trading, automotive, spare-parts, warehousing, tiles, marble.
 
 A code is 2 to 40 lowercase letters, digits and single hyphens. Anything else is ignored. The code is stored as `utm_source=hub`, `utm_medium=qr|link|direct`, `utm_campaign=CODE`, and travels in the address to `/contact` and `/signup`. There are no redirects built from parameters.
 
@@ -52,4 +53,4 @@ Consent: accepted sends the normal GA4, Meta and internal events. Not answered y
 
 ## Films
 
-`motion/hub/one-order.tsx` and `motion/hub/real-screens.tsx`, rendered with raea 0.3.1 (`raea render one-order.tsx out/one-order.mp4`). Web versions are H.264, CRF 25, no audio. `real-screens.tsx` becomes `public/hub/film/inside-zoveto.mp4`. When a picture or film changes, give the file a new name, or phones and the image cache may keep showing the old one. Sources: `motion/hub/assets/SOURCES.md`. The website does not load raea.
+Both are cut from one real screen recording of the demo company by `motion/hub/recording.py`. `product-close.mp4` plays in the page and moves in close enough to read on a phone; `product-whole.mp4` opens in the dialog and shows the whole screen. No sound. Captions are page text, timed in `HUB_FILM.captions`. When a film changes, give the file a new name, or phones may keep showing the old one.
